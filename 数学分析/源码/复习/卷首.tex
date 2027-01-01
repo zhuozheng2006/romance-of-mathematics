@@ -1,0 +1,38 @@
+\section*{哪两步不能交换？}
+
+拿函数列 $f_n(x)=x^n$ 来检验“交换极限次序”的问题：它在 $[0,1]$ 上是否逐点收敛、极限函数是否连续、极限与积分又能否交换？对每个固定的 $x<1$，$x^n\to0$，而在 $x=1$ 处恒等于 $1$；若先让 $x$ 趋于右端点，每条曲线都到达高度 $1$，若先让次数增大，每个内点的高度却都趋于零，于是
+\[
+ \lim_{n\to\infty}\lim_{x\to1^-}x^n=1,\qquad
+ \lim_{x\to1^-}\lim_{n\to\infty}x^n=0 .
+\]
+即使删去端点，在 $[0,1)$ 上也不能一致收敛。取 $x_n=2^{-1/n}$，就有 $x_n^n=1/2$。下图用同一条水平线去截三条曲线：交点不断向右移动，截得的高度却始终不变。
+\begin{center}
+\begin{tikzpicture}[x=7cm,y=2.35cm,>=Stealth,font=\small]
+ \draw[->] (-.04,0)--(1.10,0) node[right] {$x$};
+ \draw[->] (0,-.05)--(0,1.15) node[above] {$y$};
+ \draw[thin,densely dotted] (0,1) node[left] {$1$}--(1,1)--(1,0) node[below] {$1$};
+ \node[below left] at (0,0) {$0$};
+ \draw[CourseAside,dashed] (0,.5) node[left] {$\tfrac12$}--(1,.5);
+ \foreach \k in {1,4,16}{
+  \draw[CourseRecall,thick,domain=0:1,samples=80] plot(\x,{\x^\k});
+  \fill[CourseRecall] ({.5^(1/\k)},.5) circle(1.5pt);
+ }
+ \node[above left,inner sep=1pt] at (.29,.29) {$x$};
+ \node[above left,inner sep=1pt] at (.73,.284) {$x^4$};
+ \draw[<-] (.976,.678)--(1.06,.8) node[right] {$x^{16}$};
+\end{tikzpicture}
+\end{center}
+若看整段上曲线下方的面积，却有
+\[
+  \lim_{n\to\infty}\int_0^1x^n\,\dd x
+  =\lim_{n\to\infty}\frac1{n+1}=0
+  =\int_0^1\lim_{n\to\infty}x^n\,\dd x.
+\]
+平方误差积分也只有 $1/(2n+1)$；图中高于 $1/2$ 的部分仅占宽度 $1-2^{-1/n}$，换成任意固定高度 $\eta\in(0,1)$ 后宽度 $1-\eta^{1/n}$ 仍趋于零（这正是第二十三回均方逼近的一个例子）。但若把函数换成 $n x^n$ 并在右端点改定其值为零，逐点极限仍为零，积分却趋于 $1$。因此遇到交换次序的问题时，应先看清误差集中在哪里，再辨明题目控制的是误差的最大值还是积分总量。
+
+把积分换成求导，情形又有变化。令 $g_n(x)=\sqrt{x^2+1/n}$。由
+\[
+ 0\le g_n(x)-|x|=\frac{1/n}{\sqrt{x^2+1/n}+|x|}
+ \le\frac1{\sqrt n}
+\]
+可知 $g_n$ 一致趋于 $|x|$。每条曲线在原点都有水平切线，极限曲线在那里却有一个尖角。第十二回会给出闭区间上的一个充分条件：若各项可导、导数列一致收敛，且原函数列在一点收敛，则原函数列一致收敛且可交换求导与极限；最后一个条件用来固定积分常数（反例可取 $g_n(x)=n$）。

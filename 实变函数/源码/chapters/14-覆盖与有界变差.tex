@@ -1,0 +1,829 @@
+\chapter{两度选段比左右斜率\quad 双增分解辨有界变差}\label{ch:14}
+
+把一个函数的导数从左端积到右端，未必能如实还原它的总增量——§3.3 构造的 Cantor 函数从 $0$ 连续递增到 $1$，导数却几乎处处为零，单调不减并不能阻止增量从导数之外悄悄溜走。
+
+不过，单调函数本身仍具有良好的可微性：它几乎处处存在有限导数。设想有许多点在其左侧能找到斜率很小的短区间、右侧却有斜率很大的短区间，那么只要能从两批短区间里各挑出互不相交的一族，既不重复计算增长量，又能盖住几乎所有待考察的点，就能借同一段上的增长量导出矛盾。Vitali 覆盖定理正是为此而生的工具；完成单调函数的证明后，再借 Jordan 分解，便能把几乎处处可微的结论顺利推及全体有界变差函数。
+
+\section{Vitali 覆盖定理与五倍球贪心选取}
+
+要从大量重叠的短区间或小球中挑出一族互不相交、又能控制整体测度的代表，关键在于本节建立的 Vitali 覆盖与五倍球选取技巧。
+
+\subsection{单侧差商能给出怎样的覆盖}
+
+比较左侧斜率时，合用的区间 $[x-h,x]$ 可以任意短，但 $x$ 是端点。覆盖定理必须允许待覆盖的点偏离中心。
+
+在直线上，$[x-h,x]$ 就是以 $x-h/2$ 为中心、$h/2$ 为半径的闭球。它的直径等于区间的长度 $h$。这样写，下面的定义便也适用于 $\R^n$。
+
+例如 $[-2^{-k},0]$（$k=1,2,\ldots$）都含原点，长度趋于零，却没有一个以原点为中心。
+
+\begin{courseconcept}
+\begin{definition}[Vitali 覆盖]\label{def:vitali-cover}
+设 $E\subseteq\R^n$（不必可测）。称集族 $\mathcal B$ 是 $E$ 的一个 \textbf{Vitali 覆盖}，若对任意 $x\in E$ 和任意 $\eta>0$，都存在 $B\in\mathcal B$，使得
+\[
+  x\in B,\qquad \diam(B)<\eta,\qquad
+  \diam(B):=\sup_{y,z\in B}|y-z|.
+\]
+\end{definition}
+\end{courseconcept}
+
+这里要求覆盖“任意精细”。点 $x$ 不必是球心，可以在球内，也可以在球面上，只要球包含它即可。一维时允许 $x$ 是闭区间的端点，正好适用于开头的单侧差商。条件中用的是直径。平面上长恒为 $1$、宽趋于零的矩形虽然面积趋于零，直径却始终不小于 $1$，无法放入任意小的邻域。下面的定理取正半径欧氏球，开球、闭球或只保留部分边界的球均可。
+
+如果只求漏掉的点少，可以把覆盖中的球全留下。可是算增量时还要求球两两不交。另一方面，若入选的球大多伸到 $E$ 外面去，用它们的总体积估计 $E$ 也会很不准。下面的结论同时处理这两个困难。
+
+\Needspace{11\baselineskip}
+\begin{courseboard}
+\begin{theorem}[Vitali 覆盖定理的有限选球形式]\label{thm:vitali-cover16}
+设 $E\subseteq\R^n$ 满足 $m^*(E)<\infty$，$\mathcal B$ 是由正半径欧氏球构成的 $E$ 的 Vitali 覆盖。则对任意 $\varepsilon>0$，存在有限个两两不相交的球 $B_1,\dots,B_k\in\mathcal B$（记 $S_k:=\bigcup_{i=1}^k B_i$），使得同时满足
+\[
+  \begin{aligned}
+    m^*(E\setminus S_k)&<\varepsilon,\\
+    m^*(E)-\varepsilon
+    &<m^*(E\cap S_k)\le\sum_{i=1}^k m(B_i)<m^*(E)+\varepsilon.
+  \end{aligned}
+\]
+\end{theorem}
+\end{courseboard}
+
+第一行限制漏掉部分的外测度，第二行则限制所选球的总体积。若 $E$ 可测，两行合起来还给出
+\[
+ m(S_k\setminus E)=m(S_k)-m(E\cap S_k)<2\varepsilon.
+\]
+若 $E$ 不可测，就不能这样相减，更不能把总体积的上界理解成 $m^*(S_k\setminus E)$ 很小。后面比较割线斜率时，只需用所选区间的总长和它们盖住部分的外测度。若 $E=\varnothing$，取空族即可。以下设 $E\ne\varnothing$。
+
+\subsection{先把所有球限制在同一个开集内}
+
+在挑选互不相交的球以前，先想想怎样保证它们的体积之和不会太大。只要所有球都在同一个开集 $G$ 里，体积之和就不会超过 $m(G)$。由于 $m^*(E)<\infty$，由§4.2 的外测度包络公式与 §4.5 的开集测度表述，即使 $E$ 不可测，也可以取开集 $G\supseteq E$ 满足
+\[
+  m(G)<m^*(E)+\varepsilon<\infty.
+\]
+为了预先控制将来选出球的总体积，我们舍弃伸出 $G$ 外的球，只保留完全落在 $G$ 内的子族
+\[
+  \mathcal B_G:=\{B\in\mathcal B:B\subseteq G\}.
+\]
+这一步仍保留了覆盖的精细性。任取 $x\in E$ 与 $\eta>0$。因 $G$ 开，存在 $\rho>0$ 使 $B(x,\rho)\subseteq G$。在原覆盖中取一个含 $x$ 且 $\diam(B)<\min(\eta,\rho)$ 的球 $B$，则对每个 $y\in B$ 都有 $|y-x|\le\diam(B)<\rho$，故 $B\subseteq B(x,\rho)\subseteq G$。
+
+先说明球面为何可以忽略。沿用§5.6 在矩体覆盖上做等比缩放的办法，半径 $r$ 的开球体积是 $\omega_n r^n$，其中 $\omega_n$ 为单位开球的体积。球面夹在半径 $r+\delta$ 与 $r-\delta$ 的两个同心开球之差中，令 $\delta\downarrow0$ 即知它零测。由完备性，保留任意部分的边界仍得到同体积的可测球。现在，无论选出多少个两两不交的球，它们的总体积都不超过 $m(G)$。单个球也满足 $\omega_n r(B)^n=m(B)\le m(G)$，其中$r(B)$ 为球的半径。这样便得到了半径的统一上界，只需 $m(G)<\infty$，不要求 $G$ 有界。
+
+\subsection{贪心选球：每一步挑一个足够大的球}
+
+以下仍简记 $\mathcal B$ 为已经限制在 $G$ 内的球族 $\mathcal B_G$。对任意非空子球族 $\mathcal C\subseteq\mathcal B$，记其半径上确界为
+\[
+  R(\mathcal C):=\sup_{B\in\mathcal C}r(B)\in(0,\infty).
+\]
+如果每次都能取到最大的球，那么与它相交而被删去的球，半径都不会比它大。稍后要用这个比较来估计被删去的球能伸到多远。无穷多个半径未必有最大值，但只要能把它们的比值控制住就够了。由于 $R(\mathcal C)>0$，总能找到半径大于 $R(\mathcal C)/2$ 的球，否则这个一半就已是上界。于是可以这样选球。
+\begin{enumerate}
+  \item 第 1 步：记 $\mathcal B_0:=\mathcal B$，在 $\mathcal B_0$ 中选一个球 $B_1$，使 $r(B_1)>\frac{1}{2}R(\mathcal B_0)$。
+  \item 归纳步：假设已经选出两两不交的球 $B_1,\dots,B_i$，把原族中凡与它们相交的球全部剔除，记剩下的候选球族为
+  \[
+    \mathcal B_i:=\{B\in\mathcal B:B\cap B_\ell=\varnothing\text{ 对一切 }1\le\ell\le i\}.
+  \]
+  若 $\mathcal B_i=\varnothing$，选球过程终止；若 $\mathcal B_i\neq\varnothing$，就在 $\mathcal B_i$ 中再选一个球 $B_{i+1}$ 满足 $r(B_{i+1})>\frac{1}{2}R(\mathcal B_i)$。
+\end{enumerate}
+
+入选球两两不交。选择第 $i+1$ 个球时，同一候选族中的每个球都满足
+\[
+  B\in\mathcal B_i\quad\Longrightarrow\quad
+  r(B)\le R(\mathcal B_i)<2r(B_{i+1}).
+\]
+\textbf{每一个候选球最终都会遇到一个入选球：}这在有限步终止和无限选取时有不同的理由。
+\begin{itemize}
+  \item 若选球过程在有限步（比如第 $N$ 步）终止，则 $\mathcal B_N=\varnothing$，这意味着没有任何 $B\in\mathcal B$ 能同时避开 $B_1,\dots,B_N$，故 $B$ 必与其中某球相交。
+  \item 若选球过程无限延续，由于入选球两两不交且全部包含在 $G$ 内，有
+  \[
+    \sum_{i=1}^{\infty}\omega_n r(B_i)^n
+    =\sum_{i=1}^{\infty}m(B_i)\le m(G)<\infty,
+  \]
+  收敛级数通项趋零推出 $r(B_i)\to 0$（$i\to\infty$）。倘若某个固定球 $B\in\mathcal B$ 与所有入选球都不相交，那么它对一切 $i\ge 0$ 都留在候选族 $\mathcal B_i$ 里，从而对一切 $i$ 都有 $0<r(B)<2r(B_{i+1})\to 0$，与 $r(B)>0$ 矛盾。
+\end{itemize}
+
+\subsection{第一次相交与五倍半径估计}
+
+挑中一个球以后，凡是与它相交的球都不再考虑。删掉这些球，会不会漏掉离入选球很远的点？取任意 $B\in\mathcal B_G$，设 $B_j$ 是最早与它相交的入选球，球心为 $c_j$、半径为 $r_j=r(B_j)$。之所以要找最早的一个，是因为选取 $B_j$ 时，$B$ 还在候选族 $\mathcal B_{j-1}$ 里。由选取规则，
+\[
+  r(B)<2r_j.
+\]
+现在构造与 $B_j$ 同心、半径放大为五倍的开球 $\widehat B_j:=B(c_j,5r_j)$。任取交点 $z\in B\cap B_j$，对 $B$ 中任意一点 $y\in B$，无论 $B$ 与 $B_j$ 是开球还是闭球，都有 $|y-z|\le\diam(B)=2r(B)$ 且 $|z-c_j|\le r_j$，由三角不等式立得
+\[
+  |y-c_j|\le |y-z|+|z-c_j|
+  \le 2r(B)+r_j<4r_j+r_j=5r_j.
+\]
+因此 $B\subseteq\widehat B_j$。
+
+系数 $5$ 的两项来自两段距离：在 $B$ 中从 $y$ 到交点 $z$，至多走一个直径，再从 $z$ 到 $c_j$，至多走 $B_j$ 的一个半径。“第一次”相交保证 $B$ 在选择 $B_j$ 时仍属于候选族；对于后来碰到的入选球，这个半径比较未必成立。若贪心比例改为 $\theta\in(0,1)$，同一论证给出放大倍数 $1+2/\theta$，随着 $\theta\uparrow1$ 可任意接近 $3$。有限球族可直接挑最大半径，此时半径比较为 $r(B)\le r_j$，用闭三倍球一定足够。若原球是开球，三角不等式中的距离可以取严格上界，此时开三倍球便已覆盖。
+
+\begin{center}
+\begin{tikzpicture}[scale=.86]
+  % Five-times concentric ball
+  \draw[thick,dashed,accentblue!80] (0,0) circle (2.75);
+  \node[font=\small,accentblue!90!black] at (2.58,1.98) {$\widehat B_j$};
+  % Earlier disjoint balls B_1, B_2 outside, B_{j-1} inside
+  \draw[thick,suppbar!80,fill=suppbar!8] (-4.75,1.82) circle (0.45) node[font=\small,black] {$B_1$};
+  \draw[thick,suppbar!80,fill=suppbar!8] (-3.68,1.62) circle (0.42) node[font=\small,black] {$B_2$};
+  \node[font=\small,suppbar!85!black] at (-2.80,1.56) {$\cdots$};
+  \draw[thick,suppbar!80,fill=suppbar!8] (-1.05,1.50) circle (0.44) node[font=\scriptsize,black] {$B_{j-1}$};
+  % Target ball B and first intersecting ball B_j
+  \draw[thick,qabar,fill=qabar!14] (-1.00,-0.43) circle (0.80);
+  \node[font=\small,qabar!90!black] at (-1.35,-0.58) {$B$};
+  \draw[thick,accentblue,fill=accentblue!18] (0,0) circle (0.55);
+  \node[font=\small,accentblue!90!black] at (0.04,0.28) {$B_j$};
+  % Radius arrow 5r_j
+  \draw[-{Stealth[length=2mm]},thick,accentblue] (0,0) -- (2.75,0);
+  \node[below,font=\small,accentblue!90!black] at (1.68,-0.08) {$5r_j$};
+  % Center c_j
+  \fill[accentblue!90!black] (0,0) circle (1.4pt);
+  \node[below,font=\scriptsize,accentblue!90!black,inner sep=2pt] at (0,-0.05) {$c_j$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{怎样估计选球后漏掉的部分}
+
+贪心挑球的过程虽然保证了球与球两两不交，但要证明剩下的未覆盖部分终究测度为零，还得定量追踪前 $k$ 步的遗漏区域。记前 $k$ 个入选球之并为 $S_k=\bigcup_{i=1}^k B_i$，其闭包之并为 $K_k=\bigcup_{i=1}^k\overline{B_i}$。如果把余集放在\emph{全体}五倍球的并中，所得上界 $5^n\sum_{j\ge 1}m(B_j)$ 与 $k$ 无关。可我们要证明，选取的球越多，余集的外测度就越小。为此要把级数换成从第 $k+1$ 项开始的尾和，也就是要证明
+\[
+ E\setminus K_k\ \subseteq\ \bigcup_{j>k}\widehat B_j .
+\]
+取一个尚未被前 $k$ 个闭球盖住的点 $x\in E\setminus K_k$。因为 $K_k$ 是有限个闭集的并，所以 $\dist(x,K_k)>0$。用 Vitali 覆盖的定义，取一个含 $x$ 的候选球 $B\in\mathcal B_G$，让它的直径比这个距离还小。这样，$B$ 就与前 $k$ 个入选球都不相交。
+
+若还有球可选，那么最早与 $B$ 相交的入选球 $B_j$ 必满足 $j>k$。刚才的五倍半径估计给出 $x\in B\subseteq\widehat B_j$。若恰好只选了 $k$ 个球就停止了，那就不可能还有 $B$ 留在候选族里，所以此时 $E\setminus K_k=\varnothing$。
+
+为什么要先去掉闭包 $K_k$？若 $B_i$ 为开球，落在球面 $\partial B_i$ 上的点可能不属于 $S_k$，到 $S_k$ 的距离却为零，无法用正距离来挑选避开 $B_i$ 的小球。好在取闭包后多出的部分满足 $K_k\setminus S_k\subseteq\bigcup_{i\le k}\partial B_i$，这些球面已知零测，不改变余集的外测度。因此在无限选取的情形下，
+\[
+ \begin{aligned}
+ m^*(E\setminus S_k)&=m^*(E\setminus K_k)
+ \le m\!\left(\bigcup_{j>k}\widehat B_j\right)\\
+ &\le 5^n\sum_{j>k}m(B_j)\longrightarrow 0\qquad(k\to\infty).
+ \end{aligned}
+\]
+这里用到了两件不同的事。原球两两不交，所以 $\sum_j m(B_j)\le m(G)<\infty$，尾和趋于零。放大后的球即使重叠，次可加性仍保证它们的体积之和是并集体积的上界。
+
+取 $k$ 使 $m^*(E\setminus S_k)<\varepsilon$。若有限步就停止，取最后一步即可。由 $m^*(E)\le m^*(E\cap S_k)+m^*(E\setminus S_k)$，得到
+\[
+ m^*(E)-\varepsilon<m^*(E\cap S_k)\le\sum_{i=1}^k m(B_i)
+ \le m(G)<m^*(E)+\varepsilon.
+\]
+这就证明了§14.1 定理~\ref{thm:vitali-cover16}。球的形状在哪里起了作用？两个球相交，且半径之比有上界，就能用其中一个球的固定倍数盖住另一个球。半径放大五倍，体积也只乘上固定的 $5^n$。试把两个同样的细长矩形中心重合，一个横放，一个竖放。它们的直径相同，但要把横放的矩形放大到能盖住竖放的矩形，放大倍数至少是长边与短边之比。这个比值可以任意大。
+
+\begin{courseboard}
+\begin{corollary}[可数个不交球几乎覆盖]\label{cor:vitali-count17}
+对同一批入选球，记 $S=\bigcup_i B_i$（有限终止时即为有限并），则
+\[
+ m^*(E\setminus S)=0,\qquad m^*(E\cap S)=m^*(E).
+\]
+\end{corollary}
+\end{courseboard}
+
+在选球之前，先固定开集 $G$。此后始终用同一列球。若选球没有停止，对每个 $k$ 都有 $E\setminus S\subseteq E\setminus S_k$，右侧的外测度随 $k$ 增大趋于零。若有限步就停止，前面已经证明余集零测。于是
+\[
+ m^*(E\cap S)\le m^*(E)\le m^*(E\cap S)+m^*(E\setminus S)=m^*(E\cap S).
+\]
+这里仍不要求 $E$ 可测。若每次把误差改小后重新选一批球，不同批次之间可能相交，不能把它们直接合并。下一节比较割线斜率只用有限个区间，到第~\ref{sec:zero-derivative-countable}~节处理零导数时才需要让余集的测度恰好为零。
+
+\textbf{为什么有时非把整列都用上不可？}\enspace 取 $E=(0,1)$，把含于 $E$ 的所有非退化闭区间作为覆盖。每个内点附近都能找到任意短的闭区间，所以这是 Vitali 覆盖。可是任取有限个区间，最小的左端点仍大于 $0$，最大的右端点仍小于 $1$。两头各漏掉一段，漏掉的长度就不可能等于零。
+
+\textbf{可数几乎覆盖在无限外测度时的推广：}将 $\R^n$ 按整数网格分成可数个互不相交的开单位方体及其边界。网格边界是可数个超平面的并，零测。在每个开方体 $Q$ 中，把球族限制为完全含于 $Q$ 的成员，它们仍精细覆盖 $E\cap Q$，而 $m^*(E\cap Q)\le1$。分别选球后并在一起，来自不同方体的球仍然不交。合并所有零测余集与网格边界，可得 $m^*(E\setminus S)=0$，无需预设 $m^*(E)<\infty$。
+
+\section{单调函数几乎处处可微（Lebesgue 微分定理）}\label{sec:monotone-diff17}
+
+§2.5 把单调函数的每个跳跃间断点对应到纵轴上的一段非空开区间。这些区间互不相交，因而间断点至多可数。但即使在连续点，左右割线也未必趋于同一斜率，例如单调不减函数 $x\mapsto\max\{x,0\}$ 在原点就不可微。要估计不可微点集的大小，这次改在定义域中选取区间，用单调性比较各段上函数值的增量。
+
+\begin{courseboard}
+\begin{theorem}[单调函数的 Lebesgue 微分定理]\label{thm:monotone-diff17}
+设 $a<b$，$f:[a,b]\to\R$ 单调不减。则在 $(a,b)$ 上几乎处处存在有限的导数 $f'(x)$，并且 $f'\ge 0$ 几乎处处，
+\[
+  \int_a^b f'(x)\,dx\le f(b)-f(a).
+\]
+积分中可将导数在例外零测集上补为零。
+\end{theorem}
+\end{courseboard}
+
+\subsection{四个 Dini 导数与两个交叉不等式}
+
+固定内点 $x\in(a,b)$，记割线斜率为 $q_x(h)=(f(x+h)-f(x))/h$，其中 $h\ne0$ 且 $x+h\in[a,b]$。想知道 $f$ 在 $x$ 处能否求导，先看从右边逼近时斜率有没有极限，再看从左边逼近时是否也趋于这个值。即使极限不存在，每一侧也都能求出上极限和下极限，允许取无穷值。这样得到的四个数叫作 Dini 导数。
+
+\begin{courseconcept}
+\begin{definition}[四个 Dini 导数]
+右上、右下导数以及左上、左下导数依次定义为
+\[
+\begin{aligned}
+  D^+f(x)&=\limsup_{h\to0^+}q_x(h),&
+  D_+f(x)&=\liminf_{h\to0^+}q_x(h),\\
+  D^-f(x)&=\limsup_{h\to0^-}q_x(h),&
+  D_-f(x)&=\liminf_{h\to0^-}q_x(h).
+\end{aligned}
+\]
+正负号指定从哪一侧趋近，上、下标分别表示取上、下极限。
+\end{definition}
+\end{courseconcept}
+
+同一侧的上极限不小于下极限，所以 $D^+f\ge D_+f$ 且 $D^-f\ge D_-f$。要证明四个数相等，可以把这两段不等式首尾相接。还缺的两步恰好都要比较左右两侧的斜率。只要证明
+\[
+ D^+f\le D_-f\ \aeq,\qquad D^-f\le D_+f\ \aeq,
+\]
+就有 $D^+f\ge D_+f\ge D^-f\ge D_-f\ge D^+f$ 几乎处处成立，四个量只好相等。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[
+  node distance=1.45cm and 2.5cm,
+  dn/.style={font=\normalsize, inner sep=4pt}
+]
+\node[dn] (Dp) {$D^+f(x)$};
+\node[dn, right=of Dp] (Dpl) {$D_+f(x)$};
+\node[dn, below=of Dp] (Dml) {$D_-f(x)$};
+\node[dn, below=of Dpl] (Dm) {$D^-f(x)$};
+
+\draw[->, >=Stealth, thick, black!75] (Dp) -- node[above=2pt, font=\scriptsize]{$\ge$（由定义）} (Dpl);
+\draw[->, >=Stealth, thick, black!75] (Dm) -- node[below=2pt, font=\scriptsize]{$\ge$（由定义）} (Dml);
+\draw[->, >=Stealth, thick, dashed, accentblue] (Dml) -- node[left=3pt, font=\scriptsize, align=right, accentblue!90!black]{待证（1）\\$\ge\ \aeq$} (Dp);
+\draw[->, >=Stealth, thick, dashed, qabar] (Dpl) -- node[right=3pt, font=\scriptsize, align=left, qabar!90!black]{待证（2）\\$\ge\ \aeq$（由对称性）} (Dm);
+\end{tikzpicture}
+
+\smallskip
+{\small 箭头表示“不小于”（$\ge$）。实线比较同侧的上、下极限。两条虚线分别比较一侧的下极限与另一侧的上极限。}
+\end{minipage}
+\end{center}
+
+由于 $f$ 单调不减，所有差商都非负，故四个量都落在 $[0,+\infty]$ 中。要提醒的是，四个 Dini 导数相等只说明左右割线趋于同一个广义极限，尚未排除四者同为 $+\infty$ 的情形；普通意义下的有限导数存在，当且仅当四者相等且\emph{有限}。此外，两个端点 $\{a,b\}$ 零测，考察几乎处处性质时只需在开区间 $(a,b)$ 上进行。
+
+\subsection{两次 Vitali 选取如何比较高低斜率}
+
+先证 $D^+f\le D_-f$ 几乎处处成立。如果某点不满足它，就有 $0\le D_-f(x)<D^+f(x)$。左边的斜率能有多小、右边的斜率能有多大，可能随 $x$ 而变。为了在许多点上用同一对数作比较，在这两个值之间插入正有理数 $s<r$。正数能保证下面乘以长度上界或下界时不改变不等号的方向。只用有理数，是因为这样得到的点集只需取可数次并。具体说，
+\[
+\begin{aligned}
+ E_{rs}&=\{x\in(a,b):D_-f(x)<s<r<D^+f(x)\},\\
+ \{x\in(a,b):D_-f(x)<D^+f(x)\}
+   &=\bigcup_{\substack{s,r\in\Q\\0<s<r}}E_{rs}.
+\end{aligned}
+\]
+固定一对正有理数 $0<s<r$，简记 $E=E_{rs}$、$M=m^*(E)\le b-a$。只要证出 $M=0$，对可数个有理数对取并就能得到所需结论。留意全程只用到外测度，完全无须预先检验 $E_{rs}$ 是否可测。
+
+为什么要选两次区间？如果只把左边斜率小的区间与右边斜率大的区间各选一批，即使两批的总长相近，它们所在的位置也可能不同。解决办法是先选低斜率区间，把第二批高斜率区间整个放进第一批里。这样就能比较同一批大区间上的总增量。
+
+先给斜率填两个数，看我们希望选到什么。假设第一批区间总长不超过 $1.1$，斜率都小于 $1$，函数在这些区间上一共增加不到 $1.1$。若能在里面挑出彼此不交的第二批，总长超过 $0.8$，斜率都大于 $2$，光是这些小段就增加了 $1.6$ 以上。单调函数没有机会在空隙里跌回来。下面两个总长都要靠同一个 $M$ 来估计。
+
+假设 $M>0$，取 $0<\varepsilon<M/2$。
+
+\textbf{第一轮，用低斜率区间估计总增量的上界：}对每个 $x\in E$，由 $D_-f(x)<s$ 知道，任给一个很小的 $\eta>0$，都能找到 $0<h<\eta$，使 $[x-h,x]\subset(a,b)$ 且
+\[
+ \frac{f(x)-f(x-h)}{h}<s.
+\]
+这里左侧的差商就是 $q_x(-h)$。如果把区间缩短到某个长度以后所有差商都不小于 $s$，左下极限也会不小于 $s$。所以满足上式的闭区间确实构成 $E$ 的 Vitali 覆盖。由§14.1 定理~\ref{thm:vitali-cover16}，选出有限个两两不交的闭区间 $I_i=[x_i-h_i,x_i]$（$1\le i\le k$），记 $S_k=\bigcup_{i=1}^k I_i$。
+
+下一步要在这些区间里面再选一批向右的区间，所以先去掉端点，令 $U=\bigcup_{i=1}^k(x_i-h_i,x_i)$。去掉的只有 $2k$ 个点，测度为零。由外测度的次可加性，$m^*(E\cap S_k)\le m^*(E\cap U)+m^*(S_k\setminus U)=m^*(E\cap U)$，反向不等式由包含关系得到。这样，第一次选取给出
+\[
+ \sum_{i=1}^k h_i<M+\varepsilon,\qquad
+ m^*(E\cap U)=m^*(E\cap S_k)>M-\varepsilon .
+\]
+把低斜率条件乘以各段长度，再求和，得到
+\[
+ \sum_{i=1}^k \bigl(f(x_i)-f(x_i-h_i)\bigr)
+       <s\sum_{i=1}^k h_i<s(M+\varepsilon).
+\]
+
+\textbf{第二轮，用高斜率区间估计总增量的下界：}对每个 $y\in E\cap U$，由 $D^+f(y)>r$ 可知，向右有任意短的闭区间 $[y,y+\ell]$ 满足 $f(y+\ell)-f(y)>r\ell$。由于 $U$ 是开集，$y$ 的某个邻域全在 $U$ 内，所以还可以要求 $[y,y+\ell]\subset U$。满足这两个条件的区间仍构成 $E\cap U$ 的 Vitali 覆盖。再用一次覆盖定理，选出有限个两两不交的闭区间 $J_j=[y_j,y_j+\ell_j]\subset U$（$1\le j\le p$）。第一轮漏掉的部分外测度小于 $\varepsilon$，第二轮又漏掉不到 $\varepsilon$，所以
+\[
+ \sum_{j=1}^p\ell_j
+ \ \ge\ m^*\!\left((E\cap U)\cap\bigcup_{j=1}^pJ_j\right)
+ \ >\ m^*(E\cap U)-\varepsilon
+ \ >\ M-2\varepsilon .
+\]
+于是第二批区间上的总增量严格超过 $r(M-2\varepsilon)$。下面用单调性说明，第二批的总增量不超过第一批的总增量。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+  \draw[black!55] (0,0)--(9,0);
+  \draw[accentblue,thick] (0,0.55)--(9,0.55);
+  \draw[accentblue,thick] (0,0.44)--(0,0.66) (9,0.44)--(9,0.66);
+  \node[above] at (4.5,0.58) {$I_i=[x_i-h_i,x_i]$，增量 $<s h_i$};
+  \node[below] at (0,0) {$x_i-h_i$};
+  \node[below] at (9,0) {$x_i$};
+  \foreach \u/\v/\j in {0.9/2.7/1,3.8/5.05/2,6.2/7.9/3}{
+    \draw[very thick] (\u,0)--(\v,0);
+    \draw[thick] (\u,-0.09)--(\u,0.09) (\v,-0.09)--(\v,0.09);
+    \node[below] at ({(\u+\v)/2},-0.04) {$J_{j_{\j}}$};
+  }
+\end{tikzpicture}
+
+\smallskip
+{\small 从 $I_i$ 的左端走到右端，各 $J_j$ 上的增量与空隙上的增量相加，恰等于 $I_i$ 上的增量。}
+\end{minipage}
+\end{center}
+
+每个 $J_j$ 都是区间，若横跨两个 $I_i$，就会经过不属于 $U$ 的点。所以只需在一个 $I_i=[u,v]$ 内比较。把其中的小区间从左到右记为 $[c_1,d_1],\dots,[c_q,d_q]$。若 $q\ge1$，把相邻端点间的增量逐项相加，就得到
+\[
+ f(v)-f(u)-\sum_{\nu=1}^q\bigl(f(d_\nu)-f(c_\nu)\bigr)
+ =f(c_1)-f(u)+\sum_{\nu=1}^{q-1}\bigl(f(c_{\nu+1})-f(d_\nu)\bigr)+f(v)-f(d_q).
+\]
+右边各项都是空隙上的增量，因 $f$ 单调不减而全部非负（若没有小区间，只需直接用 $f(v)-f(u)\ge0$）；再对所有 $I_i$ 求和，得到
+\[
+\begin{aligned}
+ r(M-2\varepsilon)
+  &<\sum_{j=1}^p\bigl(f(y_j+\ell_j)-f(y_j)\bigr)\\
+  &\le\sum_{i=1}^k\bigl(f(x_i)-f(x_i-h_i)\bigr)
+   <s(M+\varepsilon).
+\end{aligned}
+\]
+令 $\varepsilon\downarrow0$，便得 $rM\le sM$，与 $M>0$ 及 $r>s$ 矛盾。由此证得 $m^*(E_{rs})=0$。
+
+\textbf{为什么第一次 Vitali 覆盖要先取闭区间再取内部，而不直接全程用开区间？}\enspace 两轮选取中，端点的处理各有用意。第一轮要让 $[x-h,x]$ 确实含有待覆盖点 $x$，否则就不符合§14.1 定义~\ref{def:vitali-cover}。选完以后删去有限个端点，外测度估计不变，却得到开集 $U=\bigcup_{i=1}^k(x_i-h_i,x_i)$。这样，第二轮中从 $y\in E\cap U$ 出发的区间可以整个落在 $U$ 内。每个 $J_j$ 又是连通的，所以它只会落在其中一个分支中，增量也就可以逐段比较。
+
+为交换左右两个方向，先反射自变量，再把函数值取负以保持单调不减。令 $g(t)=-f(-t)$（$t\in[-b,-a]$），则 $g$ 同样单调不减，且其差商恰与 $f$ 的反向差商一致：
+\[
+ q^g_t(h)=\frac{-f(-t-h)+f(-t)}{h}=\frac{f(-t+(-h))-f(-t)}{-h}=q^f_{-t}(-h).
+\]
+当 $h\to 0^+$ 时 $-h\to 0^-$，反之亦然，故 $D^+g(t)=D^-f(-t)$ 且 $D_-g(t)=D_+f(-t)$。将刚证的 $D^+g(t)\le D_-g(t)$ 写回 $x=-t$，即得 $D^-f(x)\le D_+f(x)$ 对几乎处处的 $x\in(a,b)$ 成立（反射保持零测集）。合并两处例外零测集后，四个 Dini 导数便在 $(a,b)$ 上几乎处处相等。
+
+\subsection{用 Fatou 引理排除无穷斜率并估计积分}
+
+在上述满测集上，左右差商已有共同的广义极限。还须证明这个极限只在零测集上可能等于 $+\infty$。单个点确实可以有无穷斜率，例如 $f(x)=\sqrt[3]{x}$ 在原点的差商趋于 $+\infty$。为了把无穷斜率排除掉，并同时得到导数积分不等式，我们取离散步长 $h=1/n$ 把差商变成一列非负可测函数，再应用 Fatou 引理。
+
+先把 $f$ 在 $b$ 的右侧以常值 $f(b)$ 延拓，这样即使 $x$ 紧邻右端点，也能在整个 $[a,b]$ 上对每个 $n\in\Z_+$ 定义差商
+\[
+ g_n(x)=n\bigl(f(x+1/n)-f(x)\bigr).
+\]
+单调函数的严格上水平集是区间或空集，所以它可测。又因各点的值都夹在两个端点值之间， $f$ 与平移后的 $f(\cdot+1/n)$ 在 $[a,b]$ 上均可积。又因为 $f$ 单调不减，$g_n\ge0$。令 $d(x)=\liminf_{n\to\infty}g_n(x)$，这是一个非负可测函数。在四个 Dini 导数相等的点，差商沿任意趋于零的步长都趋于同一个值。特别地，取 $h=1/n$ 也得到这个值，所以只要证明 $d$ 可积，就能排除在正测度集上斜率无穷的可能。
+
+取充分大的 $n$ 使 $1/n<b-a$。将 $g_n$ 的积分拆为两项并平移第一项后，公共区间 $[a+1/n,b]$ 上的积分正好相互抵消，只留下左右两端各一段宽为 $1/n$ 的均值之差：
+\[
+\begin{aligned}
+ \int_a^b g_n(x)\,dx
+ &=n\left(\int_{a+1/n}^{b+1/n} f(t)\,dt-\int_a^b f(t)\,dt\right)\\
+ &=n\left(\int_b^{b+1/n} f(t)\,dt-\int_a^{a+1/n} f(t)\,dt\right)\\
+ &=f(b)-n\int_a^{a+1/n}f(t)\,dt
+ \ \le\ f(b)-f(a).
+\end{aligned}
+\]
+最后一步只用到 $t\ge a$ 时 $f(t)\ge f(a)$，即使 $a$ 是跳跃点也成立。事实上，左端的小区间平均值夹在 $f(a^+)$ 与 $f(a+1/n)$ 之间，趋于 $f(a^+)$。由 Fatou 引理，
+\[
+  0\le\int_a^b d(x)\,dx
+       \le\liminf_{n\to\infty}\int_a^b g_n(x)\,dx
+       \le f(b)-f(a)<\infty .
+\]
+若 $d=+\infty$ 的点集有正测度，$d$ 的积分就会是无穷大。去掉这个零测集和前面两个交叉不等式的例外集，四个 Dini 导数相等且有限，所以普通导数存在并等于 $d$。在例外集上把导数补成零，得到的函数仍可测，积分也不变。于是 $\int_a^b f'(x)\,dx\le f(b)-f(a)$。若 $f$ 单调不增，对 $-f$ 应用这一结论，所得不等式方向相反。
+
+再看端点的跳跃。将单调不减函数 $f$ 的两个端点值分别改成 $f(a^+)$ 和 $f(b^-)$，仍得到单调不减函数，而内点的导数完全不变。对改后的函数用刚证的不等式，得到
+\[
+ \int_a^b f'(x)\,dx\le f(b^-)-f(a^+)\le f(b)-f(a).
+\]
+可见两端的跳跃都不会被导数积分记录下来。
+
+\section{导数为零时函数还能在哪里增长}\label{sec:zero-derivative-countable}
+
+跳跃会使导数积分小于总增量。若再要求单调函数连续，能保证等号吗？§3.3 构造的标准 Cantor 函数 $F$ 在每个被挖去的开中段上都是常数，而这些开中段之并占满了 $[0,1]$ 的全部测度，因此
+\[
+ F'=0\quad\aeq,\qquad
+ \int_0^1 F'(x)\,dx=0<1=F(1)-F(0).
+\]
+这时全部增长都发生在三分 Cantor 集上。它虽是零测集，却不可数。若只允许有\textbf{至多可数}个例外点，连续函数还能这样增长吗？
+
+先试有限多个例外点。在每两点之间用中值定理得到常数，再靠连续性把相邻两段拼起来。把例外点换成全部有理数，第一步就没法照做了，哪有两个相邻的有理数？不过它们的函数值也只有可数多个。若函数真的从一个高度连续地走到了另一个高度，中间那整段高度又从哪里来？
+
+\begin{courseboard}
+\begin{proposition}[至多可数个例外的零导数判据]
+设 $f\colon\R\to\R$ 连续。若存在至多可数集 $X$，使 $f$ 在 $\R\setminus X$ 的每一点可导且导数为零，则 $f$ 为常数。
+\end{proposition}
+\end{courseboard}
+
+固定 $a<b$。由介值定理，$f([a,b])$ 是区间，只要证明它的测度为零，就能断定它是单点。可数例外集的像仍至多可数。在导数为零的点附近，可以取像的长度远小于原长的区间，再用 Vitali 定理选出两两不交的一族。还要处理选完后漏掉的零测集 $N$。Cantor 函数说明，仅凭连续性不能断言 $f(N)$ 零测。这里还有一个条件可用，即 $N$ 中每一点都是 $f$ 的可导点。
+
+\begin{courseboard}
+\begin{lemma}[可导点中的零测集的像]
+设 $f\in C([a,b])$，$E\subset (a,b)$ 为零测集。若 $f$ 在 $E$ 的每一点有有限导数，则 $m(f(E))=0$。加入端点也不影响结论。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}我们想用§5.6 的结论（定理~\ref{thm:lip-meas}），即 Lipschitz 映射把零测集映为零测集。但 $f'(x)$ 有限只给出以 $x$ 为基点的差商界，界的大小和有效半径都依赖于 $x$。为此把 $E$ 分成可数块，在每块上同时控制这两个量。
+
+对每个 $n\in\Z_+$，令
+\[
+ E_n=\bigl\{x\in E:\ |f(y)-f(x)|\le(n+1)|y-x|
+    \text{ 对所有 } y\in[a,b],\ |y-x|<1/n\bigr\}.
+\]
+任取 $x\in E$，因 $f'(x)$ 有限，存在 $\delta>0$ 使当 $y\in[a,b]$ 且 $|y-x|<\delta$ 时，$|f(y)-f(x)|\le (|f'(x)|+1)|y-x|$；取正整数 $n>\max\{|f'(x)|,\,1/\delta\}$，便同时满足 $|f'(x)|+1\le n+1$ 与 $1/n<\delta$，故 $x\in E_n$。随着 $n$ 增大，允许的斜率上界逐渐放宽，需要检验的邻域反而缩小，所以 $E_n\uparrow E$。
+
+令 $M=\max_{[a,b]}|f|$。现在检验 $f$ 在单个分块 $E_n$ 上的全局 Lipschitz 性质：任取 $x,y\in E_n$，若两点距离较近（$|y-x|<1/n$），定义直接给出斜率界 $n+1$；若两点相距较远（$|y-x|\ge 1/n$），则借助全局有界性立得
+\[
+ |f(y)-f(x)|\le 2M\le 2Mn|y-x|.
+\]
+合并两种情形，可知 $f|_{E_n}$ 是以 $L_n=\max\{n+1,2Mn\}$ 为常数的 Lipschitz 函数（注意只需在 $E_n$ 上成立即可）。任给 $\eta>0$，由 $m(E_n)=0$ 取一个总长小于 $\eta$ 的可数区间覆盖 $\{I_j\}$ 盖住 $E_n$；每个非空像集 $f(I_j\cap E_n)$ 的直径至多为 $L_n|I_j|$，从而可被长度至多为 $L_n|I_j|$ 的闭区间罩住，于是 $m^*(f(E_n))\le L_n\eta$。令 $\eta\downarrow0$ 得 $m(f(E_n))=0$，最后取可数并即得 $m(f(E))=0$。
+\end{proof}
+
+零测集上的像已被刚才的引理妥善收尾，接下来只需用 Vitali 覆盖把导数为零的主体部分包住即可。
+
+\begin{proof}[零导数判据的证明]
+\textbf{思路：}导数为零意味着，在足够短的对称区间内，函数的波动比区间长度小得多。若这些区间互不相交，就能用定义域的总长度估计它们的像一共占多长。Vitali 选取漏掉的那部分还要用刚才的引理处理。
+
+固定 $a<b$，任给 $\varepsilon>0$。将端点单独处理，记 $D=(a,b)\setminus X$，则 $m(D)=b-a$。在每个 $x\in D$ 处，由 $f'(x)=0$ 知，所有充分小的对称开区间 $I=(x-\delta,x+\delta)$ 都满足
+\[
+ |f(y)-f(x)|\le\varepsilon |y-x|\qquad(y\in I).
+\]
+只保留落在稍大区间 $(a-\tfrac12,b+\tfrac12)$ 内的这类开区间，它们构成 $D$ 的 Vitali 覆盖。由§14.1 推论~\ref{cor:vitali-count17}，存在至多可数个两两不交的 $I_j=(x_j-\delta_j,x_j+\delta_j)$，使漏下的余集 $N=D\setminus\bigcup_j I_j$ 为零测集。这样便有如下覆盖
+\[
+ [a,b]\subseteq \bigl((X\cap[a,b])\cup\{a,b\}\bigr)\;\cup\; N\;\cup\;\bigcup_j I_j.
+\]
+现在分别看这三部分的像。第一部分至多可数，它的像也至多可数。第二部分 $N$ 即使不可数，也只含可导点，所以刚才的引理给出 $m(f(N))=0$。对第三部分只知道区间中心 $x_j$ 处的导数为零。好在每个 $y\in I_j$ 与中心的距离都小于 $\delta_j$，用中心处的差商估计就得到
+\[
+ f(I_j)\subseteq[f(x_j)-\varepsilon\delta_j,\,f(x_j)+\varepsilon\delta_j],
+\]
+故 $m^*(f(I_j))\le 2\varepsilon\delta_j=\varepsilon|I_j|$。由外测度的可数次可加性以及 $I_j\subset(a-\tfrac12,b+\tfrac12)$ 两两不交，
+\[
+ m(f([a,b]))\le 0+0+\sum_j \varepsilon|I_j|
+ \le\varepsilon(b-a+1).
+\]
+区间族和 $N$ 会随 $\varepsilon$ 改变，左端的 $f([a,b])$ 却固定不变。令 $\varepsilon\downarrow0$，得到 $m(f([a,b]))=0$。若 $f$ 在 $[a,b]$ 上取到两个不同的值，介值定理会使它的像包含这两个值之间的整段区间，矛盾。因为 $a,b$ 任意，$f$ 在整条实线上都是常数。
+
+若 $f$ 只在 $[a,b]$ 上有定义，一开始把区间都选在 $(a,b)$ 内即可。这样上界变成 $\varepsilon(b-a)$，同样能证明 $f$ 在 $[a,b]$ 上为常数。
+\end{proof}
+
+\textbf{倾斜图像与首次到达：零导数判据的初等证明。}\enspace 也可以绕开测度论，直接从连续函数的介值性质看清\emph{可数性}究竟用在何处。若 $f$ 非常值，取 $a<b$ 使 $f(a)\ne f(b)$；必要时将 $f$ 换为 $-f$，不妨设 $f(a)<f(b)$。选一个小于两端割线斜率的正数 $\lambda$，把图像轻轻向下“倾斜”：
+\[
+ 0<\lambda<\frac{f(b)-f(a)}{b-a},\qquad g(x)=f(x)-\lambda x .
+\]
+这样仍有 $g(b)>g(a)$，而在每个 $x\notin X$ 处都有 $g'(x)=-\lambda<0$。为看出矛盾，要找一个不属于 $X$ 且左差商非负的点。
+
+因为 $g(X\cap[a,b])$ 至多可数，可以在 $(g(a),g(b))$ 中选一个不属于它的数 $t$。由连续性，水平集 $\{x\in[a,b]:g(x)=t\}$ 非空且紧。取其最小元 $c$，这就是 $g$ \textbf{首次到达}高度 $t$ 的点。由选法，$c\in(a,b)\setminus X$，且对一切 $x\in[a,c)$ 有 $g(x)<t$，否则介值定理会给出更早到达 $t$ 的点。于是对所有充分小的 $h>0$，
+\[
+ \frac{g(c)-g(c-h)}{h}\ge0 .
+\]
+令 $h\downarrow0$ 取左导数得 $g'(c)\ge0$，与 $g'(c)=-\lambda<0$ 矛盾。
+
+\Needspace{8\baselineskip}
+\section{单调函数级数的逐项微分}\label{sec:seriesder17}
+
+函数项级数逐项求导，常要先检查导数级数是否一致收敛。各项都随 $x$ 单调不减时，若只求几乎处处能逐项求导，还需要这个条件吗？
+
+关键是把整段余项当成一个单调不减的函数。这样就能用§14.2 的导数积分不等式，只凭余项在两端的值估计它的导数积分。
+
+\begin{courseboard}
+\begin{theorem}[Fubini 逐项微分定理]\label{thm:fubini-der17}
+设 $f_k:[a,b]\to\R$ 各自单调不减，且对每个 $x\in[a,b]$，级数 $\sum_{k=1}^{\infty}f_k(x)$ 收敛到有限值 $F(x)$。则在几乎所有 $x\in(a,b)$ 处，$F$ 和所有 $f_k$ 均可微，并且
+\[
+                    F'(x)=\sum_{k=1}^{\infty} f_k'(x).
+\]
+\end{theorem}
+\end{courseboard}
+
+记余项为
+\[
+ R_n(x)=F(x)-\sum_{k=1}^n f_k(x)=\lim_{m\to\infty}\sum_{k=n+1}^m f_k(x).
+\]
+从左边的差看不出单调性，因为两个递增函数相减未必递增。从右边看，每个有限尾和在 $x<y$ 时都满足 $\sum_{k=n+1}^m f_k(x)\le\sum_{k=n+1}^m f_k(y)$。令 $m\to\infty$ 就有 $R_n(x)\le R_n(y)$。同样，$F$ 也单调不减。
+
+由§14.2 定理~\ref{thm:monotone-diff17}，$F$、所有 $f_k$ 和 $R_n$ 各自几乎处处可微。它们只有可数多个，去掉全部例外集的并，余下的点对每个 $n$ 都能用。对 $F=\sum_{k=1}^n f_k+R_n$ 和 $R_n=f_{n+1}+R_{n+1}$ 这两个有限和求导，得到
+\[
+ F'=\sum_{k=1}^{n} f_k'+R_n',\qquad
+ R_n'=f_{n+1}'+R_{n+1}'\ge R_{n+1}'\ge0.
+\]
+所以在共同可导点上，$R_n^\prime(x)$ 随 $n$ 递减到某个 $u(x)\ge0$。注意原函数值 $f_k(x)$ 可正可负，尾和 $R_n(x)$ 本身未必随 $n$ 递减。
+
+要让 $F^\prime$ 等于导数级数的和，只差证明 $u=0$ 几乎处处。因为 $u$ 非负，证明它的积分为零就够了。已知级数在 $a,b$ 两端点收敛，有 $R_n(a)\to 0$ 与 $R_n(b)\to 0$，从而 $R_n(b)-R_n(a)\to 0$。在公共例外集上把各导数统一补定义为 $0$，借助单调函数的导数积分不等式与 Fatou 引理，得到
+\[
+  0\le\int_a^b u(x)\,dx
+  \le \liminf_{n\to\infty}\int_a^b R_n'(x)\,dx
+  \le \lim_{n\to\infty}\bigl(R_n(b)-R_n(a)\bigr)=0.
+\]
+非负函数的积分为零推出 $u=0$ 几乎处处。回到有限和求导恒等式 $F'=\sum_{k=1}^{n}f_k'+R_n'$，令 $n\to\infty$ 即得 $F'(x)=\sum_{k=1}^{\infty}f_k'(x)$ 几乎处处成立。此外，由于 $0\le R_n'\le R_1'\in L^1([a,b])$，上面第二步的 Fatou 不等号还可加强为等号，直接调用控制收敛定理或对 $R_1'-R_n'\uparrow R_1'-u$ 用单调收敛定理即可。
+
+\textbf{端点收敛如何控制整个区间：}这里仅假设级数在两个端点 $a,b$ 处收敛，就能推出它在全区间上一致收敛。事实上，对任意 $m>n$，有限尾和 $T_{n,m}(x)=\sum_{k=n+1}^m f_k(x)$ 关于 $x$ 单调不减，因而被两端点夹在中间：
+\[
+ T_{n,m}(a)\le T_{n,m}(x)\le T_{n,m}(b).
+\]
+给定 $\varepsilon>0$，对两个端点分别用 Cauchy 条件，取两个起始指标中较大的一个。此后对任意 $m>n$，两端的尾和都在 $(-\varepsilon,\varepsilon)$ 内，中间所有的尾和自然也在其中。这正是一致收敛的 Cauchy 条件。令 $m\to\infty$，还得到
+\[
+ \sup_{x\in[a,b]}|R_n(x)|=\max\{|R_n(a)|,|R_n(b)|\}\longrightarrow0.
+\]
+这里的上确界把端点也算在内。一致收敛本身还不足以交换求导与求和，证明中用单调性控制了余项导数的积分。
+
+\ReadFurther{14-1}{1}{严格递增而导数几乎处处为零}
+
+\section{全变差、有界变差函数与 Jordan 分解}\label{sec:variation17}
+
+如果一个粒子先从 $0$ 走到 $1$，再从 $1$ 走回 $0$，净位移为零，路程却至少为 $2$。把 $x$ 看成时间，$f(x)$ 看成粒子在直线上的位置。只看 $f(b)-f(a)$ 会漏掉往返的运动。在若干时刻记录位置，把相邻两次记录的差取绝对值后相加，就得到路程的一个下界。对所有这样的记录取上确界，便得到全变差。这个定义也适用于有跳跃的函数。
+
+这一次，改掉一个点就会改掉答案。在 $[0,1]$ 上把零函数在 $1/2$ 处的值改为 $1$。分割错过它就只记到零，记下它就多了一上一下，全变差是 $2$。它和零函数的 $L^1$ 距离呢？依旧为零。下文计算变差时，要用给定函数逐点的值。
+
+\Needspace{10\baselineskip}
+\begin{courseconcept}
+\begin{definition}[全变差与有界变差函数]\label{def:variation17}
+给定 $f:[a,b]\to\R$ 和有限分割 $P=\{a=x_0<x_1<\cdots<x_m=b\}$，称 $v(f,P)=\sum_{i=1}^{m}|f(x_i)-f(x_{i-1})|$ 为 $f$ 沿 $P$ 的变差。对所有有限分割（包括所有 $m\in\Z_+$）取上确界，所得
+\[
+ V_a^b f=\sup_P v(f,P)
+\]
+称为 $f$ 在 $[a,b]$ 上的\textbf{全变差}（total variation）。若 $V_a^b f<\infty$，则称 $f$ 为\textbf{有界变差函数}（function of bounded variation），记所有这类函数构成的集合为 $\mathrm{BV}[a,b]$。约定 $V_a^a f=0$。
+\end{definition}
+\end{courseconcept}
+
+\begin{example}[连续函数的全变差可以无穷大]
+即使粒子的位置连续变化，走过的总路程也可能无穷大。关键在于，每次往返的距离虽然趋于零，这些距离之和却未必收敛。在 $[0,1]$ 上令 $f(0)=0$，并在 $(0,1]$ 上令 $f(x)=x\sin(1/x)$。由于 $|f(x)|\le x$，它在原点连续；然而在正弦因子取值 $1$ 的取样点
+\[
+ x_k=\frac{1}{\pi/2+2k\pi}\qquad(k\in\N)
+\]
+处有 $f(x_k)=x_k$。在相邻两个取样点之间，函数至少有一次回到零。若把这些往返都算进去，所得到的下界就是发散级数 $\sum_k x_k$ 的部分和。
+
+在相邻取样点之间插入零点 $z_k=1/((2k+1)\pi)$，则 $0<x_{k+1}<z_k<x_k<1$ 且 $f(z_k)=0$。取包含 $0,1$ 及 $x_0,z_0,\ldots,x_N,z_N$ 的有限分割，仅计各不相交区间 $[z_k,x_k]$ 上的爬升就给出
+\[
+ V_0^1 f\ge \sum_{k=0}^N |f(x_k)-f(z_k)|
+        =\sum_{k=0}^N\frac{1}{\pi/2+2k\pi}\longrightarrow\infty\qquad(N\to\infty).
+\]
+若只取 $x_k$ 而漏掉中间的零点，相邻取值之差的绝对值为 $x_k-x_{k+1}$。相加得到 $x_0-x_N$，只算出了递减的高度差，来回的变化就遗漏了。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[x=53cm,y=9.1cm,font=\small]
+  \draw[->,black!65] (-.003,0)--(.189,0) node[right] {$x$};
+  \draw[->,black!65] (0,-.176)--(0,.188) node[above] {$f(x)$};
+  \draw[dashed,black!38] (0,0)--(.178,.178) (0,0)--(.178,-.178);
+  \draw[accentblue,thick] plot[domain=5.6:100,samples=580,variable=\t]
+      ({1/\t},{sin(\t r)/\t});
+  \coordinate (X) at ({1/(2.5*pi)},{1/(2.5*pi)});
+  \coordinate (X0) at ({1/(2.5*pi)},0);
+  \coordinate (Z) at ({1/(3*pi)},0);
+  \draw[very thick,qabar] (Z) -- (X0);
+  \draw[densely dashed,qabar!85] (X) -- node[right=2pt,pos=0.72,font=\scriptsize,qabar!90!black]{高度 $x_1$} (X0);
+  \fill[qabar] (X) circle[radius=1.6pt] node[above=3pt,black] {$(x_1,x_1)$};
+  \fill[qabar] (Z) circle[radius=1.6pt] node[above left=2pt,black] {$z_1$};
+  \node[below=2pt] at (X0) {$x_1$};
+  \node[below left] at (0,0) {$0$};
+\end{tikzpicture}
+
+\smallskip
+{\small 曲线绘至 $x=1/100$。在每一段 $[z_k,x_k]$ 上，两个端点的高度差都是 $x_k$；图中加粗标出了 $k=1$ 的底段与对应高度差。}
+\end{minipage}
+\end{center}
+\end{example}
+
+\subsection{实线性、单调函数与 Lipschitz 函数}
+若两个函数各自走过的总路程都有限，它们的和会不会有无限长的路程？先固定同一个分割 $P$。每一段上，和函数的增量绝对值都不超过两个函数各自的增量绝对值之和。乘上常数只会让每段的绝对增量乘上常数的绝对值。再对全体分割取上确界，就有
+\[
+  V_a^b(\alpha f+\beta g)\le |\alpha| V_a^b f+|\beta|V_a^b g
+            \qquad(f,g\in\mathrm{BV}[a,b],\ \alpha,\beta\in\R).
+\]
+常函数的变差为零，因此 $\mathrm{BV}[a,b]$ 是一个实线性空间。先看两类最基本的成员：
+\begin{itemize}
+  \item \textbf{闭区间上的单调函数：}若 $f$ 单调不减，粒子全程单向运动不折返，每一段增量非负，故任何分割上的变差和都恒等于净位移 $f(b)-f(a)$；对单调不增函数取 $-f$，即知一切实值单调函数在闭区间上的全变差恰为 $|f(b)-f(a)|$。（此处依赖两端点值有限；在开区间上，单调函数仍可能趋于无穷而变差无界。）
+  \item \textbf{Lipschitz 函数：}若 $f$ 满足 $|f(y)-f(x)|\le L|y-x|$（即运动速率有统一上界 $L$），则对任意分割 $P$ 都有
+  \[
+   v(f,P)\le L\sum_{i=1}^{m}(x_i-x_{i-1})=L(b-a),
+   \qquad V_a^b f\le L(b-a).
+  \]
+  这一上界完全独立于分割的点数与细度。
+\end{itemize}
+
+\subsection{区间可加性与 Jordan 分解}
+若一个粒子在时刻 $x$ 到达某处，又在时刻 $y$ 到达另一处，它在这段时间内走过的路程至少是两处之间的距离。我们想用这件事把一个有界变差函数写成两个单调函数之差。
+
+固定 $f\in\mathrm{BV}[a,b]$，令 $v(x)=V_a^x f$，表示从时刻 $a$ 到时刻 $x$ 累计走过的路程。要把 $v(y)-v(x)$ 看成从 $x$ 到 $y$ 这段路程，先要证明把区间分成两段后，两段变差之和等于原来的变差。我们要证的是，对一切 $a\le x<y\le b$，
+\[
+ v(y)-v(x)=V_x^y f\ge |f(y)-f(x)|
+\]
+（后一不等式只需在 $[x,y]$ 上取两点分割 $\{x,y\}$ 即可）。把绝对值拆开，就得到 $v(y)-v(x)\ge\pm(f(y)-f(x))$。即 $v+f$ 和 $v-f$ 都单调不减，而两者之差恰好是 $2f$。这就找到了把 $f$ 写成两个单调函数之差的办法。
+
+\textbf{区间可加性的两向估计：}设 $a<x<y$。若分割 $P$ 的一小段 $[u,v]$ 跨过 $x$，插入 $x$ 会把 $|f(v)-f(u)|$ 换成 $|f(x)-f(u)|+|f(v)-f(x)|$。由三角不等式，分割和只会增大或不变。新分割可在 $x$ 处切成两段，所以
+\[
+ v(f,P)\le v(f,P\cup\{x\})\le V_a^x f+V_x^y f.
+\]
+对 $P$ 取上确界，得到 $V_a^y f\le V_a^x f+V_x^y f$。
+
+反过来，两边的上确界未必有分割能取到。给定 $\varepsilon>0$，在两段各取一个分割，使分割和离各自的上确界不到 $\varepsilon/2$。把它们拼在一起，分割和恰好相加，所以 $V_a^y f\ge V_a^x f+V_x^y f-\varepsilon$。令 $\varepsilon\downarrow0$ 就得到等号。$x=a$ 时用 $V_a^a f=0$ 即可。
+
+\begin{courseboard}
+\begin{theorem}[Jordan 分解定理]\label{thm:jordan17}
+实函数 $f$ 属于 $\mathrm{BV}[a,b]$，当且仅当存在两个单调不减函数 $g,h:[a,b]\to\R$ 使得 $f=g-h$。
+\end{theorem}
+\end{courseboard}
+
+若 $f=g-h$，则沿任一分割，$f$ 的变差至多为 $g,h$ 的变差之和。两者都单调不减，所以这个和就是 $g(b)-g(a)+h(b)-h(a)$，与分割无关。于是 $f$ 有界变差。
+
+反过来，令 $v(x)=V_a^x f$。把累计上升量和累计下降量相加，得到总路程 $v(x)$，相减得到净增量 $f(x)-f(a)$。给两者各添一个初值，使初值之和为 $0$、之差为 $f(a)$，就应有 $g+h=v$、$g-h=f$。联立解出
+\[
+ g(x)=\frac{v(x)+f(x)}{2},\qquad
+ h(x)=\frac{v(x)-f(x)}{2}.
+\]
+对任意 $a\le x<y\le b$，记 $d=f(y)-f(x)$。借助前面的变差估计 $V_x^y f\ge |d|$，立即算出
+\[
+ \begin{aligned}
+   2\bigl(g(y)-g(x)\bigr)&=V_x^y f+d\ge |d|+d\ge0,\\
+   2\bigl(h(y)-h(x)\bigr)&=V_x^y f-d\ge |d|-d\ge0.
+ \end{aligned}
+\]
+故 $g,h$ 皆单调不减，Jordan 分解证毕。
+
+由此可见，$\mathrm{BV}[a,b]$ 正是\textbf{包含所有单调函数的最小实线性空间}：它包含每个单调函数，而任何含有全体单调函数的实线性空间也必包含它们的差。把两个单调函数的间断点集及不可微点集分别取并，还能得到下列结论。
+
+\begin{courseboard}
+\begin{corollary}[有界变差函数的正则性与几乎处处可微性]
+若 $f\in\mathrm{BV}[a,b]$，则：
+\begin{enumerate}
+  \item $f$ 在 $[a,b]$ 上有界（$|f(x)|\le|f(a)|+V_a^b f$），且至多有可数个间断点（全部为第一类间断点），故 $f$ 自动在 $[a,b]$ 上 Riemann 可积；
+  \item $f$ 在 $(a,b)$ 上几乎处处存在有限导数 $f'$。事实上，取 Jordan 分解 $f=g-h$，去掉 $g,h$ 不可微的两个零测集，余下每一点都有 $f'(x)=g'(x)-h'(x)$。特别地，闭区间上的 Lipschitz 函数几乎处处可微。
+\end{enumerate}
+\end{corollary}
+\end{courseboard}
+
+第 1 条同样由 Jordan 分解 $f=g-h$ 立即得出：两个单调不减函数各自有界，且内点的左右极限和端点的区间内单侧极限均存在、间断点至多可数（§2.5），两者的差仍保持这些性质，再由§12.5 的 Lebesgue 判别准则便知 $f$ 自动 Riemann 可积。
+
+\textbf{正负变差与极小性：}
+Jordan 分解 $f=g-h$ 并不唯一：给 $g,h$ 同时加上任意单调不减函数 $w$ 仍得到一组有效分解。但由构造式 $v(x)=V_a^x f$ 导出的
+\[
+ P(x):=\frac{v(x)+f(x)-f(a)}{2},\qquad
+ N(x):=\frac{v(x)-f(x)+f(a)}{2}
+\]
+（分别称为 $f$ 在 $[a,x]$ 上的\textbf{正变差}与\textbf{负变差}）具有独特的极小性：它们满足 $P(a)=N(a)=0$、$f(x)-f(a)=P(x)-N(x)$ 且 $V_a^x f=P(x)+N(x)$。事实上，对任意单调不减分解 $f=g_1-h_1$，记 $G(x)=g_1(x)-g_1(a)$、$H(x)=h_1(x)-h_1(a)$。由变差的次可加性，
+\[
+ G(x)+H(x)=V_a^x g_1+V_a^x h_1\ge V_a^x f=P(x)+N(x).
+\]
+又因 $G-H=P-N$，两式相加、相减就得 $G(x)\ge P(x)$、$H(x)\ge N(x)$。即在每个时刻 $x$，这两个量分别给出实现同一运动所必需的最少上升量和最少下降量。现在对 $P,N$ 使用 §14.2 的单调函数导数积分不等式。由 $f=f(a)+P-N$ 与 $P+N=v$ 得
+\[
+ \int_a^b |f'|\le\int_a^b (P'+N')\le P(b)+N(b)=V_a^b f.
+\]
+
+\ReadFurther{14-2}{2}{有界变差函数的乘积与完备性}
+
+同一个函数的端点增量、导数的绝对值积分和全变差，能不能取三个不同的数？把连续增长与一次跳跃放在一起就能看到。
+
+\begin{example}[净增量、导数积分与全变差]
+设 $F$ 为 $[0,1]$ 上的标准 Cantor 函数，$c=1/2$。令
+\[
+ u(x)=x+F(x),\qquad J(x)=2\ind_{[c,1]}(x),\qquad f(x)=u(x)-J(x).
+\]
+连续递增的 $u$ 从 $0$ 升到 $2$，而 $f$ 在 $c$ 处向下跳 $2$。试求净增量 $f(1)-f(0)$、导数积分 $\int_0^1 |f'|$ 以及累计变差 $v(x)=V_0^x f$。
+
+由端点值得 $f(1)-f(0)=0$。在三分 Cantor 集的补集上 $F$ 局部恒定，$J$ 在 $c$ 以外也局部恒定。去掉 Cantor 集和点 $c$ 后，有 $f'=1$，故 $\int_0^1 |f'|=1$。
+
+当 $x<c$ 时，$f=u$ 在 $[0,x]$ 上递增，故 $v(x)=u(x)$。当 $x\ge c$ 时，两个单调函数的变差给出上界 $v(x)\le u(x)+2$。为逼近这个数，分割必须分辨 $c$ 附近的下跳。取 $0<\delta<1/6$，则 $c-\delta$ 和 $c$ 均在 Cantor 函数的同一段平台 $(1/3,2/3)$ 上，故 $u(c)-u(c-\delta)=\delta$。在 $[0,x]$ 中以 $0,c-\delta,c,x$ 为分点（$x=c$ 时只保留一个 $c$），这个分割的变差和为
+\[
+ u(c-\delta)+(2-\delta)+u(x)-u(c)=u(x)+2-2\delta .
+\]
+令 $\delta\downarrow0$，上下界合起来给出 $v(x)=u(x)+J(x)$，特别地 $V_0^1 f=4$。这四个单位中，线性项贡献 $1$，Cantor 函数的连续增长贡献 $1$，一次下跳贡献 $2$。代回 Jordan 分解的构造，得到的两个分量恰是原来的连续增函数和跳跃函数，
+\[
+ \frac{v+f}{2}=u,\qquad \frac{v-f}{2}=J.
+\]
+\end{example}
+若连续函数在原点附近反复振荡，可以把相邻的峰点和零点选进同一个分割。§14.5 开头的 $x\sin(1/x)$ 是临界情形。让振幅和频率各带一个可调的幂次，便能看清有限变差的分界。
+
+\ReadFurther{14-3}{3}{幂次振荡函数的变差判据}
+
+\textbf{导数的积分能算出多少变化？}回到开头的 Cantor 函数 $F$。它单调不减，所以全变差和端点增量都是 $1$。可是它在挖去的每个开区间上都不变。这些区间的长度加起来已是 $1$，剩下的点虽然足以让函数从 $0$ 升到 $1$，在计算导数的积分时却不占任何长度。因此 $\int_0^1 F'=0$。
+
+Vitali 覆盖让我们能在不重复计算增量的条件下比较斜率，证明单调函数几乎处处可微。借助 Jordan 分解，允许上升和下降的有界变差函数也几乎处处可微。但把 $|f'|$ 积起来只能保证得到全变差的一个下界。若把次序倒过来，先取可积函数 $g$，令 $H(x)=\int_a^x g(t)\,dt$，再求 $H'$，能否得到 $g$？注意 $H$ 在一段区间上的差商就是 $g$ 在这段上的平均值。下一回从越来越小的区间和球上的平均值入手。
+
+\Needspace{18\baselineskip}
+
+\Needspace{9\baselineskip}\section*{本回拓展与选读}
+\noindent\hyperref[recap:14]{\textcolor{CourseRecall}{\small 暂时跳过选读，直接读本回复习}}\par
+
+\StudyFurther{14-1}{1}{14.4}{严格递增而导数几乎处处为零}
+枚举 $(0,1)$ 中的全体有理数 $q_1,q_2,\ldots$，令 $f_k(x)=2^{-k}\ind_{[q_k,1]}(x)$。每一项都是在 $q_k$ 处向上跃升的单个台阶，级数 $F=\sum_{k\ge1}f_k$ 在 $[0,1]$ 上一致收敛。任取 $x<y$，开区间 $(x,y)$ 中必含某个有理数 $q_k$，于是 $F(y)-F(x)\ge2^{-k}>0$，可见 $F$ 是\textbf{严格递增}函数。另一方面，每个台阶除跳点外导数恒为零；由 Fubini 逐项微分定理，立刻得出 $F'=0$ 几乎处处。
+
+这个函数在每个 $q_k$ 处跳跃 $2^{-k}$。事实上，去掉第 $k$ 项，其余各项在 $q_k$ 连续，由一致收敛知它们的和也在该点连续。所有跳跃量相加恰好等于 $1=F(1)-F(0)$。与第~\ref{sec:zero-derivative-countable}~节的 Cantor 函数对照，可以看到两种导数积分没有记录的增长。Cantor 函数连续，在 Cantor 集的每个互补区间上恒定。这里的 $F$ 在任一区间上都严格递增，全部增长却来自可数个跳跃。例子的构造见周民强《实变函数论》（第 3 版）第五章 §5.1，印刷第 210 页例 5。逐项微分定理为该节定理 5.3。
+
+\StudyFurther{14-2}{2}{14.5}{有界变差函数的乘积与完备性}
+$\mathrm{BV}[a,b]$ 不仅是实线性空间，还对逐点乘法封闭，构成一个实代数。事实上，对 $f,g\in\mathrm{BV}[a,b]$，二者均有界，令 $\|f\|_\infty=\sup_{[a,b]}|f|$、$\|g\|_\infty=\sup_{[a,b]}|g|$。对任意分割的每一小段，利用恒等式
+\[
+ f(x_i)g(x_i)-f(x_{i-1})g(x_{i-1})
+ =f(x_i)\bigl(g(x_i)-g(x_{i-1})\bigr)+g(x_{i-1})\bigl(f(x_i)-f(x_{i-1})\bigr)
+\]
+取绝对值求和并取上确界，即得 $V_a^b(fg)\le \|f\|_\infty V_a^b g+\|g\|_\infty V_a^b f<\infty$。这里 $\|f\|_\infty=\sup_{[a,b]}|f|$ 取遍所有点。改变一个点的值就可能改变变差，例如区间内单点的示性函数几乎处处为零，全变差却为 $2$。
+
+为什么还要在变差上加一个端点值？因为变差为零只能说明函数是常数，须再配以 $f(a)=0$ 才能断定这个常数必为零，因此令 $\|f\|_{\mathrm{BV}}=|f(a)|+V_a^b f$。前面的线性估计给出三角不等式，逐段计算还可知 $V_a^b(\lambda f)=|\lambda|V_a^b f$，所以这确实是范数。
+
+设 $(f_n)$ 在此范数下是 Cauchy 列。因为 $\|f_n-f_m\|_\infty\le\|f_n-f_m\|_{\mathrm{BV}}$，它也是一致 Cauchy 列，故一致收敛到某个函数 $f$。还要证明变差也能控制住。任给 $\varepsilon>0$，取 $N$ 使 $m,n\ge N$ 时
+\[
+ |f_n(a)-f_m(a)|+v(f_n-f_m,P)\le\|f_n-f_m\|_{\mathrm{BV}}<\varepsilon
+\]
+对一切分割 $P$ 成立。先固定 $n$ 和 $P$。分割和只有有限项，所以可逐项令 $m\to\infty$，把左边的 $f_m$ 换成 $f$，上界为 $\varepsilon$。这个界与 $P$ 无关，现在才对 $P$ 取上确界。于是 $f_n-f$ 有界变差，故 $f=f_n-(f_n-f)$ 也有界变差，且 $\|f_n-f\|_{\mathrm{BV}}\le\varepsilon$。这就证明了完备性。
+
+\StudyFurther{14-3}{3}{14.5}{幂次振荡函数的变差判据}
+设 $\alpha,\beta>0$，在 $[0,1]$ 上定义 $f_{\alpha,\beta}(0)=0$ 且 $f_{\alpha,\beta}(x)=x^\alpha\sin(x^{-\beta})$（$0<x\le 1$）。试确定 $f_{\alpha,\beta}\in\mathrm{BV}[0,1]$ 的充要条件。
+
+\textbf{结论：}$f_{\alpha,\beta}\in\mathrm{BV}[0,1]$ 当且仅当 $\alpha>\beta$。
+
+\begin{itemize}
+  \item \textbf{当 $\alpha\le\beta$ 时变差无穷：}对每个 $k\in\Z_+$，取正弦因子为 $1$ 的点及相邻零点
+  \[
+    x_k=\Bigl(\frac{\pi}{2}+2k\pi\Bigr)^{-1/\beta},\qquad
+    z_k=\bigl((2k+1)\pi\bigr)^{-1/\beta}.
+  \]
+  直接比较可知 $0<x_{k+1}<z_k<x_k<1$，且 $f_{\alpha,\beta}(x_k)=x_k^\alpha$、$f_{\alpha,\beta}(z_k)=0$。取包含 $0,1$ 及 $x_1,z_1,\dots,x_N,z_N$ 的分割，仅计各不相交子段 $[z_k,x_k]$ 得
+  \[
+    V_0^1 f_{\alpha,\beta}
+    \ge\sum_{k=1}^N |f_{\alpha,\beta}(x_k)-f_{\alpha,\beta}(z_k)|
+    =\sum_{k=1}^N\Bigl(\frac{\pi}{2}+2k\pi\Bigr)^{-\alpha/\beta}.
+  \]
+  因 $\alpha/\beta\le 1$，右端与发散的 $p$-级数 $\sum k^{-\alpha/\beta}$ 同阶，令 $N\to\infty$ 得 $V_0^1 f_{\alpha,\beta}=\infty$。
+  \item \textbf{当 $\alpha>\beta$ 时变差有限：}$f_{\alpha,\beta}$ 在 $(0,1]$ 上连续可微，且
+  \[
+    |f'_{\alpha,\beta}(x)|
+    =\bigl|\alpha x^{\alpha-1}\sin(x^{-\beta})-\beta x^{\alpha-\beta-1}\cos(x^{-\beta})\bigr|
+    \le \alpha x^{\alpha-1}+\beta x^{\alpha-\beta-1}.
+  \]
+  由于 $\alpha>\beta>0$，两项幂指数均严格大于 $-1$，故 $f'_{\alpha,\beta}\in L^1((0,1])$ 且
+  \[
+    \int_0^1 |f'_{\alpha,\beta}(x)|\,dx
+    \le \int_0^1\bigl(\alpha x^{\alpha-1}+\beta x^{\alpha-\beta-1}\bigr)\,dx
+    =1+\frac{\beta}{\alpha-\beta}=\frac{\alpha}{\alpha-\beta}<\infty.
+  \]
+  这个积分估计怎样给出变差的上界？取任意有限分割 $0=t_0<t_1<\cdots<t_m=1$，简记 $f=f_{\alpha,\beta}$。从第二段起，$f$ 在每个闭区间上连续可微，可用经典微积分基本定理得到 $|f(t_i)-f(t_{i-1})|\le\int_{t_{i-1}}^{t_i}|f'|$。
+
+  第一段含有原点，先避开它。对 $0<s<t_1$ 有
+  \[
+    |f(t_1)-f(s)|\le \int_s^{t_1}|f'(x)|\,dx\le \int_0^{t_1}|f'(x)|\,dx .
+  \]
+  因为 $f(s)\to f(0)$，令 $s\downarrow0$ 就得到第一段所需的估计。把各段相加，得 $v(f,P)\le\alpha/(\alpha-\beta)$。右端与分割无关，所以 $V_0^1 f<\infty$。
+\end{itemize}
+固定振幅 $x^2$，只改变振荡的快慢。取 $\alpha=2,\beta=1$（即 $x^2\sin(1/x)$）属于 $\mathrm{BV}[0,1]$；而取 $\alpha=2,\beta=2$（即§1.1 问题二提到的 $x^2\sin(x^{-2})$），该函数在 $[0,1]$ 上\emph{处处可微}（原点导数为 $0$），却因 $\alpha=\beta$ 而全变差无穷，导数也不可积。后一断言可直接从前面的分割看出。对每段 $[z_k,x_k]$ 用经典微积分基本定理，得 $\int_{z_k}^{x_k}|f_{\alpha,\beta}^\prime|\ge x_k^\alpha$。这些区间两两不交，而当 $\alpha=\beta=2$ 时，右端之和发散。
+
+\begin{chapterreview}
+\label{recap:14}
+\ReviewSection{Vitali 覆盖与五倍球选球}
+
+用短区间比较左右割线的斜率，区间重叠会使增量重复计算。怎样选出不交的区间，又尽量少漏掉要考察的点？先在 $\R^n$ 中对球作这样的选取。
+
+\par\smallskip\noindent \textbf{Vitali 覆盖定理与选球列的有限截取：}设 $E\subseteq\R^n$，$m^*(E)<\infty$，不要求 $E$ 可测。设 $\mathcal B$ 是一族正半径的开球或闭球。若对任意 $x\in E$ 和 $\eta>0$，总有 $B\in\mathcal B$ 使 $x\in B$ 且 $\diam(B)<\eta$，就称它为 $E$ 的 \textbf{Vitali 覆盖}。点 $x$ 不必是球心。
+
+给定 $\varepsilon>0$，可从 $\mathcal B$ 中选出至多可数个两两不交的球 $B_i$，使 $m^*(E\setminus\bigcup_i B_i)=0$，且 $\sum_i m(B_i)<m^*(E)+\varepsilon$。若只取其中的前 $k$ 个，记 $S_k=\bigcup_{i=1}^k B_i$。取 $k$ 足够大（有限时可全部取出，空集可取空族），则
+\[
+  m^*(E\setminus S_k)<\varepsilon,\qquad
+  m^*(E)-\varepsilon<m^*(E\cap S_k)\le\sum_{i=1}^k m(B_i)<m^*(E)+\varepsilon.
+\]
+余集零测说的是整列。若 $E$ 不可测，总体积的上界不能保证 $m^*(S_k\setminus E)$ 很小。
+
+\textbf{有限选取能否只漏零测集？}\enspace 以 $(0,1)$ 内所有非退化闭区间作 Vitali 覆盖，任意有限个区间的并与两端点都有正距离，漏掉的长度必为正。
+
+\begin{enumerate}
+  \item \textbf{先控制总体积：}取开集 $G\supseteq E$ 使 $m(G)<m^*(E)+\varepsilon$，只保留球族 $\mathcal B_G=\{B\in\mathcal B:B\subseteq G\}$。若 $x\in E$，则 $B(x,\rho)\subseteq G$ 对某个 $\rho>0$ 成立。选含 $x$ 且直径小于 $\min(\eta,\rho)$ 的球，仍得 Vitali 覆盖。不交子族的体积和至多为 $m(G)$，故各球半径也有共同上界。
+  \item \textbf{贪心选球与必相交性：}令 $\mathcal B_0=\mathcal B_G$，每次在与已选球全不交的候选族 $\mathcal B_i$ 中取 $B_{i+1}$，使 $r(B_{i+1})>\frac12\sup_{B\in\mathcal B_i}r(B)$。球面可夹在任意薄的同心球壳内，故边界取舍不影响球的体积。若无限进行，$\sum_i m(B_i)=\sum_i\omega_n r(B_i)^n\le m(G)<\infty$ 推出 $r(B_i)\to 0$；倘若某球 $B\in\mathcal B_G$ 与所有入选球皆不交，则 $0<r(B)<2r(B_{i+1})\to 0$ 矛盾。故每个 $B\in\mathcal B_G$ 必与某个入选球相交（若经有限步后候选族已空，则不再有与已选球全不交的球）。
+  \item \textbf{首次相交与同心五倍球：}设球心为 $c_j$、半径为 $r_j$ 的 $B_j$ 是\emph{最早}与 $B$ 相交的入选球，则 $B\in\mathcal B_{j-1}$，故 $r(B)<2r_j$。取交点 $z\in B\cap B_j$，由三角不等式对任意 $y\in B$ 有 $|y-c_j|\le|y-z|+|z-c_j|\le 2r(B)+r_j<5r_j$，因此 $B\subseteq\widehat B_j:=B(c_j,5r_j)$。（一般比例 $\theta\in(0,1)$ 对应倍数 $1+2/\theta$；有限球族取最大半径时可用闭三倍球）
+  \item \textbf{估计余集：}记 $K_k=\bigcup_{i=1}^k\overline{B_i}$。若 $x\in E\setminus K_k$，可选含 $x$ 且直径小于 $d(x,K_k)$ 的候选球。它只能与第 $k$ 步以后的球相交，故 $E\setminus K_k\subseteq\bigcup_{j>k}\widehat B_j$。又 $K_k\setminus S_k$ 只在有限个零测球面上，故
+  \[
+    m^*(E\setminus S_k)\le\sum_{j>k}m(\widehat B_j)=5^n\sum_{j>k}m(B_j)\longrightarrow 0\qquad (k\to\infty).
+  \]
+  有限停止时余集已零测。选足大的 $k$ 使 $m^*(E\setminus S_k)<\varepsilon$，再由 $m^*(E)\le m^*(E\cap S_k)+m^*(E\setminus S_k)$ 与 $\sum_{i=1}^k m(B_i)\le m(G)<m^*(E)+\varepsilon$ 得到所求的上下界。
+\end{enumerate}
+
+\Needspace{9\baselineskip}
+\ReviewSection{用两次 Vitali 覆盖证明单调函数几乎处处可微}
+
+\par\smallskip\noindent \textbf{单调函数的 Lebesgue 微分定理：}若 $f:[a,b]\to\R$ 单调不减，则 $f'$ 几乎处处存在且有限，并且
+\[
+ 0\le\int_a^b f'(x)\,dx\le f(b)-f(a).
+\]
+单调不增函数的可微性由对 $-f$ 应用此定理得到。
+
+记 $D^+,D_+$ 为右差商的上、下极限，$D^-,D_-$ 为左差商的上、下极限。以下设 $f$ 单调不减，故四者均非负。同侧的下极限 $\le$ 上极限；要使四者在扩充实数中相等，只缺两个交叉不等式 $D^+f\le D_-f$、$D^-f\le D_+f$。
+
+若 $D_-f<D^+f$，就在两者之间插入一对正有理数 $s<r$。固定这对数，记 $E=\{D_-f<s<r<D^+f\}$、$M=m^*(E)\le b-a$。若 $M>0$，取 $0<\varepsilon<M/2$。
+
+要用单调性比较两批增量，必须把第二批区间放进第一批区间内，仅仅使两批的总长接近还不够。第一次用§14.1 的有限选取，选出向左的区间 $I_i=[x_i-h_i,x_i]$，各段斜率小于 $s$，且 $\sum h_i<M+\varepsilon$。去掉有限个端点，剩下的开集 $U=\bigcup_i\operatorname{int}I_i$ 仍满足 $m^*(E\cap U)>M-\varepsilon$。第二次在 $E\cap U$ 选向右的区间 $J_j=[y_j,y_j+\ell_j]\subset U$，各段斜率大于 $r$。这次再漏掉不到 $\varepsilon$，故 $\sum\ell_j>M-2\varepsilon$。每次选出的区间都两两不交。记 $\Delta f([u,v])=f(v)-f(u)$，则
+\[
+ r(M-2\varepsilon)<\sum_j\Delta f(J_j)
+    \le\sum_i\Delta f(I_i)<s(M+\varepsilon)
+\]
+中间一步用到每个 $J_j$ 都落在某个 $I_i$ 内，且 $f$ 在空隙上的增量非负。令 $\varepsilon\downarrow0$ 得 $rM\le sM$，这与 $r>s$ 和 $M>0$ 矛盾，故 $M=0$。对有理数对取可数并得 $D^+f\le D_-f$ 几乎处处。对 $g(t)=-f(-t)$ 应用同一结论，便得另一个方向。
+
+公共斜率还可能为 $+\infty$。在 $b$ 右侧将 $f$ 常值延拓，取 $g_n(x)=n(f(x+1/n)-f(x))\ge0$。它在上述满测集上趋于公共斜率。当 $1/n<b-a$ 时，积分后把平移前后重叠部分消去，右端多出的长度 $1/n$ 上函数恒取 $f(b)$，于是
+\[
+ \int_a^b g_n=f(b)-n\int_a^{a+1/n}f(t)\,dt\le f(b)-f(a).
+\]
+对 $g_n$ 用 Fatou 引理，公共斜率的积分有限，于是它几乎处处有限，这才得到通常的导数和所需的积分不等式。
+
+\ReviewSection{导数为零与常值判据}
+
+标准 Cantor 函数 $F$ 在每个挖去的开中段上恒定，所以 $F'=0$ 几乎处处，而 $F(1)-F(0)=1$。若 $f\in C([a,b])$ 且除至多可数集 $X$ 外在每个内点可导、导数为零，则 $f$ 必为常数。把端点并入 $X$，则 $f(X)$ 至多可数。在其余各点取包含于 $(a,b)$ 的对称小区间，满足 $|f(y)-f(x)|\le\varepsilon|y-x|$。用 Vitali 定理选出至多可数个两两不交的区间，像的总长度至多为 $\varepsilon(b-a)$。漏下的零测集全由可导点组成，其像也零测。最后一项依靠把有限差商的斜率界和邻域半径统一到可数多块，使每块上的限制都是 Lipschitz。具体地，用整数 $m,n$ 指定斜率界 $m$ 与半径 $1/n$，再用有限个长度小于 $1/n$ 的小区间覆盖 $[a,b]$，将这层点集分别与各小区间相交。同一块的两点相距小于 $1/n$，就能直接用斜率界 $m$ 比较。令 $\varepsilon\downarrow0$，连续像 $f([a,b])$ 是长度为零的区间，只能是一点。
+
+\Needspace{5\baselineskip}
+\textbf{补充证法：}若函数非常值，必要时换成 $-f$，可取 $a<b$ 使 $f(a)<f(b)$。再取小于其割线斜率的 $\lambda>0$，则 $g=f-\lambda x$ 仍有净上升。从 $(g(a),g(b))$ 中挑一个高度避开可数集 $g(X)$。第一次到达这个高度的点属于好点，左差商非负，却应有 $g'=-\lambda<0$，矛盾。
+
+\ReviewSection{单调函数级数的逐项微分}
+设每个 $f_k:[a,b]\to\R$ 都随 $x$ 单调不减，且 $F(x)=\sum_{k\ge1}f_k(x)$ 处处收敛到有限值。则 $F'=\sum_{k\ge1} f_k'$ 几乎处处成立。记尾和 $R_n=\sum_{k>n}f_k$，它与 $F$ 仍单调不减。在这些函数和各项同时可微的满测集上，$F'=\sum_{k\le n}f_k'+R_n'$，而 $R_n'=f_{n+1}'+R_{n+1}'\ge R_{n+1}'\ge0$。于是 $R_n'\downarrow u\ge0$。借助端点处的收敛，
+\[
+      0\le\int_a^b u\le\liminf_n\int_a^b R_n'
+        \le\lim_n\bigl(R_n(b)-R_n(a)\bigr)=0.
+\]
+故 $u=0$ 几乎处处。这里各 $f_k$ 对 $x$ 的单调性保证了导数非负，再由尾项恒等式得到 $R_n'$ 对 $n$ 的单调性。
+
+对有限尾和 $T_{n,m}$ 还有 $T_{n,m}(a)\le T_{n,m}(x)\le T_{n,m}(b)$。故端点级数收敛已足以使原级数一致收敛，余项导数趋零另由上述积分估计保证。
+
+\Needspace{22\baselineskip}
+\ReviewSection{全变差与 Jordan 分解}
+把 $f(x)$ 看作沿竖轴的位移，全变差 $V_a^b f=\sup_P\sum_{i=1}^m|f(x_i)-f(x_{i-1})|$ 记录的是往返走过的总路程（取遍一切有限分割 $P=\{a=x_0<\cdots<x_m=b\}$）。$V_a^b f<\infty$ 即 $f\in\mathrm{BV}[a,b]$。按同一分割逐段用三角不等式，可知有界变差函数的实线性组合仍有界变差。乘积也有界变差（$V_a^b(fg)\le\|f\|_\infty V_a^b g+\|g\|_\infty V_a^b f$，此处 $\|\cdot\|_\infty$ 取逐点上确界），且在范数 $\|f\|_{\mathrm{BV}}=|f(a)|+V_a^b f$ 下构成 Banach 空间。单调函数的全变差等于 $|f(b)-f(a)|$，$L$-Lipschitz 函数的全变差至多为 $L(b-a)$。连续性本身不保证总路程有限。例如对 $f(x)=x\sin(1/x)$（$f(0)=0$），在分割中交替纳入正弦因子取值 $1$ 的点 $x_k=(\pi/2+2k\pi)^{-1}$ 与零点 $z_k=((2k+1)\pi)^{-1}$，变差至少为 $\sum_{k=0}^N x_k\to\infty$。
+
+\par\smallskip\noindent \textbf{Jordan 分解的构造与推论：}设 $f\in\mathrm{BV}[a,b]$，令 $v(x)=V_a^x f$。给 $[a,y]$ 的分割补上 $x$，三角不等式保证变差和不会减小。将分割在此处切开，再反过来把两边接近各自上确界的分割拼起来，得到 $v(y)-v(x)=V_x^y f\ge|f(y)-f(x)|$。因此，在 $v$ 的增量上加上或减去 $f$ 的增量，结果都非负。于是 $g=(v+f)/2$、$h=(v-f)/2$ 均单调不减，且 $f=g-h$。
+
+减去各自的初值得到正、负变差 $P,N$，记录上升和下降各自的总量。这一分解满足 $V_a^b g+V_a^b h=V_a^b f$。由三角不等式，其他分解的变差之和不会更小。反过来，单调函数都有界变差，它们的差也有界变差。故 $\mathrm{BV}[a,b]$ 是包含所有单调函数的最小实线性空间。它的成员有界，间断点至多可数且均为第一类，因而 Riemann 可积。它们还几乎处处有有限导数，且 $\int_a^b|f'|\le V_a^b f$。
+
+\textbf{补充例题：}（1）令 $F$ 为标准 Cantor 函数，$u=x+F(x)$，$J=2\ind_{[1/2,1]}$，$f=u-J$。端点净增量为 $0$，而 $f'=1$ 几乎处处；把 $1/2-\delta$ 与 $1/2$ 纳入分割再令 $\delta\downarrow0$ 得 $v(x)=u(x)+J(x)$，故 $\int_0^1|f'|=1$、$V_0^1 f=4$，且 $(v+f)/2=u$、$(v-f)/2=J$。（2）振荡函数 $f_{\alpha,\beta}(x)=x^\alpha\sin(x^{-\beta})$（$f_{\alpha,\beta}(0)=0$，$\alpha,\beta>0$）属于 $\mathrm{BV}[0,1]$ 当且仅当 $\alpha>\beta$（$\alpha\le\beta$ 用正峰与零点得发散 $p$-级数；$\alpha>\beta$ 时在每一小段用微积分基本定理，首段由 $x>0$ 取极限至 $0$，得 $V_0^1 f_{\alpha,\beta}\le\int_0^1|f'_{\alpha,\beta}|\le\alpha/(\alpha-\beta)$）。特别地，$x^2\sin(x^{-2})$ 处处可微却变差无穷。
+\end{chapterreview}
+
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+Vitali 覆盖定理的一维区间版本及其在单调函数几乎处处可微性中的应用，见主教材周民强 第五章 §5.1（印刷第 202–203 页，定义~5.1、例~1 与定理~5.1；第 203 页注记亦给出 $\R^n$ 中闭方体族的可数几乎覆盖版）；高维欧氏空间中的五倍球可数覆盖估计 $m^*(E)\le 5^n\sum_{k\ge 1}|B_k|$ 见该书附录（I）定理~1（印刷第 294–295 页）。若想对比“有限球族取极大半径得到三倍球”的另一条经典路线，推荐参阅 Folland (2nd ed.), §3.4（Lemma~3.15 在证明中先取有限子族，再用三倍球控制紧集的测度，用以建立 Hardy--Littlewood 极大不等式与高维 Lebesgue 微分定理）以及 §3.5（有界变差函数与单调函数可微性）。
+
+周民强 第五章 §5.1，定义 5.2（印刷第 204--205 页）和定理 5.2（第 206--208 页），给出四个 Dini 导数、两次区间覆盖以及右差商积分估计。
+
+关于全变差的区间可加性与 Jordan 分解，见主教材周民强 第五章 §5.2（印刷第 214--215 页，定理 5.4、5.5）。若希望对照实直线上有界变差函数与复 Borel 测度、Stieltjes 积分的联系，可参阅 Folland (2nd ed.), §3.5（Lemma 3.26 给出 $T_F\pm F$ 单增，Theorem 3.27 给出 Jordan 分解与几乎处处可微性）。
+\end{furtherreading}

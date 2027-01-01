@@ -1,0 +1,170 @@
+\CourseCover
+
+\ifreviewonly
+
+\CourseFrontChapter{绪论}
+\section*{一、为什么先学集合，再学积分？}
+
+设想一个只取三个值的函数：在集合 $A$ 上取 $2$，在集合 $B$ 上取 $3$，其余各处取 $0$。当 $A,B$ 是两段不相交的区间时，积分无非是两个长方形的面积之和；即便把区间切碎成许多零散小段，只要总长不变，积分也理应不变。可再往前迈一步——如果 $A,B$ 里连一小段区间都找不到，又该怎样度量它们的“长度”？
+
+\textbf{记号：}\input{记号约定.tex}
+用 $m^*,m$ 分别表示 Lebesgue 外测度和测度。集合 $E$ 的示性函数 $\ind_E$ 在 $E$ 上取 $1$，在别处取 $0$。上面的例子在 $A,B$ 可测且不相交时就写成
+\[
+ \int (2\ind_A+3\ind_B)\,dm=2m(A)+3m(B).
+\]
+广义实数集记作 $\RR=\R\cup\{-\infty,+\infty\}$。$\dcup$ 表示不交并，$A\symd B=(A\setminus B)\cup(B\setminus A)$ 表示对称差。乘积空间的坐标写作 $(x,y)\in\R^p\times\R^q$。
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=1.05cm and 0.65cm,
+  box/.style={draw=black!65, rounded corners=3pt, align=center, font=\small, inner sep=5.5pt, minimum width=5.9cm, minimum height=1.15cm},
+  arr/.style={->, >=Stealth, thick, black!70}
+]
+\node[box] (s1) {\textbf{卷一：集合与拓扑}\\第 1--3 回\\基数、Cantor 集、Baire、Tietze};
+\node[box, right=of s1] (s2) {\textbf{卷二：测度与几何}\\第 4--5 回\\外测度、Steinhaus、Brunn--Minkowski};
+\node[box, below=of s2] (s3) {\textbf{卷三：可测函数}\\第 6--8 回\\水平集、逼近、收敛、Lusin};
+\node[box, left=of s3] (s4) {\textbf{卷四：Lebesgue 积分}\\第 9--13 回\\收敛定理、$L^1$、Tonelli 与 Fubini};
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (s4);
+\node[box, below=of s4] (s5) {\textbf{卷五：覆盖与微分}\\第 14--15 回\\变差、球平均与绝对连续};
+\draw[arr] (s4) -- (s5);
+\node[box, right=of s5] (s6) {\textbf{卷六：函数空间}\\第 16--19 回\\$L^p$、对偶、恒同逼近与重排};
+\draw[arr] (s5) -- (s6);
+\draw[arr, dashed, black!55] (s5.west) -- ++(-0.55,0) |- node[pos=0.25, left=2pt, font=\scriptsize, align=right]{回看开篇\\六大问题} (s1.west);
+\end{tikzpicture}
+\end{center}
+
+\textbf{卷一（第 1--3 回）\quad 点多，集合就一定长吗？}
+每个小区间里都密布着有理数，但把有理数排成一列后，就能用总长任意小的开区间把它们全部盖住；标准 Cantor 集连排成一列都做不到，却照样能被任意短的区间盖住；而换成胖 Cantor 集，里面依然藏不下一段区间，留下的长度却是严格正数。可见，比较点的个数、刻画点的分布与度量集合的长度，回答的是三个截然不同的问题。
+
+\textbf{卷二（第 4--5 回）\quad 从外面量，什么时候可以相加？}
+用可数个方体盖住集合并取体积和的下确界，便得到外测度 $m^*$。若用集合 $E$ 去切分任意测试集 $T$ 时，分开度量再相加的结果始终与原测度相等，即
+\[
+ m^*(T\cap E)+m^*(T\setminus E)=m^*(T)\qquad(\forall\,T\subseteq\R^n),
+\]
+就称 $E$ 为可测集（Carathéodory 条件）；Vitali 构造的不可测集说明了为何必须筛选集合，而用紧集从内部逼近可测集，则能解释为何正测度集稍作平移后仍会与自身相交。
+
+\textbf{卷三（第 6--8 回）\quad 函数怎样分层？}
+先按高度挑出函数值大于 $t$ 的水平集，再多取几个高度切出夹在相邻两层之间的点，把这些点上的取值统一压平为该层下端值，便造出逼近原函数的简单函数。随着分层越切越细，能否用同一个步长让所有点的误差同时变小？第八回正是用一系列精巧反例来区分几种强弱不同的收敛方式。
+
+\textbf{卷四（第 9--13 回）\quad 先取极限还是先积分？}
+当近似函数列非负且逐点递增时，Levi 单调收敛定理（MCT）允许极限与积分交换；若有一张共同的可积上界压住绝对值，在几乎处处收敛下便可动用控制收敛定理（DCT）。含参积分求导本质上就是把这套工具用在差商上，而面对二重积分，则还要追问交换两个变量的积分次序是否会改变结果。
+
+\textbf{卷五（第 14--15 回）\quad 积分和求导能互相还原吗？}
+变上限积分的差商正是短区间上的函数平均值：当区间缩向一点时，对几乎每个点，这一平均值都收敛到被积函数在该点的值。反过来，Cantor 函数的导数几乎处处为零，函数值却从 $0$ 爬到了 $1$——想靠导数的积分还原每段增量，还必须检验绝对连续性。
+
+\textbf{卷六（第 16--19 回）\quad 很窄的尖峰能忽略吗？}
+如果误差只在长度为 $d$ 的窄区间上取到高度 $H>0$、别处为零，那么误差的积分是 $Hd$，平方积分则是 $H^2d$；取 $H=1/\sqrt d$ 并令 $d\to0$，前者趋于零而后者恒为 $1$。将平方换成一般幂次便引出 $L^p$ 空间：第十七回借依测度基本列与 Fatou 引理确立完备性并检验稠密逼近，第十八回用共轭指数刻画范数并借卷积构造光滑逼近，第十九回则进一步追问两件事——与每个固定函数作内积能否察觉全部误差，以及把两个函数的大值都聚到原点附近后误差会如何变化？
+
+\section*{二、四类收敛的关系与核心反例}
+
+第 $k$ 步的误差超过 $\varepsilon$ 的地方有多大？到了下一步，出错的还是原来的点吗？设 $E\subseteq\R^n$ 可测，$f_k,f$ 都可测且几乎处处有限。把它们取无穷值的点合在一起，在这个零测集上都改取零。记 $E_k(\varepsilon)=\{x\in E:|f_k(x)-f(x)|>\varepsilon\}$。
+\begin{description}
+  \item[几乎处处收敛（$f_k\to f\ \aeq$）] 剔除一个固定零测集后，在余下每一点逐点收敛；达到精度 $\varepsilon$ 所需指标 $K$ 允许随点 $x$ 变化。
+  \item[近一致收敛（$f_k\auconv f$）] 任给 $\eta>0$，存在 $m(B)<\eta$ 的可测集 $B$，使整列在 $E\setminus B$ 上一致收敛。选定 $B$ 后，达到同一精度所需的指标对所有剩下的点通用。
+  \item[依测度收敛（$f_k\meas f$）] 对任一固定的 $\varepsilon>0$，$m(E_k(\varepsilon))\to0$。集合 $E_k(\varepsilon)$ 可以随 $k$ 移动。
+  \item[$L^1$ 收敛（$\|f_k-f\|_1\to 0$）] {\raggedright 要求 $f_k,f\in L^1(E)$。在 $E_k(\varepsilon)$ 上，每一点的误差都超过 $\varepsilon$，故 $\varepsilon\,m(E_k(\varepsilon))\le\|f_k-f\|_1$（Markov 估计）。右边趋于零，便得到依测度收敛。\par}
+\end{description}
+
+\begin{center}
+\begin{tikzpicture}[
+  nd/.style={draw=black!65, rounded corners=3pt, fill=accentblue!5, font=\small, inner sep=5.5pt, align=center, minimum width=2.45cm},
+  solidarr/.style={->, >=Stealth, thick},
+  subarr/.style={->, >=Stealth, thick, dashed, accentblue}
+]
+\node[nd] (L1) at (0,3.9) {$L^1$ 收敛};
+\node[nd] (M)  at (7.6,3.9) {依测度收敛};
+\node[nd] (P)  at (0,0) {几乎处处收敛};
+\node[nd] (U)  at (7.6,0) {近一致收敛};
+
+\draw[solidarr] (L1.12) to[bend left=12] node[above, font=\scriptsize]{无条件（Markov）} (M.168);
+\draw[solidarr] (M.192) to[bend left=10] node[below, pos=0.56, font=\scriptsize, fill=white, inner sep=1.5pt]{$|f_k|\le g\in L^1$（依测度 DCT）} (L1.-12);
+
+\draw[solidarr] (P.34) to[bend left=7] node[above, sloped, pos=0.40, font=\scriptsize, fill=white, inner sep=1pt]{$m(E)<\infty$（Lebesgue）} (M.212);
+\draw[subarr] (M.226) to[bend left=7] node[below, sloped, pos=0.62, font=\scriptsize, fill=white, inner sep=1pt]{取子列（Riesz）} (P.18);
+
+\draw[solidarr] (P.-12) to[bend right=14] node[below, font=\scriptsize]{$m(E)<\infty$（Egoroff）} (U.192);
+\draw[solidarr] (U.168) to[bend right=10] node[above, pos=0.48, font=\scriptsize, fill=white, inner sep=1pt]{无条件} (P.12);
+
+\draw[solidarr] (U.78) to[bend right=16] node[right=2pt, font=\scriptsize]{无条件} (M.-78);
+\draw[subarr] (M.-102) to[bend right=16] node[left=2pt, pos=0.70, font=\scriptsize, align=center, fill=white, inner sep=1pt]{取子列\\（Riesz）} (U.102);
+
+\draw[solidarr] (P.105) to[bend left=18] node[left=3pt, font=\scriptsize, align=right]{$|f_k|\le g\in L^1$\\（DCT）或\\$f_k,f\in L^1$ 且\\$\|f_k\|_1\to\|f\|_1$（Scheffé）} (L1.-105);
+\end{tikzpicture}
+\end{center}
+\noindent{\small 实线表示整列收敛，虚线表示可抽出收敛子列。有条件的箭头须先核对标出的假设。}
+
+\Needspace{6\baselineskip}
+\vspace{0.5em}
+\noindent\textbf{用七个例子检验定理的条件}\quad{\small 前六例都以零函数为候选极限。区间未注明时取定义域为 $\R$。}
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{5.1cm}>{\raggedright\arraybackslash}p{5.3cm}@{}}
+\toprule
+构造 & 关键计算 & 哪个推论失效？ \\
+\midrule
+$\ind_{(k,k+1)}$，定义在 $\R$ 上 & 每个点至多落在一个区间里，但 $m(E_k(1/2))=1$ & 无限测度下，处处收敛也未必依测度或近一致收敛，积分也未必收敛到零。\\
+打字机序列。第 $r$ 排把 $[0,1]$ 等分成 $2^r$ 个不交小段，依次列出各段的示性函数 & 各段不交，每项积分为 $2^{-r}$。每点每排恰取一次 $1$，$r\ge1$ 时也取到 $0$ & 依测度收敛、$L^1$ 收敛都不能推出整列几乎处处收敛。\\
+$x^k$，定义在 $[0,1]$ 上 & 对 $0<\delta<1$，在 $[0,1-\delta]$ 上一致趋零，但删去任意零测集后上确界仍为 $1$ & 近一致收敛时，允许删去的集合测度虽可任意小，却未必能取零。\\
+$k\ind_{(0,1/k)}$，定义在 $[0,1]$ 上 & 处处趋零，支集长度趋零，高度为 $k$，积分恒为 $1$ & 单凭几乎处处收敛与依测度收敛，仍不能交换极限与积分。\\
+$k\ind_{(0,1/k)}-k\ind_{(1,1+1/k)}$ & 处处趋零，正负两峰抵消，$\int f_k=0$，$\|f_k\|_1=2$ & 带符号的积分收敛到极限函数的积分，仍未必有 $L^1$ 收敛。\\
+$\ind_{(k,k+1/k)}$，定义在 $\R$ 上 & 各区间不交，$\int f_k=1/k$，但 $\int\sup_k f_k=\sum_k1/k=\infty$ & 即使有 $L^1$ 收敛，也可能找不到公共可积上界。\\
+$\{0\}\times A$，其中 $A\subset\R$ 不可测 & 整体在平面上零测，但 $x=0$ 处的截面正是 $A$ & 对完备化后的乘积测度，只能保证几乎处处的截面可测。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{supplement}[前面三个例子中，哪些点以后还会出错？]
+要追踪哪些点在充分靠后仍然会越界，不妨把第 $j$ 项起所有误差超标的集合并起来，记作尾并集 $B_j=\bigcup_{k\ge j}E_k(\varepsilon)$——点 $x$ 落在 $B_j$ 中，意味着从第 $j$ 项算起至少还会再出错一次。依测度收敛只关心单个 $E_k(\varepsilon)$ 的大小，而近一致收敛则等价于对每个 $\varepsilon>0$ 都有 $m(B_j)\to0$（本册 §8.1 给出尾并记号，详版 §8.3 证明等价性）：若已知近一致收敛，选定一致收敛区域后，足够靠后的尾并集自然完全落在其补集里；反之，为同时兼顾一切精度，只需对 $\varepsilon=1/n$ 各自挑出一个测度小于 $\eta\,2^{-n}$ 的尾并集，再把它们合并挖去。回到前面三个例子并取 $\varepsilon=1/2$：第一例的 $B_j$ 虽始终具有无穷大测度，但每个点最终都会离开它；第二例的 $B_j$ 恒为整个 $[0,1]$；唯有第三例的 $B_j=(2^{-1/j},1]$ 长度真正趋于零。
+\end{supplement}
+
+\textbf{为什么“只删一次”很重要？}以打字机序列为例：单看某一项，误差超过 $1/2$ 的区域不过是极短的一小段，可只要再等一排，区间里的每个点都会再次撞上函数值 $1$，因此无论从第几项算起，要想把所有后续项的误差都压到 $1/2$ 以下，就只能把整个区间删空。
+
+同样在 $[0,1]$ 上换成 $x^k$，情形就截然不同：只要先删去靠近 $1$ 的一小段 $(1-\delta,1]$，即便把误差门槛从 $1/2$ 收紧到 $1/100$，也不必更换已删去的例外集，只需多等几项——因为在余下的 $[0,1-\delta]$ 上，一旦 $(1-\delta)^k<1/100$，该不等式便对所有点同时成立。
+
+\clearpage
+\section*{三、拿到一道题，先检查什么？}
+
+\begin{enumerate}
+  \item \textbf{有单调性吗？}对可测函数列，只要 $0\le f_k\uparrow f$ 几乎处处成立，无需寻找控制函数即可由 Levi 定理得 $\int f_k\uparrow\int f$，允许结果为 $+\infty$；非负级数逐项积分只需将此用于部分和。
+  \item \textbf{只知非负时需要哪一侧的估计？}Fatou 引理给出 $\int\liminf f_k\le\liminf\int f_k$。若要控制某个量的\emph{上极限}，关键是寻找可积上界 $g$，对 $g-f_k\ge0$ 用 Fatou 引理，再消去有限的 $\int g$。若已知 $f_k\to f\ \aeq$ 且 $\|f_k\|_1\to\|f\|_1<\infty$，可改对 $|f_k|+|f|-|f_k-f|\ge0$ 用 Fatou 引理，得到 $\|f_k-f\|_1\to0$。
+  \item \textbf{求导时要控制被积函数还是差商？}几乎处处收敛且存在公共可积上界 $|f_k|\le g\in L^1$ 时首选控制收敛定理（若控制函数变动但 $\|g_k-g\|_1\to0$，可用推广版 DCT）。含参积分求导时，要控制的是差商。若用中值定理估计，须在同一个零测例外集之外，让偏导数的界对某邻域内的所有参数同时成立。
+  \item \textbf{只知依测度收敛怎么办？}先判断误差是集中在极小的集合上，还是逃逸到了无穷远。若已有公共可积上界却怀疑不 $L^1$ 收敛，可反证挑出误差积分始终大于某正数的子列，再借依测度收敛从中抽取几乎处处收敛的次子列，对其应用控制收敛定理便立即导出矛盾；在欧氏空间中，也可直接用大球截去球外尾部，球内再把误差小处按体积估计、误差大处借积分的绝对连续性压住。
+  \item \textbf{逼近误差能否统一控制？}先在阶梯函数或 $C_c(\R^n)$ 上验证结论，再把一般 $f\in L^1$ 换为逼近函数 $g$，核心是检查误差能否由 $C\|f-g\|_1$ 控制，尤其留意常数 $C$ 是否独立于正在取极限的参数。
+  \item \textbf{换序前查过绝对可积性吗？}在两个 $\sigma$-有限测度空间的乘积上，非负可测函数可用 Tonelli 定理，允许结果为 $+\infty$；对变号或复值函数，若尚不知绝对可积性，可先对 $|f|$ 用 Tonelli 定理。算得有限值后，再对 $f$ 用 Fubini 定理。
+  \item \textbf{每一点能选到多小的球？}若目标集的外测度有限，每一点又都能选到任意小的球，可以用 Vitali 覆盖定理。这是证明单调函数几乎处处可微时的选法，再用 Jordan 分解就能处理有界变差函数。如果每点只保证有一个球上的平均值超过给定值，就用 Wiener 引理。球的半径扩大三倍，体积变成 $3^n$ 倍，这就是弱 $(1,1)$ 估计中常数的来历。配合紧支连续函数逼近，可得普通球平均几乎处处收敛。再限制到有界区域，把结论用于实值情形的所有 $|f-q|$（$q\in\Q$），去掉可数个例外集，就能控制平均绝对偏差。复值情形改取 $q\in\Q+i\Q$ 即可。
+  \item \textbf{能否把乘积分成两个可控的因子？}若 $1\le p,q\le\infty$ 且 $1/p+1/q=1$，先核验 $f\in L^p$ 与 $g\in L^q$，再由 Hölder 不等式得 $\int |fg|\le\|f\|_p\|g\|_q$；特别地，若要比较两个不同的幂次 $0<s<p<\infty$，可将 $|f|^s$ 与 $1$ 配对，指数取 $p/s$ 与 $p/(p-s)$。此时常函数 $1$ 属于后一个空间，恰好要求区域测度有限。
+\end{enumerate}
+
+\else
+
+\CourseFrontChapter{绪论}
+
+想象把 $[0,1]$ 里的有理数一个个标在数轴上。无论选多短的一段正长度区间，里面都有有理数，看起来它们密密麻麻、无处不在。可如果把这些有理数排成一列 $q_1,q_2,\ldots$，给第一个套上长为 $1/200$ 的开区间，给第二个套上 $1/400$，往后每次再减半，所有区间的总长加起来却只有
+\[
+ \frac{1}{200}+\frac{1}{400}+\frac{1}{800}+\cdots=\frac{1}{100}.
+\]
+想要总长小于百万分之一，也照样办得到。
+
+这两件事其实并不矛盾：说有理数稠密，问的是“每一小段里有没有”；说它总长为零，问的是“能不能用总长任意小的区间盖住”。可一旦把有理点上的函数值定为 $1$、其余地方定为 $0$，老办法立刻卡住了——按 Riemann 积分切小段取最大值，算出来的面积是 $1$；可按“取值为 $1$ 的点集究竟有多长”来算，面积却该是 $0$。实变函数整门课，就是从\textbf{“怎样重新量长度、再重新建积分”}出发的。
+
+\medskip
+\noindent\textbf{先重新学会“量长度”（第 1--5 回）}\quad 为了分清“点有多少”“点怎么分布”和“集合有多长”，我们从开篇的积分六问出发，备齐基数与欧氏拓扑的底子（如 Cantor 集和胖 Cantor 集），再引入 Lebesgue 外测度与可测集——核心想法很简单：拿一个集合去切分别的集合，如果分开量再相加总能严丝合缝地对上，它就是“量得准”的。
+
+\medskip
+\noindent\textbf{把函数横着切，重建积分（第 6--13 回）}\quad Riemann 积分习惯把定义域（横轴）切细；Lebesgue 积分干脆换个方向，把值域（纵轴）分层——找出“函数值落在某两层之间”的点集，乘上层高再相加。为此我们需要先认清可测函数与各种收敛方式的区别，随后就会迎来整门课最趁手的三件法宝：单调收敛、Fatou 引理与控制收敛。它们把原本战战兢兢的“极限与积分交换次序”变得格外稳当，也顺势打通了含参积分求导和 Fubini/Tonelli 累次积分。
+
+\medskip
+\noindent\textbf{回头追问：求导与积分还能互逆吗？函数空间又长什么样？（第 14--19 回）}\quad 积分一旦重建，我们立刻回头检验微积分最核心的承诺：先积分再求导，几乎处处都能找回原函数；但先求导再积分，却要提防 Cantor 函数那种“导数几乎处处为零、函数值却悄悄爬升到 $1$”的陷阱，真正把两者绑回一起的是绝对连续性。再往后，我们把眼光抬高到一整片 $L^p$ 函数空间，看清完备性、对偶、光滑卷积逼近以及对称重排——那些开篇觉得“零碎”的集合和测度概念，到这里全部汇成了分析学最结实的地基。
+
+\clearpage
+\section*{常用记号}
+\input{记号约定.tex}
+
+\noindent $\RR=\R\cup\{-\infty,+\infty\}$ 表示广义实数集，$\ind_E$ 表示集合 $E$ 的示性函数，在 $E$ 上取 $1$，其余处取 $0$。$A\symd B=(A\setminus B)\cup(B\setminus A)$ 表示对称差，即恰好属于两个集合之一的点组成的集合。$\dcup$ 表示不交并。
+
+\noindent $m^*$ 和 $m$ 分别表示 Lebesgue 外测度和测度。$\aeq$ 表示几乎处处，$\meas$ 和 $\auconv$ 分别指依测度收敛和近一致收敛。
+
+\fi

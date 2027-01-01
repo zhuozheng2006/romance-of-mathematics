@@ -1,0 +1,31 @@
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\C}{\mathbb{C}}
+
+\section*{四类几何变换与不变量}
+
+下面这张简图把全书从欧氏几何到射影几何的“变换群逐步放宽”排在一起：允许的变换越宽，留下的不变量就越少（例如前三类变换下两条对角线的中点仍是中点，而射影变换一般只保交点不保中点）。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+  typ/.style={anchor=west,font=\small\bfseries,text=CourseRecall},
+  txt/.style={anchor=west,font=\small},edge/.style={thick,draw=CourseResult}]
+\foreach \y/\n/\d in {0/等距变换/距离与角度,-1.3/相似变换/角度与长度比,-2.6/仿射变换/平行性与共线点的有向比,-3.9/射影变换/关联关系与共线四点的交比}{
+  \node[typ] at (0,\y){\n};
+  \node[txt] at (6.7,\y){\d};
+}
+\foreach \y in {0,-1.3,-2.6}
+  \draw[->,CourseAside] (1.1,\y-.33) -- (1.1,\y-.95);
+\foreach \a/\b/\c/\d/\y in {1.3/0/1.3/.75/0,1.7/0/1.7/.98/-1.3,1.7/.6/2.3/.9/-2.6,2.4/.5/1.85/.97/-3.9}{
+  \begin{scope}[shift={(3.45,\y-.44)}]
+    \draw[edge] (0,0)--(\a,0)--(\c,\d)--(\b,\d)--cycle;
+    \draw[CourseDefinition] (0,0)--(\c,\d) (\a,0)--(\b,\d);
+  \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+\section*{常用记号}
+$\N=\{0,1,2,\ldots\}$，$\Z_+=\{1,2,\ldots\}$，$\R$ 与 $\C$ 分别为实数域与复数域。$E^n$ 表示 $n$ 维欧氏空间。$A,B$ 是点，$\overrightarrow{AB}$ 是从 $A$ 到 $B$ 的位移，$|\overrightarrow{AB}|$（也简记为 $|AB|$）是长度。用位置向量的线性组合表示一个点，系数之和须为一，结果才与原点的选择无关。方括号 $[x_0:\cdots:x_n]$ 表示一组齐次坐标，所有分量不能同时为零，整体乘以同一非零数仍表示同一点。

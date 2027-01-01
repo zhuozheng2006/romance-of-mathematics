@@ -1,0 +1,440 @@
+\chapter{凭分式变换守四点交比\quad 借自同构群量双曲距离}\label{ch:09}
+
+要把单位圆盘内一点 $a\in\D$ 移到原点，最直觉的做法莫过于平移 $z\mapsto z-a$；可这么一来整个圆盘也跟着偏离原位——比如取 $a=1/2$，原本落在盘内的 $-3/4$ 就被推到了盘外的 $-5/4$。能否在把 $a$ 送到 $0$ 的同时，仍让单位圆盘严丝合缝地映满自己？
+
+先保留分子 $z-a$，再找一个分母，使商在单位圆周上的模等于 $1$。当 $|z|=1$ 时，
+\[
+ |z-a|=|z|\cdot|1-a\bar z|=|1-\bar a z|.
+\]
+于是可以试试
+\[
+ T_a(z)=\frac{z-a}{1-\bar a z}.
+\]
+分母在闭单位圆盘上不为零。我们将证明 $T_a$ 是圆盘自同构，而且每个圆盘自同构都可写成这样的变换再接一次旋转。用 $T_a$ 把任意一点移到原点，就能从 Schwarz 引理推出 Schwarz--Pick 不等式。
+
+\section{Möbius 变换群、生成元与交比}
+
+分子分母同时乘以同一非零常数，映射不变。要唯一确定一个分式线性变换，只需指定三个互异点的像。把这三个点送到 $0,1,\infty$ 后，问题就化为确定哪些变换能同时固定这三点。
+
+\begin{courseconcept}
+\begin{definition}[Möbius 变换]
+对复矩阵 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 且满足 $\det A=ad-bc\ne 0$，称扩充复平面 $\Chat$ 上的映射
+\[
+  S(z)=\frac{az+b}{cz+d}
+\]
+为\textbf{分式线性变换}或 \textbf{Möbius 变换}。约定：当 $c\ne 0$ 时，$S(-d/c)=\infty$ 且 $S(\infty)=a/c$；当 $c=0$ 时，$S(\infty)=\infty$。
+\end{definition}
+\end{courseconcept}
+
+先验证 $S$ 在球面上处处全纯。有限极点 $-d/c$ 附近换用目标坐标 $1/S(z)=(cz+d)/(az+b)$，分母在该点非零。在 $\infty$ 附近令 $\zeta=1/z$，若 $c\ne0$，则 $S(1/\zeta)=(a+b\zeta)/(c+d\zeta)$ 在 $\zeta=0$ 全纯。若 $c=0$，则改看 $1/S(1/\zeta)=d\zeta/(a+b\zeta)$，同样全纯。
+
+解方程 $w=S(z)$，得到逆变换
+\[
+  S^{-1}(w)=\frac{dw-b}{-cw+a}.
+\]
+它的系数矩阵的行列式仍为 $ad-bc\ne0$，故 $S$ 双全纯。把一个分式代入另一个，通分便得 $S_A\circ S_B=S_{AB}$。这也能从§2.6 的齐次坐标看出。点 $[u:v]$ 经过变换后是 $[au+bv:cu+dv]$。因为 $A$ 可逆，两个新坐标不会同时为零。先乘 $B$ 再乘 $A$ 就是乘 $AB$，即使中途经过 $[1:0]=\infty$ 也成立。
+
+现在可以核实系数到底有多少自由度。若 $S_A=S_B$，则 $S_{B^{-1}A}$ 恒等。将 $(az+b)/(cz+d)=z$ 通分比较系数，得到 $c=b=0$ 且 $a=d$，故 $B^{-1}A$ 是非零标量矩阵。反过来，系数同乘非零常数确实不改变变换。除以 $\sqrt{\det A}$ 可使行列式等于 $1$，两种平方根给出的矩阵恰差一个负号。于是全体 Möbius 变换在复合下构成群
+\[
+  \text{M\"ob}(\Chat)\cong \PSL(2,\C)=\SL(2,\C)/\{I,-I\}.
+\]
+
+\paragraph{四类基本生成元。}
+为了判断一条曲线在 $S$ 下的像，常把 $S$ 拆成四类容易作图的变换，即平移 $z\mapsto z+\beta$、旋转 $z\mapsto e^{i\theta}z$、正数伸缩 $z\mapsto rz$（$r>0$）和倒数 $z\mapsto1/z$。给定系数，按下面的次序就能构造出 $S$。
+\begin{itemize}
+  \item 当 $c=0$ 时，$S(z)=\frac{a}{d}z+\frac{b}{d}$，依次做伸缩、旋转与平移即可；
+  \item 当 $c\ne 0$ 时，代数恒等式
+  \[
+    S(z)=\frac{a}{c}+\frac{bc-ad}{c^2}\cdot\frac{1}{z+d/c}
+  \]
+  给出明确顺序：先平移（$+d/c$），再取倒数（$1/\zeta$），再乘以非零复数 $\frac{bc-ad}{c^2}$（拆为伸缩与旋转），最后平移（$+a/c$）。
+\end{itemize}
+注意区分倒数与反射：在极坐标下，倒数 $1/z$ 把 $(r,\theta)$ 映为 $(1/r,-\theta)$（全纯保向），而关于单位圆的纯粹几何反射是 $1/\bar z$，它保持辐角不变（反全纯反向）。
+
+\begin{courseboard}
+\begin{theorem}[三点唯一性与交比不变性]
+\leavevmode
+\begin{enumerate}
+  \item 给定 $\Chat$ 上任意两组各含三个相异点的有序三元组 $(z_2,z_3,z_4)$ 与 $(w_2,w_3,w_4)$，存在\textbf{唯一}的 Möbius 变换 $T$ 使 $T(z_j)=w_j$（$j=2,3,4$）。
+  \item 定义四点 $(w,z_2,z_3,z_4)$ 的\textbf{交比}（cross-ratio，其中 $z_2,z_3,z_4$ 互异，遇到 $\infty$ 按极限约去对应因子）为把 $(z_2,z_3,z_4)$ 依次映至 $(1,0,\infty)$ 的唯一 Möbius 变换在 $w$ 处的值：
+  \[
+    S_z(w)=(w,z_2,z_3,z_4):=\frac{w-z_3}{w-z_4}\bigg/\frac{z_2-z_3}{z_2-z_4}.
+  \]
+  则任意 Möbius 变换 $T$ 保持交比不变：
+  \[
+    (Tw,\,Tz_2,\,Tz_3,\,Tz_4)=(w,\,z_2,\,z_3,\,z_4).
+  \]
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}唯一性归结为验证至少有三个不动点的分式线性变换只能是恒等映射；存在性直接写出把 $(z_2,z_3,z_4)$ 映到 $(1,0,\infty)$ 的交比映射，再通过复合与逆把任意三点映到目标三点；交比不变性则直接由三点唯一性读出。
+
+\textbf{（1）唯一性：}若 $S_1,S_2$ 在三点取值相同，则 $U=S_2^{-1}\circ S_1$ 至少有三个不动点。设 $U(z)=(az+b)/(cz+d)$，其有限不动点满足
+\[
+ cz^2+(d-a)z-b=0.
+\]
+若 $c\ne0$，则 $\infty$ 不固定，需有三个有限根，这与二次方程至多两根矛盾。若 $c=0$，剩下的方程至多一次，却有至少两个有限根，故只能是恒等式。于是 $a=d$、$b=0$，即 $U=\mathrm{id}$，所以 $S_1=S_2$。
+
+\textbf{存在性：}先把三个标记点送到标准位置。要让 $z_3$ 成为零点、$z_4$ 成为极点，先写 $(w-z_3)/(w-z_4)$，再除以它在 $z_2$ 处的值，使 $z_2$ 的像为 $1$。这正是上面的 $S_z$。若有一个标记点是无穷远，取极限即可。例如 $z_4=\infty$ 时，$S_z(w)=(w-z_3)/(z_2-z_3)$。若 $z_2=\infty$，归一化的除数为 $1$，只剩 $(w-z_3)/(w-z_4)$。若 $z_3=\infty$，先把含 $z_3$ 的两项合成 $(w-z_3)/(z_2-z_3)$ 再取极限，得到 $S_z(w)=(z_2-z_4)/(w-z_4)$。对第二组标记点作同样的 $S_w$，则 $T=S_w^{-1}\circ S_z$ 符合要求。
+
+\textbf{（2）交比不变性：}只需跟踪三个特殊点：对任意 Möbius 变换 $T$，复合变换 $S_z\circ T^{-1}$ 仍为 Möbius 变换，且把 $(Tz_2,Tz_3,Tz_4)$ 依次送至 $(1,0,\infty)$。由（1）的唯一性，它必等于以 $(Tz_2,Tz_3,Tz_4)$ 构造的交比映射。令自变量取 $Tw$ 即得 $(Tw,Tz_2,Tz_3,Tz_4)=S_z(T^{-1}(Tw))=S_z(w)=(w,z_2,z_3,z_4)$。
+\end{proof}
+
+\section{广义圆与对称原理}
+
+早在 §1.3 我们就见过倒数变换把过原点的圆周拉成直线；譬如当 $z\ne0$ 时，
+\[
+ |z-1|=1\iff |z|^2=2\Re z\iff\Re(1/z)=1/2.
+\]
+原点的像恰是这条直线在球面上补入的无穷远点。把直线与圆周统一起来，便能描述一般分式线性变换的作用。
+
+把复平面上的普通圆周以及添入 $\infty$ 的直线统称为 $\Chat$ 上的\textbf{广义圆}（generalized circle），沿用§1.3 记号，其有限点方程为
+\[
+  A|z|^2+\bar B z+B\bar z+C=0\qquad(A,C\in\R,\ B\in\C,\ |B|^2-AC>0).
+\]
+平移、旋转与伸缩保持广义圆。对倒数 $z=1/w$，把方程同乘 $|w|^2$ 得
+\[
+ C|w|^2+Bw+\bar B\bar w+A=0.
+\]
+判别式 $|B|^2-AC$ 保持不变，只是上面的代数计算暂时排除了 $0$ 与 $\infty$ 两点：若原曲线经过 $0$，则 $C=0$，像曲线化为添上 $\infty$ 的直线；反之若原曲线原本就是直线，则 $A=0$，像曲线便经过 $0$，恰与倒数映射互换 $0,\infty$ 相吻合。结合生成元分解即知，\textbf{Möbius 变换总是把广义圆映为广义圆}。
+
+三个相异点确定唯一的广义圆。三个有限点不共线时取外接圆，共线时取所在直线，若其中一点是 $\infty$ 就取过另外两点的直线。过 $z_2,z_3,z_4$ 的广义圆由 $S_z$ 映到过 $1,0,\infty$ 的广义圆，即扩充实轴。因此四个相异点共广义圆，当且仅当交比 $(z_1,z_2,z_3,z_4)$ 是实数。
+
+实轴上的镜像反射就是复共轭，借助 Möbius 变换可以把这一概念搬到任意广义圆 $\Gamma$ 上：在 $\Gamma$ 上任选三个不同标记点，构造把它们依次送到 $1,0,\infty$ 的变换 $S_z$，它便将 $\Gamma$ 映为扩充实轴，此时只需在新坐标里取共轭再映回原平面。据此，称 $z$ 与 $z^*$ \textbf{关于 $\Gamma$ 对称}，若
+\[
+  S_z(z^*)=\overline{S_z(z)}.
+\]
+若换三个标记点，新的变换可写成 $H\circ S_z$，其中 $H$ 保持扩充实轴。把 $H$ 的系数逐一取共轭，得到 $\widetilde H(w)=\overline{H(\bar w)}$。在 $0,1,\infty$ 处两者取值相同，由三点唯一性得 $\widetilde H=H$，即 $H(\bar w)=\overline{H(w)}$。所以 $H(S_z(z^*))=H(\overline{S_z(z)})=\overline{H(S_z(z))}$，这正是新坐标下的对称条件。两种坐标都给出唯一的对称点，因为只需在实轴坐标中取一次共轭，再作相应的逆变换。
+
+给定 Möbius 变换 $T$，若用 $S_z$ 将 $\Gamma$ 拉直，就可用 $S_z\circ T^{-1}$ 将 $T(\Gamma)$ 拉直。于是 $T(z)$ 与 $T(z^*)$ 在新坐标中依然互为共轭。这就是\textbf{对称原理}。
+
+具体落到直线与圆周上，对称点有直观的几何公式：
+\begin{itemize}
+  \item \textbf{直线：} 对水平直线 $\Im z=b$，平移到实轴再共轭后移回得 $z^*=\bar z+2ib$，当 $z$ 不在直线上时，镜线垂直平分线段 $[z,z^*]$。
+  \item \textbf{圆周 $\Gamma=\{|z|=R\}$：} 若 $z$ 为非零有限点，$z$ 与 $z^*$ 落在自原点出发的同一条射线上，满足 $|z||z^*|=R^2$，即
+  \[
+    z^*=\frac{R^2}{\bar z}\qquad\text{（圆心 $0$ 与 $\infty$ 互为对称点）}.
+  \]
+  几何上，由圆外点 $P$ 向圆作切线 $PT$，过切点 $T$ 向 $OP$ 作垂足 $H$，直角三角形射影定理给出 $OT^2=OH\cdot OP$，故 $H$ 恰为 $P$ 的对称点。
+\end{itemize}
+
+从下方的切线图得到的反演点，为什么恰好满足前面的交比定义？
+
+\textbf{用交比验算圆反演：}取 $S(w)=i(R-w)/(R+w)$，它将圆上三点 $(iR,R,-R)$ 分别送到 $(1,0,\infty)$。对 $z\ne 0,-R$，代入反演点 $R^2/\bar z$ 得
+\[
+  S(R^2/\bar z)=i\frac{\bar z-R}{\bar z+R}
+               =\overline{S(z)}.
+\]
+这正是把圆周移到实轴后，两像点互为共轭的条件。其余各点按球面上的连续性理解，特别地 $0$ 和 $\infty$ 互换，$-R$ 自身固定。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  \begin{scope}
+    \draw[thick] (-1.8,0)--(1.8,0) node[right] {$\Gamma$};
+    \draw[dashed, accentblue] (0,-0.85)--(0,0.85);
+    \foreach \y/\lab in {0.85/z, -0.85/z^*}{\fill[accentblue] (0,\y) circle (1.8pt) node[right] {$\lab$};}
+    \draw (0.15,0)--(0.15,0.15)--(0,0.15);
+  \end{scope}
+  \begin{scope}[xshift=5.6cm]
+    \draw[thick] (0,0) circle (1.35);
+    \draw (0,0)--(3.0,0)--(0.6075,1.205)--cycle;
+    \draw[dashed, accentblue] (0.6075,1.205)--(0.6075,0);
+    \draw (0.6075,0.14)--(0.7475,0.14)--(0.7475,0);
+    \foreach \x/\y/\lab/\pos in {0/0/O/below left, 0.6075/0/H/below, 0.6075/1.205/T/above, 3.0/0/P/right}
+      {\fill (\x,\y) circle (1.7pt) node[\pos] {$\lab$};}
+  \end{scope}
+\end{tikzpicture}
+
+{\small 左图为直线镜像，右图为圆周反演（$OH\cdot OP=OT^2=R^2$）。}
+\end{center}
+
+\section{Schwarz 引理与单位圆盘自同构群 \texorpdfstring{$\Aut(\D)$}{Aut(D)}}
+
+先从固定原点的情形 $a=0$ 入手：若全纯映射 $f:\D\to\D$ 满足 $f(0)=0$，原点附近的点最远能被送到哪里？粗略的界 $|f(z)|<1$ 看不出 $z\to 0$ 时的收缩趋势，不妨尝试把右端收紧为 $|z|$——恒等映射恰好处处取等号，意味着这个上界若成立便已是最优；而平方映射则提供了另一重参照，它在 $0<|z|<1$ 上满足 $|z^2|/|z|=|z|<1$，越靠近单位圆周才越逼近 $1$。这提示我们紧盯商函数 $f(z)/z$，先设法补上它在原点的可去缺口。
+
+\begin{courseboard}
+\begin{theorem}[Schwarz 引理]
+设 $f:\D\to\D$ 全纯且 $f(0)=0$。则有以下结论。
+\begin{enumerate}
+  \item 对一切 $z\in\D$ 有 $|f(z)|\le|z|$，且 $|f'(0)|\le 1$；
+  \item 若存在某点 $z_0\in\D\setminus\{0\}$ 使 $|f(z_0)|=|z_0|$，或者 $|f'(0)|=1$，则存在实数 $\theta$ 使 $f(z)=e^{i\theta}z$（绕原点的旋转）。
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}原点处已有一个零点，除掉因子 $z$ 就能把所求的不等式化成模的上界。单位圆周上未必有边界值，所以先在较小的同心圆周上估计，再让半径趋于 $1$。
+
+利用 $f(0)=0$，令
+\[
+  h(z)=\begin{cases}
+    \dfrac{f(z)}{z}, & 0<|z|<1,\\[6pt]
+    f'(0), & z=0.
+  \end{cases}
+\]
+由§6.1，$f$ 在原点的 Taylor 展开没有常数项。除以 $z$ 后，一次项的系数 $f'(0)$ 正好成为常数项，故补值后的 $h$ 在 $\D$ 上全纯。固定 $z\in\D$，取 $|z|<r<1$。在 $|w|=r$ 上有 $|h(w)|=|f(w)|/r<1/r$，故由§7.5 最大模原理，$|h(z)|\le1/r$。保持 $z$ 不动，令 $r\uparrow1$，得 $|h(z)|\le1$。在非零点这给出 $|f(z)|\le|z|$，在原点则给出 $|f'(0)|\le1$。
+
+若在某内点 $z_0\in\D$（含原点）出现 $|h(z_0)|=1$，则 $|h|$ 在内点达到最大值 $1$；由§7.5 最大模原理，$h$ 必为模等于 $1$ 的常数 $e^{i\theta}$，即 $f(z)=e^{i\theta}z$。
+\end{proof}
+
+§8.2 的圆反射也能解释开头所选的分母。若分式线性变换保持单位圆周，又把 $a\ne0$ 送到 $0$，就必须把 $a$ 的对称点 $1/\bar a$ 送到 $0$ 的对称点 $\infty$。因此分子和分母分别正比于 $z-a$ 和 $1-\bar a z$。两者的比还可以乘一个常数。由于在 $|z|=1$ 上有 $|z-a|=|1-\bar a z|$，这个常数的模必须为 $1$，只差一次旋转。先取常数为 $1$，就得到
+\[
+  T_a(z)=\frac{z-a}{1-\bar a z}\qquad(a\in\D).
+\]
+当 $a=0$ 时它就是恒等映射，极点在 $\infty$。对所有 $a\in\D$，它都把 $a$ 送到 $0$。为验证它保持圆盘，把分母和分子的模平方相减：
+\[
+  |1-\bar a z|^2-|z-a|^2=(1-|a|^2)(1-|z|^2).
+\]
+若 $|z|<1$，则 $|\bar a z|<1$，分母非零，右端又严格为正，故 $|T_a(z)|<1$。解出逆映射得 $T_a^{-1}=T_{-a}$，它也把圆盘映入圆盘，故 $T_a$ 映满 $\D$。
+
+现在设 $f$ 是任意一个圆盘自同构。先找出哪个点被送到圆心，再用 $T_a$ 做同样的事。把两种映射相比较，就只须研究固定圆心的自同构，而它和它的逆映射都受 Schwarz 引理约束。
+
+\begin{courseboard}
+\begin{theorem}[单位圆盘自同构群的完全刻画]
+开单位圆盘 $\D$ 的全体双全纯自同构构成群
+\[
+  \Aut(\D)=\bigl\{\,z\mapsto e^{i\theta}T_a(z):a\in\D,\ \theta\in\R\,\bigr\}.
+\]
+且 $\Aut(\D)$ 在 $\D$ 上的群作用是\textbf{传递的}（transitive）：对任意 $x,y\in\D$，变换 $T_y^{-1}\circ T_x\in\Aut(\D)$ 将 $x$ 映至 $y$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}利用 Möbius 变换 $T_a$ 把任意自同构 $g$ 归一化为固定原点的自同构 $h$，对 $h$ 与 $h^{-1}$ 各用一次 Schwarz 引理迫使 $h$ 为旋转，从而写出全部自同构的形式；再由 $T_a$ 的可传递性与稳定子群 $S^1$ 读出齐性空间结构。
+
+设 $g\in\Aut(\D)$ 为任意双全纯自同构。有两种等价的归一化办法：
+\begin{itemize}
+  \item \textbf{定义域归一化：} 令 $a=g^{-1}(0)\in\D$，则 $h=g\circ T_a^{-1}\in\Aut(\D)$ 且 $h(0)=0$（故 $h^{-1}(0)=0$）。对 $h$ 与 $h^{-1}$ 分别应用§8.3 Schwarz 引理，既得 $|h'(0)|\le 1$ 又得 $|(h^{-1})'(0)|=1/|h'(0)|\le 1$，迫使 $|h'(0)|=1$；也可对任一非零 $z\in\D$ 分别用模不等式得 $|z|\ge|h(z)|\ge|h^{-1}(h(z))|=|z|$。两种途径均由§8.3 Schwarz 引理的等号判据推出 $h(z)=e^{i\theta}z$，从而 $g(z)=e^{i\theta}T_a(z)$。
+  \item \textbf{值域归一化：} 令 $b=g(0)\in\D$，则 $h=T_b\circ g$ 固定原点，同理得 $T_b(g(z))=e^{i\theta}z$，解回 $g$ 得
+  \[
+    g(z)=T_{-b}(e^{i\theta}z)=\frac{e^{i\theta}z+b}{1+\bar b e^{i\theta}z}=e^{i\theta}T_{-e^{-i\theta}b}(z),
+  \]
+  给出完全相同的变换族。
+\end{itemize}
+最后，先用 $T_x$ 把 $x$ 送到 $0$，再用 $T_y^{-1}$ 把 $0$ 送到 $y$，即得传递性。从双全纯几何来看，盘中任一点都可以做中心。固定 $0$ 的自同构构成\textbf{稳定子群}（stabilizer），由上面的证明知它就是旋转群 $S^1$。两个自同构 $g_1,g_2$ 把 $0$ 送往同一点，恰好等价于 $g_2^{-1}g_1\in S^1$。故映射 $gS^1\mapsto g(0)$ 给出齐性空间的对应 $\Aut(\D)/S^1\cong\D$。
+\end{proof}
+
+\begin{example}[半圆盘的映射与极值估计]
+\textbf{（1）构造一个双全纯映射，将上半单位圆盘 $\Omega=\{z\in\D:\Im z>0\}$ 映至整个开单位圆盘 $\D$。}
+$\Omega$ 的边界由上半圆周和实轴线段 $[-1,1]$ 组成，两者在 $\pm1$ 处成直角。若把一个交点送到无穷远，两条广义圆就同时变为直线。把另一个交点送到原点，就可以用幂映射改变夹角。
+\begin{enumerate}
+  \item \textbf{把两个交点送到 $0$ 和 $\infty$：}取 $w_1=(1+z)/(1-z)$，它把 $-1,1$ 依次送到 $0,\infty$，把 $0,i$ 依次送到 $1,i$。边界两段弧因而变为正实轴与正虚轴。为确定区域在哪一侧，计算
+  \[
+   \Re w_1=\frac{1-|z|^2}{|1-z|^2},\qquad
+   \Im w_1=\frac{2\Im z}{|1-z|^2}.
+  \]
+  两者同时为正恰好等价于 $z\in\Omega$。由逆式 $z=(w_1-1)/(w_1+1)$，第一象限每一点都有原像。
+  \item \textbf{用幂映射把角域展开成上半平面：}第一象限张角 $\pi/2$，令 $w_2=w_1^2=\bigl(\frac{1+z}{1-z}\bigr)^2$，便双全纯地展开为整个上半平面 $\mathbb{H}=\{\Im w_2>0\}$。事实上，$w_2=\rho e^{i\theta}$（$0<\theta<\pi$）在第一象限内恰有一个平方根 $\sqrt{\rho}\,e^{i\theta/2}$，另一个根在第三象限。平方映射在第一象限的导数处处非零，所以这个逆映射全纯（若角域经旋转后为 $0<\arg w_1<\alpha$，取这个辐角分支，幂次改为 $\pi/\alpha$）。
+  \item \textbf{把上半平面映到单位圆盘：}若令 $i$ 的像为 $0$，则它关于实轴的对称点 $-i$ 应映到 $\infty$。由此得到 Cayley 变换 $w_3=(w_2-i)/(w_2+i)$。条件 $|w_3|<1$ 等价于 $|w_2-i|<|w_2+i|$，也就等价于 $\Im w_2>0$。
+\end{enumerate}
+将三步复合，即得所求双全纯映射
+\[
+  f(z)=\frac{\bigl(\frac{1+z}{1-z}\bigr)^2-i}{\bigl(\frac{1+z}{1-z}\bigr)^2+i}
+  =\frac{(1+z)^2-i(1-z)^2}{(1+z)^2+i(1-z)^2}.
+\]
+
+\textbf{（2）设 $f:\D\to\D$ 全纯且满足 $f(1/2)=0$，求 $|f'(1/2)|$ 与 $|f(0)|$ 的精确最大值，并指出取等函数。}
+把已知零点移到原点。令 $g=f\circ T_{-1/2}=f\circ T_{1/2}^{-1}$，则 $g(0)=0$。Schwarz 引理同时给出两条估计。
+\begin{itemize}
+  \item $|g'(0)|\le 1$，而 $T_{-1/2}(w)=\frac{w+1/2}{1+w/2}$ 满足 $T_{-1/2}'(0)=1-(1/2)^2=3/4$，故 $|f'(1/2)|\cdot\frac{3}{4}=|g'(0)|\le 1\implies |f'(1/2)|\le\frac{4}{3}$（亦可直接套用下节 Schwarz--Pick 微分式 $\frac{|f'(1/2)|}{1-0}\le\frac{1}{1-1/4}=\frac{4}{3}$）；
+  \item $|f(0)|=|g(-1/2)|\le|-1/2|=\frac{1}{2}$。
+\end{itemize}
+任一估计取等都等价于 $g(w)=e^{i\theta}w$，即 $f(z)=e^{i\theta}T_{1/2}(z)$。所以两个最大值可以同时达到。也可考察商 $f/T_{1/2}$，在 $1/2$ 处按导数之比补上函数值。它正是将 $g(w)/w$ 中的 $w$ 换成 $T_{1/2}(z)$。
+\end{example}
+
+\section{Schwarz--Pick 不等式与 Poincaré 双曲度量}
+
+为使用 Schwarz 引理，先把 $a$ 和 $f(a)$ 分别移到原点。令 $g=T_{f(a)}\circ f\circ T_a^{-1}$，则
+\[
+ 0\xrightarrow{T_a^{-1}}a\xrightarrow{f}f(a)\xrightarrow{T_{f(a)}}0 .
+\]
+故 $g(0)=0$，可以对 $g$ 应用 §8.3 的 Schwarz 引理。
+
+\begin{courseboard}
+\begin{theorem}[Schwarz--Pick 不等式（两点式与微分式）]
+设 $f:\D\to\D$ 为全纯映射。则对任意 $z,a\in\D$，成立
+\[
+  \left|\frac{f(z)-f(a)}{1-\overline{f(a)}f(z)}\right|\le\left|\frac{z-a}{1-\bar a z}\right|,\qquad
+  \frac{|f'(a)|}{1-|f(a)|^2}\le\frac{1}{1-|a|^2}.
+\]
+并且，只要第一式对某对\textbf{相异}点 $z\ne a$ 取等，或者第二式在某一点 $a\in\D$ 取等，就有 $f\in\Aut(\D)$；反之任意 $f\in\Aut(\D)$ 处处取等。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}用 $T_a$ 与 $T_{f(a)}$ 把 $a$ 和 $f(a)$ 搬到原点，对所得映射 $H$ 用 Schwarz 引理得两点式，再除以 $|z-a|$ 取极限得微分式。若两点式在 $z\ne a$ 时取等，或微分式取等，则 $H$ 在非零点取等或满足 $|H^\prime(0)|=1$，故为旋转。
+
+令 $H=T_{f(a)}\circ f\circ T_a^{-1}$。在 $\zeta=T_a(z)$ 处代入 $|H(\zeta)|\le|\zeta|$，便是两点式。对 $z\ne a$，两边同除以 $|z-a|$，得到
+\[
+ \left|\frac{f(z)-f(a)}{z-a}\right|\frac1{|1-\overline{f(a)}f(z)|}
+ \le\frac1{|1-\bar a z|}.
+\]
+让 $z\to a$，差商趋于 $f'(a)$，两个分母分别趋于正数 $1-|f(a)|^2$、$1-|a|^2$，即得微分式。要分析微分式何时取等，还可以直接计算
+\[
+ T_a'(z)=\frac{1-|a|^2}{(1-\bar a z)^2},\qquad
+ |H'(0)|=\frac{1-|a|^2}{1-|f(a)|^2}|f'(a)|.
+\]
+这里链式法则给出的三个因子依次是 $T_{f(a)}'(f(a))=1/(1-|f(a)|^2)$、$f'(a)$ 和 $(T_a^{-1})'(0)=1-a\bar a$。
+当 $z\ne a$ 时，$\zeta\ne0$，两点式取等便给出 Schwarz 引理中非零点处的等号。微分式取等则给出 $|H'(0)|=1$。两种情形都推出 $H$ 为旋转，故 $f=T_{f(a)}^{-1}\circ H\circ T_a$ 是自同构。反之，对自同构及其逆各用一次不等式，便得处处取等。
+\end{proof}
+
+把上面的微分式改写成
+\[
+  \frac{|f'(z)|\,|dz|}{1-|f(z)|^2}\le\frac{|dz|}{1-|z|^2},
+\]
+左右两端形式相同，区别仅在于左端是在像点 $f(z)$ 处量长度，其中 $|d f(z)|=|f'(z)|\,|dz|$。若用 $|dz|/(1-|z|^2)$ 度量微小线段，则每个全纯自映射都不增加长度，自同构保持长度。这正是构造双曲度量所需的性质。
+
+\begin{remark}[延伸：Koebe 畸变定理与单叶函数的几何控制]
+Schwarz--Pick 的条件是像集落在单位盘中。若放宽到 $f:\D\to\C$，还能否控制伸缩？在线性函数中仅调整斜率就能使伸缩任意大，因此至少需要归一化。这里引用 \textbf{Koebe 畸变定理}（Koebe distortion theorem）和相应的增长定理。若 $f$ 单叶全纯，且 $f(0)=0,\ f'(0)=1$，则对每个 $|z|=r<1$ 有
+\[
+  \frac{1-r}{(1+r)^3}\le |f'(z)|\le \frac{1+r}{(1-r)^3},\qquad
+  \frac{r}{(1+r)^2}\le |f(z)|\le \frac{r}{(1-r)^2},
+\]
+而且 $f(\D)$ 包含 $B(0,1/4)$，这就是 \textbf{Koebe 四分之一定理}。极值函数 $k(z)=z/(1-z)^2$ 在 $z=r$ 与 $z=-r$ 处分别达到上、下界。它漏掉 $-1/4$，因为 $k(z)=-1/4$ 等价于 $(z+1)^2=0$。这说明统一保证的半径不能再大。在远离边界的子盘上，畸变的上下界只依赖子盘半径，这类估计在复动力系统与一维动力系统的畸变控制中经常用到。
+\end{remark}
+
+为了把 Schwarz--Pick 引理中的因子 $(1-|z|^2)^{-1}$ 真正纳入几何框架，我们在开单位圆盘上引入与之相容的内蕴度量。
+
+\begin{courseconcept}
+\begin{definition}[Poincaré 线元与双曲距离]
+在开单位圆盘 $\D$ 上，本节取连续、分段 $C^1$ 的路径 $\gamma:[u,v]\to\D$，允许驻点和常值段。定义 \textbf{Poincaré 线元}（不带系数 $2$）及路径的\textbf{双曲长度}为
+\[
+  ds_P=\frac{|dz|}{1-|z|^2},\qquad
+  L_P(\gamma)=\int_u^v\frac{|\gamma'(t)|}{1-|\gamma(t)|^2}\,dt.
+\]
+对任意两点 $x,y\in\D$，定义其 \textbf{Poincaré 双曲距离}为所有连接 $x,y$ 的上述路径的双曲长度的下确界：
+\[
+  d_P(x,y)=\inf_{\gamma:x\to y}L_P(\gamma).
+\]
+\end{definition}
+\end{courseconcept}
+
+同样长的一小段欧氏线段，越靠近圆周，权重 $1/(1-|z|^2)$ 就越大。沿半径从圆心走向边界，需要的双曲长度为 $\int_0^1dr/(1-r^2)=\infty$。会不会有另一条更短的路绕过去？稍后证明，沿半径走已经最短。
+
+先验证 $d_P$ 确实是距离。两点间的线段紧含于圆盘，给出有限的长度上界。又因权重至少为 $1$，每条路径的双曲长度都不小于其欧氏长度，故 $d_P(x,y)\ge |x-y|$。常值路径给出 $d_P(x,x)=0$，反向不改长度。对任意 $\varepsilon>0$，分别取从 $x$ 到 $y$、从 $y$ 到 $z$ 的路径，长度各自小于相应距离加 $\varepsilon$。拼接后令 $\varepsilon\downarrow0$，便得三角不等式。
+
+因为 $f$ 全纯，$f\circ\gamma$ 仍连续且分段 $C^1$。沿路径积分 Schwarz--Pick 微分式，有 $L_P(f\circ\gamma)\le L_P(\gamma)$。像路径未必是最短路。例如 $f(z)=z^2$ 把从 $-1/2$ 到 $1/2$ 的实线段映为一条折返路径，两端的像却重合。只要用到 $d_P(f(x),f(y))\le L_P(f\circ\gamma)$，再对原来的路径取下确界，便得
+\[
+  d_P\bigl(f(x),f(y)\bigr)\le d_P(x,y)\qquad(\forall\,x,y\in\D).
+\]
+特别地，所有圆盘自同构 $g\in\Aut(\D)$ 都是 Poincaré 度量的\textbf{等距变换}（isometry）。
+
+\begin{courseboard}
+\begin{proposition}[Poincaré 测地线与显式距离公式]
+设 $x,y\in\D$。
+\begin{enumerate}
+  \item 若 $x\ne y$，连接两点的最短路径的轨迹唯一。若 $0,x,y$ 共线，轨迹是直径上的线段。其余情形下，轨迹是过 $x,y$ 且\textbf{与单位圆周正交的圆弧}。
+  \item 两点间的双曲距离具有显式公式
+  \[
+    d_P(x,y)=\operatorname{arctanh}\left|\frac{y-x}{1-\bar x y}\right|=\frac{1}{2}\log\frac{1+|T_x(y)|}{1-|T_x(y)|}.
+  \]
+  特别地，若某全纯映射 $f:\D\to\D$ 保持某对相异点 $x\ne y$ 的双曲距离，则必有 $f\in\Aut(\D)$。
+\end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}从原点到 $w\ne0$，在最后离开原点后用极坐标比较弧长与径向增量，算出距离并由等号条件确定唯一的最短轨迹。一般两点用自同构把起点移到原点，再把径向线段移回。全纯自映射保持一对相异点的距离恰对应 Schwarz--Pick 两点式取等。
+
+先取起点 $0$ 与终点 $w\in\D\setminus\{0\}$。对任意连接两点的连续、分段 $C^1$ 的路径 $\gamma:[u,v]\to\D$，取 $t_0=\max\{t:\gamma(t)=0\}$。这个最大值存在，因为零点集是非空紧集。最后一次离开原点后，在 $(t_0,v]$ 上可连续选取辐角，写成 $\gamma(t)=r(t)e^{i\theta(t)}$。在每个 $C^1$ 段上 $|\gamma'|=\sqrt{(r')^2+r^2(\theta')^2}\ge |r'|\ge r'$。先在 $[t_0+\eta,v]$ 上积分，再令 $\eta\downarrow0$，由 $r(t_0+\eta)\to0$ 得
+\[
+  L_P(\gamma)\ge\int_{t_0}^v\frac{|\gamma'(t)|}{1-|\gamma(t)|^2}\,dt\ge\int_{t_0}^v\frac{r'(t)}{1-r(t)^2}\,dt=\int_0^{|w|}\frac{ds}{1-s^2}=\operatorname{arctanh}|w|.
+\]
+末尾的等式只用了复合函数 $\operatorname{arctanh}r(t)$ 的导数为 $r'(t)/(1-r(t)^2)$，即使半径时增时减，积分仍等于两个端点的函数值之差。取等时才需要单调性。
+
+沿连接 $0$ 与 $w$ 的径向线段单调外行时恰好取等；反之，取等要求 $[u,t_0]$ 段退化为常值（否则贡献正长度）、且在 $(t_0,v]$ 的每一 $C^1$ 段上 $r'(t)\ge 0$ 与 $\theta'\equiv 0$，故轨迹只能是径向线段。
+
+对一般两点 $x\ne y$，用双曲等距 $T_x\in\Aut(\D)$ 将 $x$ 移至 $0$、将 $y$ 移至 $T_x(y)$，立得 $d_P(x,y)=d_P(0,T_x(y))=\operatorname{arctanh}|T_x(y)|$，且连接 $x,y$ 的最短轨迹即为从 $0$ 到 $T_x(y)$ 的径向线段在 $T_x^{-1}$ 下的像。由于直径与单位圆周正交，而 $T_x^{-1}$ 保持广义圆与单位圆周，并且 $T_x^{-1}$ 的显式分式在\textbf{闭圆盘的开邻域}上仍全纯且导数非零，故保角性延伸至边界交点，从而移回的像必为与 $\partial\D$ 正交的圆弧或直径。若 $0,x,y$ 共线，写 $x=ue^{i\theta}$、$y=ve^{i\theta}$，其中 $u,v\in(-1,1)$，则 $T_x(te^{i\theta})=e^{i\theta}(t-u)/(1-ut)$ 仍在同一条直径上，逆变换也如此。反之，若移回后是直径，$0,x,y$ 自然共线。最后因 $\operatorname{arctanh}$ 严格递增，两点距离取等即等价于 Schwarz--Pick 两点式取等，故 $f\in\Aut(\D)$。
+\end{proof}
+
+把这些测地线同球面上的大圆作比较。在正曲率的球面上，大圆弧走过半圈便不再最短，对跖点之间有无穷多条最短弧。在负曲率的双曲圆盘中，两点间的最短轨迹唯一。把完整测地线看作直线，过线外一点可作无穷多条与它不相交的直线，平行公设在这里失效。两种几何中的非退化三角形也有区别。由短弧围成的凸球面三角形内角和大于 $\pi$，双曲三角形的内角和小于 $\pi$。若三个顶点分别趋近三个互异的边界点，双曲三角形的内角和还会趋于零。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.52]
+  \draw[thick] (0,0) circle (1);
+  \draw[densely dashed, accentblue] (-1,0)--(1,0);
+  \draw[very thick, accentblue] (0.7071,0.7071) arc (135:225:1);
+  \fill (0.4483,0.2588) circle (0.03) node[right] {$x$};
+  \fill (0.4483,-0.2588) circle (0.03) node[right] {$y$};
+  \draw[densely dotted] (0,0)--(0.7071,0.7071)--(1.4142,0);
+  \node[anchor=west, align=left, font=\small] at (1.58,0.05) {虚线直径与实线圆弧均为测地线；\\边界交点处两圆半径互相垂直。};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{研究问题：弱压缩、不动点与 Thurston 拉回。}
+Schwarz--Pick 给所有全纯自映射的统一 Lipschitz 上界是 $1$。仅凭距离不增，不能保证盘内有不动点。例如取 $0<t<1$，双曲平移 $F(z)=T_{-t}(z)=(z+t)/(1+tz)$ 保持双曲距离，但解 $F(z)=z$ 得 $z=\pm1$，两个不动点都在边界上。
+
+进一步看，即使每一对相异点的距离都严格缩小，也未必能找到一个对所有点对同时有效的压缩系数 $q<1$。例如 $F(z)=(1+z)/2$ 的像是个真子盘，由等号条件知所有相异点对的距离都缩小。然而 $F(z)=z$ 只有边界解 $z=1$。沿 $x\in(0,1)$ 趋向 $1$，双曲线元的伸缩比为
+\[
+ \frac{(1-x^2)|F'(x)|}{1-|F(x)|^2}
+ =\frac{2(1+x)}{3+x}\longrightarrow1 .
+\]
+由距离公式和 $\operatorname{arctanh}s/s\to1$（$s\downarrow0$），有
+\[
+ \lim_{y\to x}\frac{d_P(x,y)}{|x-y|}=\frac1{1-|x|^2}.
+\]
+对像点也用此式，再乘上 $|F(y)-F(x)|/|y-x|$ 的极限，便得到上面的伸缩比正是两点距离比的极限。这就排除了统一的 $q<1$。
+
+下面借一个例子看距离不增与存在不动点之间还差什么。有关复结构和度量的结论在此仅作介绍。类似的区别也出现在§7.4 的 Thurston 映射中。设 $F:S^2\to S^2$ 的后临界集 $P_F$ 有限。要判断它在何种意义下能由有理函数实现，可以先考虑带标记球面 $(S^2,P_F)$ 的复结构。把只相差一个相对于标记点同痕于恒等的坐标变换的复结构视为相同，所得参数空间称为 \textbf{Teichmüller 空间} $\mathcal T(S^2,P_F)$。这是带有 Teichmüller 度量的有限维复流形。将值域上的复结构沿 $F$ 拉回定义域，在分歧点附近用上一回的局部幂映射模型延伸，便得到这个空间的自映射 $\sigma_F$。
+
+这里的不动点条件 $\sigma_F(\tau)=\tau$ 表示两个\emph{带标记复结构的等价类}相同。于是可以在值域和定义域分别选择到 Riemann 球面的坐标 $\phi_0,\phi_1$，使二者相对于 $P_F$ 同痕，且 $R=\phi_0\circ F\circ\phi_1^{-1}$ 在球面上全纯。先借用§10.2 将证明的球面亚纯函数分类，可知$R$ 是有理函数。这正是 Thurston 等价，它允许两个坐标不同，因而比要求同一个坐标的拓扑共轭更灵活。反过来，这样的一对坐标也给出拉回映射的不动点。拉回映射对 Teichmüller 度量不增，某些情形下迭代还会带来更强的压缩性。正如上面的圆盘例子所示，要据此得到不动点，仍需额外控制。
+
+\ReadFurther{8-1}{1}{像紧含于圆盘时的唯一不动点}
+
+平移和 $T_a$ 都能把 $a$ 送到圆心，多出的分母使 $T_a$ 保持单位圆周。把 $a$ 送到圆心的圆盘自同构只相差一次旋转。一般的全纯自映射只能保证双曲距离不增加，双全纯时对逆映射再用一次 Schwarz--Pick 不等式，就知道距离不变。
+
+\Needspace{12\baselineskip}
+
+\Needspace{9\baselineskip}\section*{本回拓展与选读}
+\noindent\hyperref[recap:8]{\textcolor{CourseRecall}{\small 暂时跳过选读，直接读本回复习}}\par
+
+\StudyFurther{8-1}{1}{8.4}{像紧含于圆盘时的唯一不动点}
+\label{extra:13.1}
+若全纯映射 $F:\D\to\D$ 满足存在 $0<r<1$ 使 $|F(z)|<r$ 对一切 $z\in\D$ 成立，则对 $G=F/r:\D\to\D$ 应用§8.4 Schwarz--Pick 微分式立得严格压缩系数 $r<1$：
+\[
+  \frac{(1-|z|^2)|F'(z)|}{1-|F(z)|^2}=r\frac{(1-|z|^2)|G'(z)|}{1-r^2|G(z)|^2}\le r\frac{1-|G(z)|^2}{1-r^2|G(z)|^2}\le r.
+\]
+沿曲线积分并取下确界，得 $d_P(F(z),F(w))\le r\,d_P(z,w)$。下面还需验证完备性。若 $(z_n)$ 是 $d_P$-Cauchy 列，由三角不等式，它到原点的双曲距离有界。由 $d_P(0,z)=\operatorname{arctanh}|z|$ 知整列落入某个闭盘 $|z|\le s<1$。在该盘上取直线段估计上界，得到
+\[
+ |z-w|\le d_P(z,w)\le\frac{|z-w|}{1-s^2}.
+\]
+所以 $(z_n)$ 是欧氏 Cauchy 列，其极限仍在该闭盘内，上界又给出双曲距离下的收敛。
+
+最后应用 Banach 压缩映射定理。任取 $z_0\in\D$，令 $z_{n+1}=F(z_n)$。对 $m>n$，将相邻距离求和得
+\[
+ d_P(z_n,z_m)\le\sum_{j=n}^{m-1}r^j d_P(z_0,z_1)
+ \le\frac{r^n}{1-r}d_P(z_0,z_1).
+\]
+迭代列因此收敛到盘内一点，连续性保证极限是不动点。若有两个不动点，它们的距离至多为自身的 $r$ 倍，故只能重合。
+
+再算开头平移时跑出圆盘的 $-3/4$。取 $a=1/2$，现在有 $T_a(-3/4)=(-5/4)/(11/8)=-10/11$。分子仍做那次平移，分母恰好把这个点留在盘内。
+
+\begin{chapterreview}
+\label{recap:8}
+\ReviewSection{1.\enspace Möbius 变换群与交比}\AddReviewBookmark{1. Möbius 变换群与交比}
+$S_A(z)=(az+b)/(cz+d)$，其中 $A$ 按行排列四个系数，$\det A\ne0$。由 $S_A\circ S_B=S_{AB}$，且恒等映射对应非零标量矩阵，可将 $A$ 除以 $\det A$ 的一个平方根，使行列式变为 $1$。两个根相差一个负号，故变换群是 $\PSL(2,\C)=\SL(2,\C)/\{\pm I\}$。平移、旋转、伸缩与倒数 $1/z$ 生成该群，均保持广义圆（圆周或添上 $\infty$ 的直线）。三个相异点的像唯一确定变换，因非恒等变换至多有两个不动点。交比
+\[
+   S(w)=\frac{w-z_3}{w-z_4}\bigg/\frac{z_2-z_3}{z_2-z_4}
+\]
+把 $(z_2,z_3,z_4)$ 送到 $(1,0,\infty)$。由唯一性知交比不变，四个相异点共广义圆当且仅当交比为实数。将广义圆拉直到实轴后，对称点互为共轭，故 Möbius 变换保持对称关系。对圆周 $|z|=R$ 有 $z^*=R^2/\bar z$，$0$ 与 $\infty$ 互换。
+
+\ReviewSection{2.\enspace Schwarz 引理与 $\Aut(\D)$}\AddReviewBookmark{2. Schwarz 引理与 Aut(D)}
+若 $f:\D\to\D$ 全纯且 $f(0)=0$，令 $h(z)=f(z)/z$（由 Taylor 展开补作 $h(0)=f'(0)$），在 $|z|=r<1$ 上有 $|h|\le 1/r$，由最大模原理盘内亦然。固定 $z$，令 $r\uparrow 1$ 得 $|f(z)|\le|z|$ 与 $|f'(0)|\le 1$；若某个 $z\ne0$ 满足 $|f(z)|=|z|$，或 $|f'(0)|=1$，则 $|h|$ 内点取到 $1$，故 $h$ 恒定，$f$ 为旋转。反之亦然。取 $T_a(z)=\frac{z-a}{1-\bar a z}$（$T_a^{-1}=T_{-a}$）。若 $f(a)=0$ 且 $f$ 是自同构， $f\circ T_a^{-1}$ 固定原点。对它与它的逆各用一次 Schwarz 引理，得它保持每个点的模，因而是旋转。故 $\Aut(\D)=\{e^{i\theta}T_a:a\in\D,\theta\in\R\}$，且群作用传递（$T_y^{-1}\circ T_x$ 将 $x$ 送至 $y$）。
+
+\ReviewSection{3.\enspace Schwarz--Pick 与 Poincaré 双曲几何}\AddReviewBookmark{3. Schwarz–Pick 与 Poincaré 双曲几何}
+对任意全纯 $f:\D\to\D$，$H=T_{f(a)}\circ f\circ T_a^{-1}$ 固定原点。对 $H$ 用 Schwarz 引理，得
+\[
+ |T_{f(a)}(f(z))|\le|T_a(z)|,\qquad
+ \frac{|f'(a)|}{1-|f(a)|^2}\le\frac{1}{1-|a|^2}.
+\]
+一旦第一式在某对 $z\ne a$ 处或第二式在某点处取到等号，$H$ 就只能是旋转，从而 $f$ 为自同构，反之亦然。下面看线元 $ds_P=|dz|/(1-|z|^2)$ 如何诱导出距离 $d_P(x,y)=\operatorname{arctanh}|T_x(y)|$：在所有连续、分段 $C^1$（允许驻点与常值段）的路径上积分并取下确界，立刻知全纯自映射不增距离，再施于逆映射便得自同构保距。将 $x$ 移至原点并写 $z=re^{i\theta}$，从路径最后一次离开原点处算起，由 $|z'|=\sqrt{(r')^2+r^2(\theta')^2}\ge r'$ 除以 $1-r^2$ 积分，所得下界恰好由沿半径单调向外的线段取到；映回原坐标，最短路径便是直径段或与单位圆正交的圆弧。
+
+$T_{-t}$（$0<t<1$）等距，不动点 $\pm1$ 都在边界。$z\mapsto(1+z)/2$ 缩短任意两相异点的距离，也无内不动点。关键是有统一压缩因子。若 $|f|<r<1$，对 $f/r$ 用微分式便得统一压缩因子 $r$。双曲 Cauchy 列距原点有界，落在 $|z|\le s<1$ 内。任一路径的双曲长度不小于欧氏长度，沿线段估计上界，得 $|x-y|\le d_P(x,y)\le |x-y|/(1-s^2)$，所以欧氏极限也是双曲极限。由完备性和压缩映射定理，迭代收敛到唯一的内不动点。
+\end{chapterreview}
+
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+Möbius 变换、交比、广义圆与对称原理对应主教材 Conway I，第 III 章 §3（分式线性变换见印刷第 47--57 页）；Schwarz 引理与圆盘自同构对应 Conway I，第 VI 章 §2（印刷第 130--132 页）。中文教材可参看谭小江、伍胜健《复变函数简明教程》（2006 年）§2.6（印刷第 65--76 页）与 §3.7（印刷第 109--114 页，Schwarz 引理与非欧几何），以及王晓光《复变函数》第 20.2 节与第 35.1--35.2 节（全纯映射不动点）；亦可并读 Stein \& Shakarchi 第 8 章 §2。关于 Thurston 拉回映射与 Teichmüller 空间不动点，见 A.\ Douady \& J.\ H.\ Hubbard （1993 年）\href{https://pi.math.cornell.edu/~hubbard/ThurstonRatMaps.pdf}{命题 2.3}（第 268 页，辨明两个坐标的同痕条件）及 X.\ Buff, A.\ Epstein, S.\ Koch, K.\ Pilgrim, \textit{On Thurston's pullback map}, \href{https://arxiv.org/abs/1105.1763}{arXiv:1105.1763}（2011 年），引言。
+\end{furtherreading}

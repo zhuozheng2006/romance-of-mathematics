@@ -1,0 +1,458 @@
+\chapter{立公理统摄诸测度\quad 溯原像辨明可测图}\label{ch:06}
+
+回顾 §5.1 证明测度从下连续性的过程：对递增的可测集列，$m(\bigcup_j E_j)=m(E_1)+\sum_{j\ge1}m(E_{j+1}\setminus E_j)=\lim_jm(E_j)$。仔细一看，整个推导只用到了可数可加性，并未依赖欧氏空间里的长度或体积——把集合换成随机事件、把测度换成概率，字句都无须改动。
+
+沿着这一线索抽离出共同的公理骨架，便自然引出抽象的测度空间，以及将零测集的所有子集一并纳入的完备化手续。进而在两个测度空间之间考察映射时，核心在于检验可测集的原像是否依然可测；只要中间空间沿用同一个可测集族，两个可测映射的复合就会顺理成章地保持可测。
+
+\section{抽象测度空间与完备化}
+
+把 $[0,1]$ 按点 $1/2$ 切开，两半都把分点算进去。按长度相加，看不出重复。若每个集合只记它是否含 $1/2$，含就给 $1$，不含给 $0$，这回两半相加就多算了整整 $1$。要让不同的量法都能直接相加，不妨先把分点只交给一边。
+
+同一个区间 $[0,1]$ 有多大？若量长度，结果是 $1$。若数里面有多少个点，结果就是无穷。量法可以不同，但开头的计算至少得做两种集合运算。每次要取差集，最后还要取可数并。允许取补与可数并，就也能取可数交和差集，因为可以用 De Morgan 公式把交写成补集的并再取补，而 $B\setminus A=B\cap A^c$。下面用 $\mathcal A$ 记可以量的那些集合，用 $m(A)$ 记按选定的办法量得的数值。
+
+\begin{courseconcept}
+\begin{definition}[可测空间与测度空间]
+设 $X$ 是非空集合，$\mathcal{A}\subseteq\mathcal{P}(X)$ 是 $X$ 上的一个 $\sigma$-代数（即含 $\varnothing$，且对取补与可数并封闭），则称二元组 $(X,\mathcal{A})$ 为\textbf{可测空间}，$\mathcal{A}$ 中的成员称为可测集。若映射
+\[
+  m:\mathcal{A}\longrightarrow[0,+\infty]
+\]
+满足 $m(\varnothing)=0$，且对任意两两不交的可测集列 $\{A_j\}_{j=1}^{\infty}\subseteq\mathcal{A}$ 都有\textbf{可数可加性}
+\[
+  m\!\left(\bigsqcup_{j=1}^{\infty}A_j\right)=\sum_{j=1}^{\infty}m(A_j),
+\]
+则称 $m$ 为 $(X,\mathcal{A})$ 上的一个\textbf{测度}，三元组 $(X,\mathcal{A},m)$ 称为\textbf{测度空间}。
+\end{definition}
+\end{courseconcept}
+
+可数可加性要求各集合两两不交，否则相交部分可能会重复计算。给有限列补上空集，就得到有限可加性。若 $A\subseteq B$ 且两者可测，把 $B$ 拆成 $A$ 和 $B\setminus A$ 就有 $m(B)=m(A)+m(B\setminus A)$。这说明 $m(A)\le m(B)$。若要用减法求 $m(B\setminus A)$，还须有 $m(A)<\infty$，以免出现 $\infty-\infty$。
+
+§4.3 与§5.1 的几个证明也能照用。例如给定可测集列 $A_j$，让每个点只在第一次出现时计入。取 $D_1=A_1$，当 $j\ge2$ 时令 $D_j=A_j\setminus\bigcup_{i<j}A_i$。各 $D_j$ 可测、两两不交，并集没有变。于是
+\[
+ m\Bigl(\bigcup_{j\ge1} A_j\Bigr)
+ =m\Bigl(\bigsqcup_{j\ge1} D_j\Bigr)
+ =\sum_{j\ge1}m(D_j)\le\sum_{j\ge1}m(A_j).
+\]
+这就是可数次可加性。若 $A_j$ 递增，前 $k$ 块的并恰为 $A_k$，所以中间级数的部分和就是 $m(A_k)$。令 $k\to\infty$ 就得到从下连续性。若 $A_j$ 递减且 $m(A_N)<\infty$，则对递增列 $A_N\setminus A_j$（$j\ge N$）用从下连续性，再从 $m(A_N)$ 中减去相应的测度，就得到从上连续性。
+
+同一个可测空间 $(X,\mathcal{A})$ 上可以定义不同的测度。最简单的是零测度，对一切 $A\in\mathcal{A}$ 都令 $m_0(A)=0$。再看几个常用的例子。
+
+\begin{example}[计数测度]
+取 $\mathcal A=\mathcal P(X)$。对有限集 $A\subseteq X$ 定义 $\#A$ 为其元素个数，对无限集定义 $\#A=+\infty$。若 $A_j$ 两两不交，只要有一项无限或有无穷多项非空，$\#(\bigcup_j A_j)$ 与 $\sum_j\# A_j$ 就都等于 $+\infty$。其余情形只须把有限多个有限集的元素个数相加。要区分计数测度与§2.3 定义的基数，只需比较 $\N$ 和 $\R$。它们的基数不同，计数测度却都是 $+\infty$。
+\end{example}
+
+\begin{example}[Dirac 测度]
+固定一点 $x_0\in X$，同样可取 $\mathcal{A}=\mathcal{P}(X)$，定义
+\[
+  \delta_{x_0}(A)=
+  \begin{cases}
+    1, & x_0\in A,\\
+    0, & x_0\notin A.
+  \end{cases}
+\]
+若 $\{A_j\}$ 两两不交，则 $x_0$ 至多落在其中一个 $A_j$ 内，由此立即验证可数可加性。在物理与泛函分析中，$\delta_{x_0}$ 用来刻画集中在单点 $x_0$ 处的单位质量或点电荷。
+\end{example}
+
+\begin{example}[概率空间]
+在概率论中，$\Omega$ 是所有可能结果组成的样本空间，$\mathcal F$ 是事件组成的 $\sigma$-代数。测度 $P$ 给每个事件指定一个概率。因为必有某个结果出现，所以 $P(\Omega)=1$。满足这一条件的测度空间 $(\Omega,\mathcal F,P)$ 称为\textbf{概率空间}。下文的实值可测函数、依测度收敛和积分，在这里分别称为随机变量、依概率收敛和数学期望。
+\end{example}
+
+零测度、计数测度和 Dirac 测度都可以在整个幂集 $\mathcal P(X)$ 上定义。可见测度公理本身允许所有子集都可测。§4.1 的 Vitali 例子说明，在 $\R^n$ 中，如果还要给矩体赋予通常体积并保持平移不变，就不能把测度定义在所有子集上。于是有一个更具体的问题。即使不能加入所有子集，至少能否加入每个零测集的全部子集？
+
+\textbf{完备测度与完备化：}若 $B\in\mathcal A$ 且 $m(B)=0$ 总能推出每个 $N\subseteq B$ 都在 $\mathcal A$ 中，就称测度空间是\textbf{完备的}。这些子集一旦可测，由单调性可知它们的测度必为零。
+
+加入零测集的所有子集后，还得允许它们与原来的可测集作并。设 $A$ 可测，添一些点得到 $E$。只要这些点都来自某个可测零测集 $Z$，就有 $A\subseteq E\subseteq A\cup Z$，而两端的测度相同。只要求两端等测还不够。比如 $[0,\infty)$ 与 $\R$ 都有无穷大的长度，它们之间却相差整个负半轴。因此要明确要求外层多出的部分测度为零。这提示我们对任意测度空间 $(X,\mathcal A,m)$ 作如下定义。
+\[
+ \overline{\mathcal A}
+ =\bigl\{E\subseteq X:\ \exists A,B\in\mathcal A,\;
+ A\subseteq E\subseteq B,\ m(B\setminus A)=0\bigr\},
+ \qquad \bar m(E)=m(A).
+\]
+首先，$m(B)=m(A)+m(B\setminus A)=m(A)$。若另一对 $A',B'$ 也满足条件，则 $A\subseteq B'$ 给出 $m(A)\le m(B')=m(A')$。交换两对集合就得到反向不等式。因此 $\bar m$ 定义良好，以上论证对无穷测度同样有效。
+
+取 $A=B$ 可知 $\mathcal A\subseteq\overline{\mathcal A}$，新测度的赋值与原来相同。取补时有 $B^c\subseteq E^c\subseteq A^c$，两端的差集 $A^c\setminus B^c=B\setminus A$ 仍是原来的零测集。对可数并，从 $A_j\subseteq E_j\subseteq B_j$ 得到
+\[
+ \bigcup_j A_j\subseteq\bigcup_j E_j\subseteq\bigcup_j B_j,\qquad
+ \Bigl(\bigcup_j B_j\Bigr)\setminus\Bigl(\bigcup_j A_j\Bigr)
+ \subseteq\bigcup_j(B_j\setminus A_j).
+\]
+右边是零测集，而左边的差集原本就在 $\mathcal A$ 中，故其测度为零。由此 $\overline{\mathcal A}$ 是 $\sigma$-代数。若各 $E_j$ 互不相交，内侧的 $A_j$ 也互不相交，因此
+\[
+ \bar m\Bigl(\bigcup_j E_j\Bigr)=m\Bigl(\bigcup_j A_j\Bigr)
+ =\sum_jm(A_j)=\sum_j\bar m(E_j).
+\]
+若 $\bar m(E)=0$，则外侧的 $B$ 也有 $m(B)=0$。任取 $N\subseteq E$，用 $\varnothing$ 和 $B$ 就能把 $N$ 夹住。因此 $N\in\overline{\mathcal A}$，扩张后的空间完备。
+
+还要说明我们没有多加集合。任取 $E\in\overline{\mathcal A}$，仍用 $A,B$ 把它夹住。任何完备扩张都必须收进 $E\setminus A$，因为它是零测集 $B\setminus A$ 的子集。再与原来的 $A$ 作并，就得到 $E$。所以这是最小的完备扩张，称为原测度空间的\textbf{完备化}。
+
+回到 $\R^n$，§4.5 的正则性定理把任一 Lebesgue 可测集夹在一个 $F_\sigma$ 集和一个 $G_\delta$ 集之间，两者只差一个零测集。反过来，夹在这样一对 Borel 集之间的集合由 Lebesgue 测度的完备性可测。故将 Lebesgue 测度限制在 Borel 集族上再完备化，恰好得到原来的 Lebesgue 测度空间。
+
+\textbf{有限测度与可数个有限测度集的覆盖：}若 $m(X)<\infty$，称 $m$ 为有限测度。若 $X=\bigcup_{j\ge1}X_j$，其中 $X_j\in\mathcal A$ 且每个 $m(X_j)<\infty$，则称 $m$ 为 $\sigma$-\textbf{有限测度}。例如 $\R^n$ 的 Lebesgue 测度不是有限测度，但用 $[-j,j]^n$ 覆盖即可看出它是 $\sigma$-有限的。计数测度则恰在 $X$ 至多可数时才是 $\sigma$-有限的，因为有限测度集只能是有限集。这种覆盖为什么有用？令 $Y_j=\bigcup_{i=1}^j X_i$，则 $m(Y_j)\le\sum_{i=1}^j m(X_i)<\infty$，且 $Y_j\uparrow X$。这样可以先在每个 $Y_j$ 上证明结论，再取极限。若每块上各有一个零测例外集，把它们合起来仍是零测集。
+
+\section{可测映射依赖哪两个集合族}
+
+考察一个从 $X$ 映到 $Y$ 的映射 $f$：若给定 $Y$ 中的可测集 $B$，想丈量有多少点 $x$ 被送进 $B$，首先就得保证原像 $f^{-1}(B)$ 在 $X$ 中可测。对照拓扑里“连续映射把开集的原像仍拉回开集”的思路，把两边的开集分别换成各自的可测集，就得到下面的定义。
+
+在 $X=\{a,b\}$ 上，假设只准问“是不是空集”“是不是全集”。若 $f(a)=0,f(b)=1$，问输出是否等于 $1$，就得单独挑出 $b$，现有的集合族做不到。若输出那边也只准区分空集和全集，同一个 $f$ 又能通过所有检查。
+
+\Needspace{8\baselineskip}\begin{courseconcept}
+\begin{definition}[可测映射]
+设 $(X,\mathcal{A})$ 与 $(Y,\mathcal{B})$ 为可测空间。称映射 $f:X\to Y$ 为 $(\mathcal{A},\mathcal{B})$-\textbf{可测映射}（简称可测映射），若
+\[
+  \forall B\in\mathcal{B},\qquad f^{-1}(B)\in\mathcal{A}.
+\]
+\end{definition}
+\end{courseconcept}
+
+可测性只涉及两端的 $\sigma$-代数，无须指定测度。定义中选用原像，是因为无论 $f$ 是否单射、是否满射，原像总与取补、任意并和任意交交换，即
+\begin{align*}
+  f^{-1}(Y\setminus B)&=X\setminus f^{-1}(B),\\
+  f^{-1}\!\left(\bigcup_{\alpha}B_{\alpha}\right)&=\bigcup_{\alpha}f^{-1}(B_{\alpha}),\qquad
+  f^{-1}\!\left(\bigcap_{\alpha}B_{\alpha}\right)=\bigcap_{\alpha}f^{-1}(B_{\alpha}).
+\end{align*}
+
+正向取像与并交换，但一般不与取补、取交交换。例如常值映射能把两个不相交的非空集合映到同一点。
+
+扩大目标空间的 $\mathcal B$，要检验的集合就更多。扩大定义域的 $\mathcal A$，能被接受的原像就更多。因此固定其中一端时，可以分别求出使 $f$ 可测的最小定义域集族与最大目标集族。
+
+\begin{courseboard}
+\begin{proposition}[\texorpdfstring{拉回 $\sigma$-代数与推前 $\sigma$-代数}{拉回 σ-代数与推前 σ-代数}]\label{prop:pullback-pushforward}
+设 $f:X\to Y$ 是任意映射。
+\begin{enumerate}
+  \item \textbf{固定目标 $(Y,\mathcal{B})$，求定义域上最小的 $\sigma$-代数：}令
+  \[
+    \mathcal{A}_f=\sets{f^{-1}(B): B\in\mathcal{B}}.
+  \]
+  则 $\mathcal A_f$ 是 $X$ 上的 $\sigma$-代数。对 $X$ 上任意 $\sigma$-代数 $\mathcal A$，$f$ 可测当且仅当 $\mathcal A_f\subseteq\mathcal A$。
+  \item \textbf{固定定义域 $(X,\mathcal{A})$，求目标空间上最大的 $\sigma$-代数：}令
+  \[
+    \mathcal{B}_f=\sets{B\subseteq Y: f^{-1}(B)\in\mathcal{A}}.
+  \]
+  则 $\mathcal B_f$ 是 $Y$ 上的 $\sigma$-代数。对 $Y$ 上任意 $\sigma$-代数 $\mathcal B$，$f$ 可测当且仅当 $\mathcal B\subseteq\mathcal B_f$。
+\end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}固定目标端时，定义域一侧必须收进每个可测集的原像，所以要找的是最小的集合族。固定定义域时，目标端只允许收进原像可测的集合，把这些集合收全就给出最大的集合族。两种做法都要检查所得集合族确实是 $\sigma$-代数。
+
+固定目标集族时，从 $Y$ 上的集合出发，逐个取原像。空集的原像是空集。若 $A=f^{-1}(B)$，其中 $B\in\mathcal B$，则 $X\setminus A=f^{-1}(Y\setminus B)\in\mathcal A_f$。若 $A_j=f^{-1}(B_j)$ 且各 $B_j\in\mathcal B$，则
+\[
+ \bigcup_j A_j=f^{-1}\!\Bigl(\bigcup_jB_j\Bigr)\in\mathcal A_f.
+\]
+所以 $\mathcal A_f$ 已是 $\sigma$-代数。按可测映射的定义，这些原像一个也不能少，而只要把它们都放进 $\mathcal A$，定义也就满足了。
+
+固定定义域集族时，反过来从 $Y$ 的所有子集里挑选原像属于 $\mathcal A$ 的集合。空集仍符合要求。若 $B,B_j\in\mathcal B_f$，则
+\[
+ f^{-1}(Y\setminus B)=X\setminus f^{-1}(B)\in\mathcal A,\qquad
+ f^{-1}\!\Bigl(\bigcup_j B_j\Bigr)=\bigcup_j f^{-1}(B_j)\in\mathcal A.
+\]
+所以 $\mathcal B_f$ 也是 $\sigma$-代数。其中每个集合的原像都属于 $\mathcal A$，而只要 $\mathcal B$ 中有一个集合不在 $\mathcal B_f$ 里，$f$ 就不再是 $(\mathcal A,\mathcal B)$-可测的。
+\end{proof}
+
+拉回的 $\mathcal A_f$ 在概率论中常记为 $\sigma(f)$，表示只观测 $f$ 的取值就能分辨的事件。目标空间上的 $\mathcal B_f$ 则给出一种检验可测性的办法。若 $\mathcal B=\sigma(\mathcal E)$，只要对每个 $E\in\mathcal E$ 验证 $f^{-1}(E)\in\mathcal A$，就有 $\mathcal E\subseteq\mathcal B_f$。这里 $\sigma(\mathcal E)$ 是包含 $\mathcal E$ 的最小 $\sigma$-代数，而 $\mathcal B_f$ 已经是包含 $\mathcal E$ 的一个 $\sigma$-代数。因此 $\mathcal B=\sigma(\mathcal E)\subseteq\mathcal B_f$。所以只检验生成族就够了。
+
+\textbf{只记录骰子的奇偶性：}设 $X=\{1,2,3,4,5,6\}$，$f$ 只记录点数的奇偶性，取 $Y=\{0,1\}$，以 $1$ 表示奇数。若目标集族是 $\mathcal P(Y)$，则
+\[
+ \sigma(f)=\{\varnothing,\{1,3,5\},\{2,4,6\},X\}.
+\]
+知道 $f$ 的值就能判断“点数为奇数”，却不能判断“点数为 $3$”。若反过来规定定义域上只有 $\varnothing,X$ 可测，则两个单点集的原像都不可测，最大的目标集族就只有 $\{\varnothing,Y\}$。
+
+这里的 $\mathcal B_f$ 是集合族。若另给出 $X$ 上的测度 $m$，还可在 $\mathcal B_f$ 上定义推前测度 $(f_*m)(B)=m(f^{-1}(B))$。两两不交的集合有两两不交的原像，所以这个公式保留可数可加性。
+
+\section{连续、Borel 可测与 Lebesgue 可测}
+
+还是看第一回的 Dirichlet 函数。连续性在每一点都落空，它的可测性却好检查。给定一个开集，只须看它收不收 $0$ 和 $1$，原像只有空集、全集、有理点集、无理点集四种可能。为什么检查开集就足够了？
+
+§6.2 的原像判据说明，检验原像时只需检查一族能生成目标 $\sigma$-代数的集合。对拓扑空间，最自然的选择就是开集。记 $\mathcal B(X)$ 为 $X$ 的全部开集生成的 Borel $\sigma$-代数。若对每个 $B\in\mathcal B(Y)$，都有 $f^{-1}(B)\in\mathcal B(X)$，就称 $f:X\to Y$ 是 \textbf{Borel 可测}的。
+
+连续映射一定 Borel 可测。若 $f$ 连续，每个开集 $U\subseteq Y$ 的原像都是 $X$ 中的开集，当然属于 $\mathcal B(X)$。由§6.2 命题~\ref{prop:pullback-pushforward} 的第二条，原像属于 $\mathcal B(X)$ 的那些集合构成一个 $\sigma$-代数 $\mathcal B_f$。它既然包含所有开集，也就包含这些开集生成的 $\mathcal B(Y)$。
+
+回到欧氏空间。设 $E\subseteq\R^n$ 是 Lebesgue 可测集，记 $\mathcal{L}_E=\sets{E\cap A:A\in\mathcal{L}(\R^n)}$。称 $f:E\to\R^m$ \textbf{Lebesgue 可测}，是指目标空间中每个 Borel 集的原像都属于 $\mathcal L_E$。用两端的集合族写出来，就是
+\[
+  f:(E,\mathcal{L}_E)\longrightarrow\bigl(\R^m,\mathcal{B}(\R^m)\bigr) \text{ 可测}.
+\]
+定义域取相对拓扑时，为什么有 $\mathcal B(E)=\{E\cap B:B\in\mathcal B(\R^n)\}$？先看右边。它对可数并和相对于 $E$ 的补集封闭，又包含 $E$ 的每个相对开集，所以包含 $\mathcal B(E)$。反过来，包含映射 $i:E\to\R^n$，$i(x)=x$，是连续的。刚才已证连续映射 Borel 可测，所以每个 $E\cap B=i^{-1}(B)$ 都属于 $\mathcal B(E)$。
+
+由于 $E$ 是 Lebesgue 可测集，上面的交集也都属于 $\mathcal L_E$。因此即使 $E$ 本身不是 $\R^n$ 中的 Borel 集，仍有
+\[
+  f \text{ 连续} \quad\Longrightarrow\quad f \text{ Borel 可测} \quad\Longrightarrow\quad f \text{ Lebesgue 可测}.
+\]
+今后在欧氏空间中，不加修饰地说“可测”时，一律指 Lebesgue 可测。
+
+\textbf{为什么只把定义域扩充为 $\mathcal{L}(\R^n)$，而不把值域也扩充为 $\mathcal{L}(\R^m)$？}\enspace 只扩大定义域的集合族，原先可测的映射仍然可测，在零测集上任意改值也不影响 Lebesgue 可测性。事实上，改值前后同一集合的原像只会在这个零测集内有差别，由完备性，这些增减的点组成的集合仍可测。若目标集合族也扩大，新增的每个零测集都要接受原像检验。下一节将构造区间同胚 $h$ 和零测集 $N$，使 $h(N)$ 不可测。取 $g=h^{-1}$，则 $g$ 连续，但 $g^{-1}(N)=h(N)$ 不可测。因此若两端都用 Lebesgue 集族，连连续性也不能保证可测性。
+
+先把连续映射的原像和像分开考察。开集的原像是开集，闭集的原像是闭集。原像与可数并、可数交交换，所以 $F_\sigma$ 集、$G_\delta$ 集和 Borel 集的原像都属于原来的类别。
+
+正向取像时，常值函数可把开区间映成单点，$x\mapsto\arctan x$ 则把闭集 $\R$ 映成开区间 $(-\pi/2,\pi/2)$。不过紧集的连续像仍是紧集。在 $\R^n$ 中，若 $F=\bigcup_{i=1}^{\infty}F_i$，其中每个 $F_i$ 都闭，则用闭球截取可得
+\[
+  F=\bigcup_{i,j=1}^{\infty}\bigl(F_i\cap\overline{B}_j(0)\bigr).
+\]
+若 $f$ 在 $F$ 上连续，各个 $F_i\cap\overline{B}_j(0)$ 的像就是紧集，因而闭。它们的并恰好是 $f(F)$，所以\textbf{欧氏空间中 $F_\sigma$ 集的连续像仍是 $F_\sigma$ 集}。这里的 $F_\sigma$ 是相对于整个 $\R^n$ 而言的。若 $F$ 只在某个子空间 $E$ 中相对闭，截取出的有界部分在 $\R^n$ 中未必闭。
+
+由§4.5 定理~\ref{thm:regularity}，每个 Lebesgue 可测集都是一个 $F_\sigma$ 集与一个零测集的并。前一部分的连续像已知可测。后一部分的像会不会有正测度？甚至可能不可测吗？这正是§5.6 讨论 Lusin $N$ 性质时留下的问题。
+
+\section{一个同胚如何改变零测集}
+
+同胚未必把零测集映成零测集。用§3.3 的 Cantor 函数 $F$，可以构造出一个把零测集映成测度为 $1/2$ 的集合的同胚。
+
+设 $C\subseteq[0,1]$ 是标准三分 Cantor 集，$m(C)=0$。Cantor 函数 $F$ 连续、单调不减，满足 $F(0)=0$、$F(1)=1$，且在补集的每一段空隙上为常数。因此 $F$ 本身不是单射。加上严格递增的 $x$ 可以保证单射，再除以 $2$ 使两个端点的值仍为 $0$ 和 $1$。令
+\[
+  h(x)=\frac{x+F(x)}{2},\qquad x\in[0,1].
+\]
+由严格单调性、连续性和两个端点的取值，$h$ 是 $[0,1]$ 到自身的双射。紧空间到 Hausdorff 空间的连续双射是同胚，所以 $h^{-1}$ 连续。还可直接估计逆映射。若 $x<y$，则
+\[
+ h(y)-h(x)=\tfrac12\bigl(y-x+F(y)-F(x)\bigr)\ge\tfrac12(y-x).
+\]
+令 $u=h(x)$、$v=h(y)$，便有 $|h^{-1}(v)-h^{-1}(u)|\le2|v-u|$。下文将用到这个 Lipschitz 估计。
+
+怎样计算 $h(C)$ 的测度？直接估计 $h(C)$ 有困难。好在 $C$ 的每段空隙上，$F$ 都是常数，$h$ 的斜率也就固定了。可以先把所有空隙的像加起来，再从总长度中减去。
+
+把补集 $[0,1]\setminus C$ 写成所有被删去的互不相交开区间之并 $\bigsqcup_{j=1}^{\infty}(a_j,b_j)$。在每一段 $(a_j,b_j)$ 上，$F$ 为常数，由连续性知两端点的函数值也等于这个常数。所以 $h$ 把这一段严格递增地映成开区间 $(h(a_j),h(b_j))$，且其长度恰好折半：
+\[
+  h(b_j)-h(a_j)=\frac{b_j-a_j}{2}.
+\]
+因为 $h$ 是双射，这些像区间依然两两不交，它们的并恰为 $[0,1]\setminus h(C)$。已知 $m(C)=0$，即 $\sum_{j=1}^{\infty}(b_j-a_j)=1$，从而
+\[
+  m\bigl([0,1]\setminus h(C)\bigr)
+  =\sum_{j=1}^{\infty}\bigl(h(b_j)-h(a_j)\bigr)
+  =\frac{1}{2}\sum_{j=1}^{\infty}(b_j-a_j)=\frac{1}{2}.
+\]
+$h(C)$ 是紧集，因而可测。取补即得
+\[
+  m\bigl(h(C)\bigr)=1-\frac{1}{2}=\frac{1}{2}.
+\]
+同胚保持紧性、无内点和无孤立点这三个性质，所以 $h(C)$ 是一个正测度的“胖 Cantor 集”。计算中并没有逐点追踪 $C$ 的像，只用了两件事。整个区间的长度不变，而所有空隙的总长由 $1$ 减为 $1/2$，余下的 $1/2$ 就是 $h(C)$ 的测度。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  % Left: Cantor function F(x)
+  \begin{scope}[xshift=0cm]
+    \draw[-{Stealth[length=2mm]}] (0,0) -- (4.5,0) node[right,font=\small] {$x$};
+    \draw[-{Stealth[length=2mm]}] (0,0) -- (0,3.2) node[above,font=\small] {$F(x)$};
+    \draw[dashed,black!35] (4,0) -- (4,2.8) -- (0,2.8);
+    \node[below,font=\scriptsize] at (4,0) {$1$};
+    \node[left,font=\scriptsize] at (0,2.8) {$1$};
+    \node[below left,font=\scriptsize] at (0,0) {$0$};
+    % Horizontal steps of Cantor staircase (3 levels)
+    \draw[very thick,accentblue] (4/3,1.4) -- (8/3,1.4);
+    \draw[very thick,accentblue] (4/9,0.7) -- (8/9,0.7);
+    \draw[very thick,accentblue] (28/9,2.1) -- (32/9,2.1);
+    \draw[very thick,accentblue] (4/27,0.35) -- (8/27,0.35);
+    \draw[very thick,accentblue] (28/27,1.05) -- (32/27,1.05);
+    \draw[very thick,accentblue] (76/27,1.75) -- (80/27,1.75);
+    \draw[very thick,accentblue] (100/27,2.45) -- (104/27,2.45);
+    \fill[accentblue] (0,0) circle (1.3pt) (4,2.8) circle (1.3pt);
+    \node[above,font=\scriptsize,accentblue] at (2,1.42) {$F=\tfrac{1}{2}$};
+    \node[below,font=\small] at (2.1,-0.55) {（左）Cantor 函数 $F$ 的前三级台阶};
+  \end{scope}
+
+  % Right: Interval contraction under h(x)=(x+F(x))/2
+  \begin{scope}[xshift=6.0cm,yshift=0.35cm]
+    \node[left,font=\small] at (0,2.1) {$[0,1]$};
+    \draw[thick] (0,2.1) -- (5.4,2.1);
+    \draw[line width=2.2pt,accentblue] (1.8,2.1) -- (3.6,2.1);
+    \draw (1.8,1.95) -- (1.8,2.25) (3.6,1.95) -- (3.6,2.25);
+    \node[above,font=\scriptsize] at (1.8,2.25) {$1/3$};
+    \node[above,font=\scriptsize] at (3.6,2.25) {$2/3$};
+    \node[above,font=\scriptsize,accentblue] at (2.7,2.22) {长 $1/3$};
+
+    \draw[-{Stealth[length=2.2mm]},thick] (2.7,1.82) -- (2.7,0.88) node[midway,right,font=\small] {$h(x)=\dfrac{x+F(x)}{2}$};
+
+    \node[left,font=\small] at (0,0.5) {$[0,1]$};
+    \draw[thick] (0,0.5) -- (5.4,0.5);
+    \draw[line width=2.2pt,qabar] (2.25,0.5) -- (3.15,0.5);
+    \draw (2.25,0.35) -- (2.25,0.65) (3.15,0.35) -- (3.15,0.65);
+    \node[below,font=\scriptsize] at (2.25,0.35) {$5/12$};
+    \node[below,font=\scriptsize] at (3.15,0.35) {$7/12$};
+    \node[below,font=\scriptsize,qabar] at (2.7,-0.02) {像长减半为 $1/6$};
+    \node[below,font=\small] at (2.7,-0.9) {（右）第一段空隙在 $h$ 下长度减半};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+此时 $h(C)$ 有正测度，但它仍是可测的。要得到不可测的像，先从 $h(C)$ 中取一个不可测子集，再用 $h^{-1}$ 将它带回 $C$ 中。§5.6 在命题~\ref{prop:luzin-n} 证明中已经用过这样的选取。下面把理由补全，关键是将用到的平移向量限制在一个有界区域里。
+
+\begin{courseboard}
+\begin{theorem}[正测度集必含不可测子集]\label{thm:pos-has-nonmeas}
+设 $E\subseteq\R^n$ 是 Lebesgue 可测集且 $m(E)>0$，则存在不可测子集 $A\subseteq E$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}用代表集的有理平移分割 $E$，由外测度的次可加性找出外测度为正的一块。若这块可测，就能在有界范围内放下无穷多个两两不交的正测度紧集的平移。
+
+在 $\R^n$ 上考虑模 $\Q^n$ 的等价关系 $x\sim y\iff x-y\in\Q^n$，由选择公理在每个等价类中恰取一个代表，组成 Vitali 代表集 $V$。于是全体有理平移 $\{V+r:r\in\Q^n\}$ 两两不交，且并集为整个 $\R^n$。将 $E$ 按这些平移分块，有
+\[
+  E=\bigsqcup_{r\in\Q^n}\bigl(E\cap(V+r)\bigr).
+\]
+一个预先选好的 $V$ 未必恰好在 $E$ 中截出正外测度的一块，所以这里同时考察所有有理平移。无论 $E\cap(V+r)$ 是否可测，外测度的可数次可加性都给出
+\[
+  0<m(E)\le\sum_{r\in\Q^n}m^*\bigl(E\cap(V+r)\bigr),
+\]
+因此必存在某个 $r_0\in\Q^n$，使 $A:=E\cap(V+r_0)$ 满足 $m^*(A)>0$。
+
+下面证明 $A$ 不可测。反设 $A$ 可测，则 $m(A)=m^*(A)>0$。由内正则性（必要时先与大球相交截出有限正测度部分），可取紧集 $J\subseteq A$ 满足 $m(J)>0$。因为 $J$ 有界，存在 $R>0$ 使 $J\subseteq B_R(0)$。现在取可数集 $Q_0=\Q^n\cap[0,1]^n$，考虑并集
+\[
+  H=\bigcup_{q\in Q_0}(J+q).
+\]
+首先，这些平移项两两不交：若 $u+q=v+q'$（$u,v\in J\subseteq V+r_0$，$q,q'\in Q_0$），则 $u-v=q'-q\in\Q^n$，于是 $u-r_0$ 与 $v-r_0$ 是 $V$ 中属于同一等价类的代表，只能 $u=v$，从而 $q=q'$。其次，由平移不变性与可数可加性，
+\[
+  m(H)=\sum_{q\in Q_0}m(J+q)=\sum_{q\in Q_0}m(J)=+\infty.
+\]
+另一方面，对每个 $q\in Q_0$ 都有 $|q|\le\sqrt{n}$，因此 $H\subseteq B_{R+\sqrt{n}}(0)$，故 $m(H)<\infty$，矛盾。由此知 $A\subseteq E$ 不可测。
+\end{proof}
+
+\begin{remark}
+这个证明中，$J$ 有界且平移向量有统一的界，故所有平移都包含在同一个有限测度球中。若直接平移无界的 $A$，就没有这个上界。也可用§5.2 的 Steinhaus 定理（推论~\ref{cor:steinhaus}）。若 $A$ 可测且 $m(A)>0$，则 $A-A$ 包含原点的一个邻域，必含非零有理向量。但 $A\subseteq V+r_0$ 推出 $(A-A)\cap\Q^n=\{0\}$，矛盾。
+\end{remark}
+
+现在对 $h(C)$ 应用§6.4 定理~\ref{thm:pos-has-nonmeas}，取不可测子集 $A\subseteq h(C)$。令 $N=h^{-1}(A)$。若 $x\in N$，则 $h(x)\in A\subseteq h(C)$，所以存在 $y\in C$ 使 $h(x)=h(y)$。这里用到 $h$ 是单射，因而 $x=y\in C$。这就证明了 $N\subseteq C$。由 $m(C)=0$ 与 Lebesgue 测度的完备性，$N$ 是可测的零测集，且 $h(N)=A$ 不可测。
+
+同一同胚 $h$ 作用在零测集上，单点的像仍是单点，$C$ 的像有正测度，而 $N\subseteq C$ 的像不可测。若转而考察连续映射 $g=h^{-1}$，便有 $g^{-1}(N)=h(N)=A$。这也说明 $N$ 在 Borel 集族中找不到。
+
+\begin{courseboard}
+\begin{corollary}[存在非 Borel 的 Lebesgue 可测集]
+上述零测集 $N\subseteq C$ 是 Lebesgue 可测集，但不是 Borel 集。因而 $\mathcal{B}(\R)\subsetneq\mathcal{L}(\R)$。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+若 $N$ 是 Borel 集，由于 $g=h^{-1}$ 连续，从而 Borel 可测，其原像 $g^{-1}(N)=A$ 必为 Borel 集，进而必为 Lebesgue 可测集，与 $A$ 不可测矛盾。
+\end{proof}
+
+上面选取不可测集 $A$ 时用到了选择公理。若只想判断是否存在非 Borel 的零测集，也可以比较基数。
+实直线上 Borel 集族的基数是连续统势 $\mathfrak c$，而零测的三分 Cantor 集有 $2^{\mathfrak c}$ 个子集。根据 Cantor 定理，必有零测子集不属于 Borel 集族。
+
+\ReadFurther{6-1}{1}{实直线上 Borel 集族的基数}
+
+\section{复合映射的可测性}
+
+复合映射 $g\circ f$ 在求值时先算 $f$ 再算 $g$，取原像时次序恰好倒过来——例如对 $f(x)=x^2$ 与 $g(y)=y+1$，先算 $g^{-1}([2,5])=[1,4]$，再取 $f^{-1}([1,4])=[-2,-1]\cup[1,2]$。
+
+设 $f:(X,\mathcal A)\to(Y,\mathcal B)$ 与 $g:(Y,\mathcal B)\to(Z,\mathcal C)$ 都可测。对任意 $H\in\mathcal C$，都有
+\[
+  (g\circ f)^{-1}(H)=f^{-1}\!\bigl(g^{-1}(H)\bigr).
+\]
+由 $g$ 可测得 $g^{-1}(H)\in\mathcal B$，由 $f$ 可测再得 $f^{-1}(g^{-1}(H))\in\mathcal A$。所以 $g\circ f$ 可测。这里两次都用到了中间空间的同一个集合族 $\mathcal B$。
+
+如果 $f$ 的目标集族是 $\mathcal B_1$，$g$ 的定义域集族是 $\mathcal B_2$，第一步只保证 $g^{-1}(H)\in\mathcal B_2$，第二步却要用 $g^{-1}(H)\in\mathcal B_1$。因此有 $\mathcal B_2\subseteq\mathcal B_1$ 就够了。
+
+按欧氏空间的约定，Lebesgue 可测映射的定义域用 $\mathcal L$，目标空间用 $\mathcal B$。于是对两个这样的映射，$g^{-1}(H)$ 只保证是 Lebesgue 可测集，而 $f$ 只保证能把 Borel 集拉回可测集。若把外层 $g$ 的条件加强到 Borel 可测，恰好就补上了这一步。
+
+\begin{courseboard}
+\begin{proposition}[外层连续或 Borel 可测，内层 Lebesgue 可测]
+设 $E\subseteq\R^n$ 可测，$f:E\to\R^m$ Lebesgue 可测，$g:\R^m\to\R^k$ 连续（更一般地，Borel 可测），则复合映射 $g\circ f:E\to\R^k$ 是 Lebesgue 可测的。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+任取 Borel 集 $B\subseteq\R^k$，由 $g$ 的 Borel 可测性知 $g^{-1}(B)\in\mathcal{B}(\R^m)$，再借 $f$ 的 Lebesgue 可测性即得 $(g\circ f)^{-1}(B)=f^{-1}(g^{-1}(B))\in\mathcal{L}_E$。当 $g$ 连续时只需检验开集 $U$ 即可：此时 $g^{-1}(U)$ 开，故 $(g\circ f)^{-1}(U)\in\mathcal{L}_E$，而由 §6.2 命题~\ref{prop:pullback-pushforward}，$\mathcal{B}_{g\circ f}$ 是包含全部开集的 $\sigma$-代数，自然覆盖所有 Borel 集。
+\end{proof}
+
+\paragraph{外层 Lebesgue 可测、内层连续时可能失败。}
+若外层函数 $u$ 只要求 Lebesgue 可测，则 Borel 集在 $u$ 下的原像可能是非 Borel 的零测集。要让下一次取原像失败，正好可以用上节的 $N$。怎样让 $N$ 出现在第一步？取它的示性函数，$\{1\}$ 的原像恰好就是 $N$。
+
+回忆 $N=h^{-1}(A)$，其中 $A$ 不可测。令外层函数 $u=\ind_N$，内层映射为 $h^{-1}$。任意集合在 $u$ 下的原像只可能是 $\varnothing$、$[0,1]$、$N$ 或 $[0,1]\setminus N$，由于 $N$ 零测，它们都可测。若一开始就把 $\ind_A$ 放在外层，外层函数本身便不满足条件。现在考察复合函数，有
+\[
+  (\ind_N\circ h^{-1})(x)=1
+  \iff h^{-1}(x)\in N
+  \iff x\in h(N)=A.
+\]
+所以 $\ind_N\circ h^{-1}=\ind_A$ 不可测。特别地，两个 Lebesgue 可测函数的复合未必可测。这里 $h^{-1}$ 甚至是 $2$-Lipschitz 的。§5.6 的 Lipschitz 映射零测集像定理保证 $h^{-1}$ 把零测集\emph{映为}零测集，复合时需要考察的却是零测集在 $h^{-1}$ 下的\emph{原像}。
+
+\paragraph{内层映射如何处理零测集的原像。}
+要保证复合可测，一种充分条件是内层映射连续，且每个零测集的原像仍是零测集。对于可逆线性变换，后一条可以由逆变换的 Lipschitz 性质得到。
+
+\begin{courseboard}
+\begin{proposition}[内层为可逆线性变换的复合]
+设 $T:\R^n\to\R^n$ 是可逆线性变换，$u:\R^n\to\R$ 是 Lebesgue 可测函数，则 $u\circ T:\R^n\to\R$ 也是 Lebesgue 可测函数。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}先把可测集拆成 Borel 集和零测集。前一部分取原像只要用 $T$ 的连续性，后一部分则要看逆映射 $T^{-1}$ 能否把零测集映成零测集。
+
+任取 Borel 集 $B\subseteq\R$，由 $u$ 的可测性知 $D=u^{-1}(B)$ 是 Lebesgue 可测集。由§4.5 定理~\ref{thm:regularity}，可写 $D=F\cup N$，其中 $F$ 是 $F_\sigma$ 集，$N$ 是零测集。于是
+\[
+  (u\circ T)^{-1}(B)=T^{-1}(D)=T^{-1}(F)\cup T^{-1}(N).
+\]
+由 $T$ 连续，第一项是 Borel 集。对第二项，改把 $T^{-1}(N)$ 看作 $N$ 在逆映射下的像。逆映射 $T^{-1}$ 是同维线性映射。它在单位球面上连续，故 $|T^{-1}u|$ 在 $|u|=1$ 时有一个上界 $L$。若 $x\ne y$，取 $u=(x-y)/|x-y|$，就有 $|T^{-1}x-T^{-1}y|=|x-y|\,|T^{-1}u|\le L|x-y|$。这就验证了逆映射的 Lipschitz 性。由§5.6 定理~\ref{thm:lip-meas}，它把零测集映成零测集。故两项之并可测。
+\end{proof}
+
+同样的证明适用于双 Lipschitz 同胚和 $C^1$ 微分同胚。要点是连续性保证 Borel 集的原像可测，而逆映射的 $N$ 性质保证零测集的原像仍是零测集。
+
+\textbf{内层映射的准确条件：}固定 Lebesgue 可测映射 $f:E\to\R^m$。以下两件事等价。
+\begin{enumerate}
+  \item 对每个 Lebesgue 可测函数 $u:\R^m\to\R$，$u\circ f$ 都 Lebesgue 可测。
+  \item 对每个零测集 $N\subseteq\R^m$，$f^{-1}(N)$ 都属于 $\mathcal L_E$。
+\end{enumerate}
+由第一条取 $u=\ind_N$，考察 $\{u\circ f=1\}$ 即得第二条。反过来，对任意 Borel 集 $B$ 写 $u^{-1}(B)=F\cup N$，其中 $F$ 是 Borel 集，$N$ 零测。第一部分由 $f$ 的可测性处理，第二部分由第二条处理。这说明要求零测集的原像可测就够了。例如常值函数把某个单点拉回整个定义域，原像的测度可以为正。
+
+若 $\Phi$ 是欧氏空间两个开集之间的 $C^1$ 微分同胚，$\Phi^{-1}$ 未必全局 Lipschitz。用包含在目标开集内的有理中心、有理半径闭球作可数覆盖。在每个闭球上，逆映射的导数有界，沿球内线段应用中值估计即得 Lipschitz 性。由§5.6 关于 Lipschitz 映射保持零测集的覆盖证明，在每个覆盖立方体与球内零集的非空交中选一点，用它的像作球心，像的半径仍可用 Lipschitz 常数乘立方体直径来控制。故零测集在每个球内的部分经逆映射后仍零测，取可数并即可。
+
+仅有光滑性则不够。例如 $T(x,y)=(x,0)$ 是线性映射。取第四回构造的 Vitali 集 $V\subseteq[0,1]$，则 $V\times\{0\}$ 是平面零测集，但它的原像为 $V\times\R$。若原像可测，它与单位正方形的交 $V\times[0,1]$ 也可测，这与第五回沿横轴平移所得的反例矛盾。学完§13.2--§13.3 后还可直接观察截面。每条水平截面都是 $V$，当然无法做到几乎处处可测。
+
+\textbf{从集合到映射：}开头计算递增集列的并集有多大时，我们只把每次新添的部分算进去，所以各块互不重叠。把长度换成概率，计算仍然成立，因为这里用到的是测度的可数可加性。若要计算“骰子的点数为奇数”的概率，我们先取出满足条件的样本点。按前面以 $1$ 表示奇数的约定，这些样本点组成的集合就是 $f^{-1}(\{1\})$。要给这个事件算概率，先得知道原像可测。这一步只用到定义域和值域上的集合族，还不需要知道每个集合的测度。
+
+检验复合映射时要接连取两次原像。外层映射给出的原像，必须是内层映射能处理的集合。同胚 $h$ 的例子说明，若中间这一步得到了一个非 Borel 的零测集，即使内层映射连续，也可能出问题。下一回把目标空间取为实直线，看看怎样用尽量少的集合来检验可测性。
+
+\Needspace{9\baselineskip}\section*{本回拓展与选读}
+\noindent\hyperref[recap:6]{\textcolor{CourseRecall}{\small 暂时跳过选读，直接读本回复习}}\par
+
+\StudyFurther{6-1}{1}{6.4}{实直线上 Borel 集族的基数}
+从有理端点开区间出发，用取补与可数并写出集合。把每个表达式画成树，根表示结果，取补的结点有一个子结点，作并的结点有至多可数个子结点，末端写区间。要求沿任何一条分支向下追溯都在有限步后结束，各条分支的长度不必有统一上界。这样能表示的集合构成一个集合族。它包含所有有理端点开区间，且对取补和可数并封闭，因为只要接上一个新根就能完成这两种运算。因此它包含全部 Borel 集。
+
+把每个结点的子结点依次编号。每个结点的位置由从根走到这里的一串有限编号确定，位置和标签各只有可数种可能。整棵树可用一个可数集的子集记录，至多有 $\mathfrak c$ 种。再看所有单点集，就知 $|\mathcal B(\R)|=\mathfrak c$。而标准三分 Cantor 集 $C$ 的子集全都 Lebesgue 可测，且 $|\mathcal P(C)|=2^{\mathfrak c}>\mathfrak c$，故必有子集不在 $\mathcal B(\R)$ 中。
+
+\begin{chapterreview}
+\label{recap:6}
+\ReviewSection{测度空间、完备化与可测映射}
+
+哪些集合可以量？给非空集 $X$ 指定一个 $\sigma$-代数 $\mathcal A$，就得到\textbf{可测空间} $(X,\mathcal A)$。这些集合各有多大？再指定 $m:\mathcal A\to[0,+\infty]$，使 $m(\varnothing)=0$，且两两不交的可测集之可数并的测度等于各项测度之和，就得到\textbf{测度空间} $(X,\mathcal A,m)$。
+
+零测度恒取 $0$。计数测度数元素个数，无限集一律取 $+\infty$。Dirac 测度 $\delta_{x_0}(A)=\ind_A(x_0)$ 只看 $x_0$ 是否属于 $A$。这三种测度都能在幂集上定义。若要求矩体的测度等于通常体积且平移不变，就不能在整个 $\mathcal P(\R^n)$ 上定义这样的测度。总测度为 $1$ 的测度空间叫作概率空间。
+
+\textbf{完备化：}若每个零测集的所有子集都可测，称空间完备。要使空间完备，可以加入所有满足 $A\subseteq E\subseteq B$、$A,B\in\mathcal A$ 且 $m(B\setminus A)=0$ 的 $E$。令 $\bar m(E)=m(A)$。若另有一对 $A',B'$ 也这样夹住 $E$，则 $m(A)\le m(B')=m(A')$，反向同理，故定义与选取无关。任何完备扩张都得加入 $E\setminus A$，因为它包含在零测集 $B\setminus A$ 中。再与 $A$ 作并就得 $E$，故这是最小的完备扩张。若全空间可由可数个有限测度集覆盖，称测度为 $\sigma$-有限。
+
+映射 $f:(X,\mathcal{A})\to(Y,\mathcal{B})$ 可测指 $\forall B\in\mathcal{B},\ f^{-1}(B)\in\mathcal{A}$。原像与补、并、交交换。只考虑使 $f$ 可测的 $\sigma$-代数，则有
+\[
+\begin{array}{ll}
+  \text{固定 }\mathcal{B} & \mathcal{A}_f=\sets{f^{-1}(B):B\in\mathcal{B}}\text{ 是 }X\text{ 上最小的 }\sigma\text{-代数，}\\
+  \text{固定 }\mathcal{A} & \mathcal{B}_f=\sets{B\subseteq Y:f^{-1}(B)\in\mathcal{A}}\text{ 是 }Y\text{ 上最大的 }\sigma\text{-代数。}
+\end{array}
+\]
+这两族之所以都是 $\sigma$-代数，是因为原像与补、可数并交换。若目标集族由 $\mathcal E$ 生成，只需检查 $\mathcal E$ 中每个集合的原像可测。这样 $\mathcal B_f$ 就包含 $\mathcal E$，当然也包含从它生成的最小 $\sigma$-代数 $\sigma(\mathcal E)$。
+
+\ReviewSection{连续、Borel 可测与 Lebesgue 可测}
+
+\par\smallskip\noindent \textbf{连续性与两种可测性：}在欧氏空间中，有单向蕴含链：
+\[
+  \text{连续} \;\Longrightarrow\; \text{Borel 可测}\ (\mathcal{B}\to\mathcal{B}) \;\Longrightarrow\; \text{Lebesgue 可测}\ (\mathcal{L}\to\mathcal{B}).
+\]
+
+开集生成 Borel 集族，故只需考察开集的原像。第二步用到定义域 $E\subseteq\R^n$ 可测，故相对 Borel 集族 $\mathcal B(E)$ 包含在 $E$ 上的 Lebesgue 可测集族 $\mathcal L_E$ 中。目标空间仍取 Borel 集族。连续映射的原像保持开集、闭集、$F_\sigma$ 集、$G_\delta$ 集与 Borel 集。欧氏空间中的 $F_\sigma$ 集可表为可数个紧集之并，故其连续像仍为 $F_\sigma$ 集。
+
+\paragraph{同胚改变零测集与非 Borel 零测集。}
+设 $C\subseteq[0,1]$ 为标准三分 Cantor 集，$F$ 为 Cantor 函数。令 $h(x)=(x+F(x))/2$，则 $h:[0,1]\to[0,1]$ 为严格递增同胚（由紧性保证逆映射连续）。$F$ 在每个删去开区间上为常数，故 $h$ 将每段空隙长度减半，得 $m([0,1]\setminus h(C))=1/2$，于是 $m(h(C))=1/2$。
+
+为什么能在 $h(C)$ 中选出不可测子集？一般地，用模 $\Q^n$ 的 Vitali 代表集 $V$ 的有理平移覆盖正测度可测集 $E$。若每个交集 $E\cap(V+r)$ 都零测，可数并 $E$ 也零测。因此某个交集 $A$ 的外测度为正。若 $A$ 可测，由内正则性取正测度紧集 $J\subseteq A$。将 $J$ 沿 $\Q^n\cap[0,1]^n$ 中的向量平移，所得各集两两不交，因为 $J$ 中不同两点之差不可能是有理向量。它们的并有界，测度却无穷，矛盾。
+
+据此取不可测集 $A\subseteq h(C)$，令 $N=h^{-1}(A)\subseteq C$。由完备性知 $N$ 零测，而 $h(N)=A$ 不可测。若 $N$ 是 Borel 集，它在连续映射 $h^{-1}$ 下的原像 $A$ 也应是 Borel 集，矛盾。同一个同胚 $h$ 把单点映为零测集，把 $C$ 映为正测度集，又把 $N$ 映为不可测集。
+
+\Needspace{19\baselineskip}
+\ReviewSection{复合时如何检查中间空间的集合族}
+
+若 $f:(X,\mathcal{A})\to(Y,\mathcal{B})$ 与 $g:(Y,\mathcal{B})\to(Z,\mathcal{C})$ 可测，则 $g\circ f$ 可测。对 $C\in\mathcal C$，有 $g^{-1}(C)$ 属于 $\mathcal B$，正好能用 $f$ 的可测性再取一次原像。欧氏空间中三种典型情形对照如下：
+\begin{enumerate}
+  \item \textbf{外层连续（或 Borel 可测），内层 Lebesgue 可测：}一定可测。目标 Borel 集先经外层拉回成 Borel 集，再经内层拉回成 Lebesgue 可测集。
+  \item \textbf{外层 Lebesgue 可测，内层连续：}未必可测。反例取 $\ind_N\circ h^{-1}=\ind_A$（$N$ 零测故外层 $\ind_N$ 可测，内层 $h^{-1}$ 连续，复合却是不可测的 $\ind_A$）。由 $y>x$ 时 $h(y)-h(x)\ge(y-x)/2$ 可知 $h^{-1}$ 甚至是 $2$-Lipschitz 的。因此它把零测集映为零测集。但在这个例子中，零测集 $N$ 在它之下的原像 $A$ 却不可测。
+  \item \textbf{外层 Lebesgue 可测，内层为可逆线性变换 $T$：}一定可测。对目标 Borel 集 $B$，将 $u^{-1}(B)$ 分解为 Borel 集 $F$ 与零测集 $N$ 之并，则 $(u\circ T)^{-1}(B)=T^{-1}(F)\cup T^{-1}(N)$；$T$ 连续保证 $T^{-1}(F)$ 为 Borel 集，$T^{-1}$ 是同维 Lipschitz 映射保证 $T^{-1}(N)$ 仍为零测集（见§5.6{} 的 Lusin $N$ 性质）。
+\end{enumerate}
+
+总之，固定 Lebesgue 可测的内层映射 $f$，要使每个 Lebesgue 可测的外层实值函数 $u$ 都给出可测的 $u\circ f$，充要条件是每个零测集在 $f$ 下的原像可测。取 $u=\ind_N$ 就有 $u\circ f=\ind_{f^{-1}(N)}$，给出必要性。反过来，将 $u$ 的水平集写成 Borel 集与零测集之并，前者由 $f$ 可测保证原像可测，后者用附加条件。
+\end{chapterreview}
+
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+抽象测度空间与可测映射的标准论述见周民强 第二章 §2.2（印刷第 76 页）与第三章 §3.1（印刷第 102 页），以及 Folland (2nd ed.), §1.2–§1.3 与 §2.1（Prop.~2.1–2.3）。通过 Cantor 函数与同胚 $h(x)=(x+F(x))/2$ 构造非 Borel 零测集并考察复合可测性，亦可对照 Folland §2.1 中的相关讨论与习题。
+\end{furtherreading}

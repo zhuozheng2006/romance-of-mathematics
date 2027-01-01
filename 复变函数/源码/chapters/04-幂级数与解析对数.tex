@@ -1,0 +1,456 @@
+\chapter{察系数定收敛半径\quad 拼分支成黎曼曲面}\label{ch:05}
+
+在实分析里，哪怕一列函数一致收敛，也未必敢放心交换求导与取极限的次序；可换到复幂级数，譬如几何级数 $\sum_{n\ge0}z^n=1/(1-z)$，它在单位圆盘内不仅能无拘无束地逐项求导，求导后的新级数还保持着分毫不差的收敛半径。秘诀在于先退进稍小一点的闭圆盘获取一致控制。借着幂级数这一趁手工具，我们将顺势构造出复指数函数，并追问它的逆运算——解析对数——究竟在什么样的区域里才能拼成单值全纯函数。
+
+\section{Weierstrass 视角与幂级数的收敛半径}
+
+等比级数的系数全是 $1$，在 $|z|<1$ 时收敛。若把第 $n$ 项换成 $2^nz^n$，这就是公比为 $2z$ 的等比级数，只有 $|z|<1/2$ 时才收敛。系数增长得快，能取的圆盘就变小了。
+
+对一般的 $P_m(z)=\sum_{n=0}^m a_n(z-a)^n$，怎样从系数看出哪些点上有极限？弄清收敛范围以后，再来回答求导的问题。
+
+\paragraph{复数项级数与形式幂级数。}
+复数项级数 $\sum_{n=0}^\infty a_n$ 收敛，是指部分和 $S_m=\sum_{n=0}^m a_n$ 在 $\C$ 中有极限。若 $\sum_{n=0}^\infty|a_n|<\infty$，就称它\textbf{绝对收敛}。此时给定 $\varepsilon>0$，只要 $n$ 充分大，任意 $m>n$ 都有 $|S_m-S_n|\le\sum_{j=n+1}^m|a_j|<\varepsilon$。因此部分和是 Cauchy 列，由 $\C$ 的完备性可知原级数收敛。
+
+以 $a\in\C$ 为中心的\textbf{形式幂级数}写作 $\sum_{n=0}^\infty a_n(z-a)^n$。“形式”提醒我们，此时只有系数，还不知道这个表达式在哪些点上有意义。缺少的幂次可补上零系数。若还允许负整数次幂，就得到§9.3 的 Laurent 级数。对 $n\ge1$，将第 $n$ 项的模开 $n$ 次方，恰能把系数与到中心的距离分开，
+\[
+  \bigl|a_n(z-a)^n\bigr|^{1/n}=|a_n|^{1/n}\,|z-a|.
+\]
+若系数在不同增长速度之间来回振荡，$|a_n|^{1/n}$ 可能没有极限。估计尾项时需要知道它最终能有多大，因此对非负数列 $(b_n)$ 引入\textbf{上极限}
+\[
+  \limsup_{n\to\infty} b_n=\lim_{k\to\infty}\sup_{n\ge k} b_n.
+\]
+随着 $k$ 增大，所取上确界单调不增，所以这个极限总存在，允许取 $+\infty$。把 $\sup$ 换成 $\inf$ 就得到下极限。记 $L=\limsup b_n$。若 $L<\infty$，对每个 $\varepsilon>0$，从某项起总有 $b_n<L+\varepsilon$，又有无穷多项满足 $b_n>L-\varepsilon$。后一条可用反证法。若只有有限项超过 $L-\varepsilon$，越过这些下标后，每一个尾部的上确界都至多为 $L-\varepsilon$，与上极限为 $L$ 矛盾。若 $L=+\infty$，用同一方法可知任意有限的数都会被无穷多项超过。估计整个尾部的上界可以证明收敛，找到足够大的子列则有助于证明发散。
+
+在同一个闭圆盘上逼近函数，还要能一次选好截断项数。函数级数 $\sum_{n=0}^\infty f_n$ 在集合 $S$ 上\textbf{一致收敛}于 $g$，是指
+\[
+  \forall\,\varepsilon>0\quad\exists\,N\quad\forall\,z\in S\quad\forall\,m\ge N,\qquad
+  \left|g(z)-\sum_{n=0}^m f_n(z)\right|<\varepsilon.
+\]
+这里 $g(z)$ 与整个部分和相减，误差要对所有 $z\in S$ 同时小于 $\varepsilon$。若把 $\forall\,z\in S$ 移到 $\exists\,N$ 之前，允许 $N$ 随点变化，就只要求逐点收敛。
+
+对于幂级数，决定临界距离的是系数模的 $n$ 次根的上极限。它既能用来判断逐点收敛，也能给出一致收敛所需的尾和估计。
+
+\begin{courseboard}
+\begin{theorem}[Cauchy--Hadamard 收敛半径定理]
+对幂级数 $\sum_{n=0}^\infty a_n(z-a)^n$，令 $L=\limsup_{n\to\infty}|a_n|^{1/n}\in[0,+\infty]$，并定义
+\[
+  R=\frac{1}{L}\qquad\text{（约定 $1/0=+\infty$，$1/(+\infty)=0$）}.
+\]
+则：
+\begin{enumerate}
+  \item 当 $|z-a|<R$ 时，级数绝对收敛；
+  \item 当 $|z-a|>R$ 时，通项无界，从而级数发散；
+  \item 对任意 $0<r<R$，级数在闭圆盘 $\overline B(a,r)$ 上绝对且一致收敛。
+\end{enumerate}
+称 $R$ 为该幂级数的\textbf{收敛半径}（radius of convergence）。
+\end{theorem}
+\end{courseboard}
+
+为什么称为“半径”？判据只依赖 $|z-a|$，而且同时满足前两项的临界距离只能有一个。若有两个不同的值，在两者之间选取一个有限距离，就会要求同一点上既绝对收敛又发散。若 $R=0$，只有中心处收敛，和为 $a_0$。若 $R=\infty$，每一个有限点都在收敛范围内。
+
+\begin{proof}
+\textbf{思路：}在圆内给根值估计留一点余量，便能用同一个收敛的几何级数控制整个小闭盘。到了圆外，沿一列下标反过来与公比大于一的几何级数比较即可。
+
+先证（3）。只把每项的模压到 $1$ 还不足以构成收敛的优级数，因此在 $r$ 与 $R$ 之间另取一个有限半径 $r_0$（当 $R<\infty$ 时取 $r_0=(r+R)/2$，当 $R=\infty$ 时任取有限的 $r_0>r$）。既然 $L<1/r_0$，从某项 $N$ 起便恒有 $|a_n|^{1/n}<1/r_0$，从而对一切 $z\in\overline B(a,r)$ 一致地有
+\[
+  \bigl|a_n(z-a)^n\bigr|\le\left(\frac{r}{r_0}\right)^n\qquad (n\ge N).
+\]
+令 $q=r/r_0<1$。当 $m\ge N$ 时，截断在第 $m$ 项后的绝对值尾和至多为 $\sum_{n>m}q^n=q^{m+1}/(1-q)$。这个上界与 $z$ 无关且趋于零，这就是 Weierstrass $M$-判别法在这里的用法。因每个 $|z-a|<R$ 的点都落在某个较小闭圆盘内，（1）也随之成立。
+
+再证（2）。设 $s=|z-a|>R$，则 $sL>1$（含 $L=+\infty$）。取实数 $q$ 满足 $1<q<sL$，则有无穷多个下标 $n$ 满足 $s|a_n|^{1/n}>q$，即 $|a_n(z-a)^n|>q^n\to\infty$，故通项无界，级数必然发散。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.90]
+  \draw[thick] (0,0) circle (1.8);
+  \draw[dashed, accentblue] (0,0) circle (1.35);
+  \draw[fill=accentblue!8] (0,0) circle (0.88);
+  \fill (0,0) circle (1.7pt) node[left] {$a$};
+  \draw[->, >=Stealth] (0,0)--(0.68,0.56) node[midway, above left, font=\small] {$r$};
+  \draw[->, >=Stealth, accentblue] (0,0)--(1.27,-0.46);
+  \node[accentblue, font=\small] at (0.27,-0.43) {$r_0$};
+  \node[right] at (1.82,0.45) {收敛圆周 $|z-a|=R$};
+\end{tikzpicture}
+\end{center}
+
+\begin{remark}[收敛圆周上能得到什么结论？]
+当 $0<R<\infty$ 且 $|z-a|=R$ 时，通项模的 $n$ 次根的上极限恰为 $1$，上述证明的两个严格不等式都失效了。例如 $\sum_{n=1}^\infty z^n/n$ 与 $\sum_{n=1}^\infty z^n/n^2$ 的收敛半径都是 $1$。前者在 $z=1$ 发散，在 $z=-1$ 条件收敛。后者由 $\sum 1/n^2<\infty$ 可知在整个闭单位圆盘上绝对且一致收敛。
+\end{remark}
+
+刚才把 $z$ 从 $1$ 换成 $-1$，第一条级数的结论就变了。第二条为什么连 $z$ 的位置都不用问？因为闭盘上每一项的模都不超过 $1/n^2$。若换成圆周上的余弦级数，一致收敛能反过来保证系数绝对可和吗？回末有个来自动力系统的反例。
+
+\ReadFurther{4-1}{1}{一致收敛的余弦级数与遍历优化}
+
+\paragraph{比值判别法与复指数函数 $e^z$。}
+取 $a_n=1/n!$，把相邻两个系数相除，一个方向趋于零，另一个方向趋于无穷。要读出半径，该用哪一个？
+
+若系数最终非零且极限 $R=\lim_{n\to\infty}|a_n/a_{n+1}|$ 存在，则该极限就是收敛半径。把通项连同幂次一起相除就清楚了。令 $s=|z-a|>0$，相邻两项的模之比是 $s/|a_n/a_{n+1}|$。若 $s<R$，这个比值最终小于某个固定的 $q<1$，尾项受等比级数控制。若 $s>R$，它最终大于某个固定的 $q>1$，从一项非零项起逐次相乘便知通项无界。这一比较在 $R=0$ 或 $\infty$ 时也适用于相应的一侧。特别地，对 $a_n=1/n!$，比值 $|a_n/a_{n+1}|=n+1\to\infty$，故\textbf{复指数函数}
+\[
+  e^z:=\sum_{n=0}^\infty\frac{z^n}{n!}
+\]
+在整个复平面 $\C$ 上绝对收敛，且在任意有界闭圆盘上一致收敛（截断项数随圆盘半径而变）。在实轴上它恢复实指数函数；令 $z=ix$（$x\in\R$），把偶次幂与奇次幂拆开，立刻得到著名的 \textbf{Euler 公式}：
+\[
+  e^{ix}=\sum_{k=0}^\infty\frac{(-1)^k x^{2k}}{(2k)!}+i\sum_{k=0}^\infty\frac{(-1)^k x^{2k+1}}{(2k+1)!}=\cos x+i\sin x.
+\]
+原级数绝对收敛时，偶次项和奇次项各自也绝对收敛。取到同一个截断次数，把两个部分和相加就得到原来的部分和，因而两列分开求和再相加，结果不变。若实数项级数只条件收敛（如交错调和级数），情况就不同了。按 Riemann 重排定理，重排后的和可以是任意指定的实数。理由是正项之和为 $+\infty$，负项之和为 $-\infty$。按原有先后顺序，轮流取正项直到超过目标，再取负项直到低于目标。每次越过目标的误差至多为刚加入那一项的绝对值，它趋于零，而两次越过之间的部分和单调，所以整列部分和都趋于目标。
+
+\begin{example}[振荡缺项级数的收敛半径]
+\textbf{求幂级数 $\sum_{n=1}^\infty \bigl(2+(-1)^n\bigr)^n z^{2n}$ 的收敛半径。}
+奇次项全缺，相邻系数的比值甚至不能总有定义。要用根值公式，就要辨清求和指标和真正的次数。将级数写作 $\sum_{k=0}^\infty c_k z^k$，有 $c_0=0$，对 $k\ge1$ 有
+\[
+  c_k=\begin{cases}
+    3^n, & k=2n\text{ 且 }n\text{ 偶},\\
+    1^n=1, & k=2n\text{ 且 }n\text{ 奇},\\
+    0, & k\text{ 奇}.
+  \end{cases}
+\]
+代入 Cauchy--Hadamard 公式时，$k=2n$ 的项要开 $2n$ 次方。由此得到
+\[
+  \limsup_{k\to\infty}|c_k|^{1/k}=\max\bigl(\lim_{n\text{ 偶}}(3^n)^{1/(2n)},\,\lim_{n\text{ 奇}}1^{1/(2n)},\,0\bigr)=\sqrt{3},
+\]
+故 $R=1/\sqrt{3}$。也可以先令 $w=z^2$，求得 $w$ 的收敛半径为 $1/3$，再把 $|w|<1/3$ 换回 $|z|<1/\sqrt3$。一般地，对 $\sum a_n z^{p_n}$，若正整数 $p_n$ 严格递增，补入零系数便知 $1/R=\limsup |a_n|^{1/p_n}$。
+\end{example}
+
+\Needspace{9\baselineskip}
+\section{级数的 Cauchy 乘积与指数乘法公式}
+
+两个几何级数相乘时，$z^n$ 来自 $j+k=n$ 的 $n+1$ 对非负整数。因此在 $|z|<1$ 内应有
+\[
+ \left(\sum_{j\ge0}z^j\right)^2=\sum_{n\ge0}(n+1)z^n .
+\]
+按总次数合并改变了无穷多项的求和顺序，下面用绝对收敛保证这一步合法。
+
+\begin{courseboard}
+\begin{proposition}[绝对收敛级数的 Cauchy 乘积]
+设 $\sum_{n=0}^\infty a_n$ 与 $\sum_{n=0}^\infty b_n$ 均绝对收敛，令卷积系数 $c_n=\sum_{k=0}^n a_k b_{n-k}$。则级数 $\sum_{n=0}^\infty c_n$ 亦绝对收敛，且
+\[
+  \sum_{n=0}^\infty c_n=\left(\sum_{n=0}^\infty a_n\right)\left(\sum_{n=0}^\infty b_n\right).
+\]
+特别地，若 $F(z)=\sum_{n=0}^\infty a_n(z-a)^n$ 与 $G(z)=\sum_{n=0}^\infty b_n(z-a)^n$ 的收敛半径均至少为 $r>0$，则在圆盘 $B(a,r)$ 内，和级数 $\sum(a_n+b_n)(z-a)^n$ 与乘积级数 $\sum c_n(z-a)^n$ 的收敛半径均至少为 $r$，且分别收敛于 $F(z)+G(z)$ 与 $F(z)G(z)$。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}把 $a_kb_j$ 排成一张表，两个部分和相乘取到一个正方形，卷积求到第 $N$ 项却只取到三角形 $k+j\le N$。在正方形多出的那一角，至少有一个下标大于 $N/2$，因而可用原来两个绝对收敛级数的尾和控制误差。
+
+记 $A=\sum_{k\ge0}|a_k|$、$B=\sum_{j\ge0}|b_j|$。对每个 $N$，有
+\[
+ \sum_{n=0}^N|c_n|\le \sum_{k+j\le N}|a_kb_j|\le AB.
+\]
+故卷积绝对收敛。再将 $0\le k,j\le N$ 的正方形与上述三角形比较。多出的项满足 $k+j>N$，因而至少有 $k>N/2$ 或 $j>N/2$。这些项的绝对值之和不超过
+\[
+ B\sum_{k>N/2}|a_k|+A\sum_{j>N/2}|b_j|\longrightarrow0 .
+\]
+故按对角线合并与直接相乘有相同的极限。这也说明二重级数的绝对可和性如何保证重组合法。
+
+对每个 $|z-a|<r$，将上述结论用于 $a_k(z-a)^k$ 和 $b_j(z-a)^j$ 即得乘积公式，逐项相加则直接给出和的公式。这里只能断言收敛半径\emph{至少}为 $r$，因为相加时系数可能抵消。
+\end{proof}
+
+\textbf{指数乘法公式 \texorpdfstring{$e^z e^w=e^{z+w}$}{exp(z)exp(w)=exp(z+w)} 与去掉绝对收敛后的反例。}\enspace \textbf{（1）指数乘法公式。} 由于指数级数处处绝对收敛，对任意 $z,w\in\C$ 直接应用§4.2 级数的 Cauchy 乘积与二项式定理，即得
+\[
+  e^z e^w=\sum_{n=0}^\infty\sum_{k=0}^n\frac{z^k w^{n-k}}{k!(n-k)!}
+  =\sum_{n=0}^\infty\frac{1}{n!}\sum_{k=0}^n\binom{n}{k}z^k w^{n-k}
+  =\sum_{n=0}^\infty\frac{(z+w)^n}{n!}=e^{z+w}.
+\]
+取 $w=-z$ 得 $e^z e^{-z}=1$，所以 $e^z$ 处处非零。再由 Euler 公式得 $e^{x+iy}=e^x(\cos y+i\sin y)$。若 $e^w=e^z$，则 $e^{w-z}=1$，取模可知 $\Re(w-z)=0$，再看辐角得 $\Im(w-z)\in2\pi\Z$。反向代入也成立，故 $e^w=e^z\iff w-z\in2\pi i\Z$。
+
+\textbf{（2）练习：去掉绝对收敛后会怎样？} 先找一个卷积收敛却不绝对收敛的例子，再试让卷积发散。
+
+只撤去一个因子的绝对收敛，取 $a_n=(-1)^n/(n+1)$，而 $b_0=1$、$b_n=0$（$n\ge 1$）。此时 $c_n=a_n$，故 $\sum c_n$ 只条件收敛。若两个因子都只条件收敛，想让卷积发散，可以让两列的符号都交错。只要各项的模单调趋于零，每个级数都能由交错级数判别法得到收敛，乘积沿同一条对角线却没有抵消。一条对角线有 $n+1$ 项，若每项的模都不小于常数乘 $1/n$，卷积系数就不趋于零。这提示我们令 $a_n=b_n=(-1)^n/\sqrt{n+1}$。第 $n$ 条对角线上各项同号，都是 $(-1)^n$ 乘一个正数。由 $\sqrt{(k+1)(n-k+1)}\le(n+2)/2$ 得
+\[
+  |c_n|=\sum_{k=0}^n\frac{1}{\sqrt{(k+1)(n-k+1)}}\ge\frac{2(n+1)}{n+2}\not\longrightarrow 0,
+\]
+所以 $\sum c_n$ 发散。这两个例子分别说明乘积级数的绝对收敛性和普通收敛性可能怎样失效。
+
+\section{收敛圆内逐项求导}
+
+把部分和的逼近误差直接除以 $z-z_0$，分母也趋于零，一致收敛给出的估计就不够用了。我们先在每个单项式的差中约去这个因子，再估计余项的和。
+
+\begin{courseboard}
+\begin{theorem}[幂级数逐项求导定理]
+设幂级数 $f(z)=\sum_{n=0}^\infty a_n(z-a)^n$ 的收敛半径为 $R>0$。则对每个 $k\in\Z_+$，形式求 $k$ 阶导所得级数仍具有完全相同的收敛半径 $R$，且在圆盘 $B(a,R)$ 内 $f$ 无穷次复可微，满足
+\[
+  f^{(k)}(z)=\sum_{n=k}^\infty n(n-1)\cdots(n-k+1)\,a_n(z-a)^{n-k}\qquad(|z-a|<R),
+\]
+从而系数的唯一表达式为 $a_k=\dfrac{f^{(k)}(a)}{k!}$（$k\ge 0$）。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}差商的分母可以任意小，直接估计分子里的两个尾和就不够了。先对每个幂次消去分母，再看剩下的项能否用同一个收敛级数控制。这就需要先求出形式导数的收敛半径。
+
+先处理一次求导。要把逐项求导得到的级数当作差商的候选极限，得先知道这个级数在哪里收敛。
+
+\textbf{第一步：证明形式导数的收敛半径仍为 $R$。} 形式导数 $\sum_{n=1}^\infty n a_n(z-a)^{n-1}$ 的第 $n-1$ 次项系数为 $na_n$。因为 $\lim_{n\to\infty} n^{1/(n-1)}=1$ 且 $\lim_{n\to\infty}\frac{n}{n-1}=1$，故
+\[
+  \limsup_{n\to\infty}|na_n|^{1/(n-1)}=\limsup_{n\to\infty}\bigl(|a_n|^{1/n}\bigr)^{\frac{n}{n-1}}=\limsup_{n\to\infty}|a_n|^{1/n}=\frac{1}{R}.
+\]
+为说明中间的等号，记 $b_n=|a_n|^{1/n}$ 与 $L=\limsup b_n$，由 $R>0$ 知 $L<\infty$。对任给 $\varepsilon>0$，充分大时皆有 $b_n^{n/(n-1)}\le(L+\varepsilon)^{n/(n-1)}$，故所求上极限不超过 $L+\varepsilon$；反方向上，当 $L>0$ 时取趋于 $L$ 的子列 $b_{n_j}$ 即得其幂次同样趋于 $L$，而 $L=0$ 时下界由非负性自动满足（即便原级数收敛半径为零，取 $b_{n_j}\to\infty$ 亦立见形式导数半径为零）。
+
+\textbf{第二步：证明差商极限等于形式导数。} 有了候选极限 $g(z_0)=\sum_{n=1}^\infty n a_n(z_0-a)^{n-1}$，便可直接估计差商与它的差，无须另用 Cauchy 准则证明极限存在。
+
+固定圆盘内一点 $z_0\in B(a,R)$，在 $|z_0-a|$ 与 $R$ 之间取一个缓冲半径 $r$ 满足 $|z_0-a|<r<R$，并限定 $z$ 在闭圆盘 $\overline B(a,r)$ 内且 $z\ne z_0$。记 $w=z-a$，$w_0=z_0-a$，对 $n\ge 1$ 定义
+\[
+  I_n(z)=a_n\frac{w^n-w_0^n}{w-w_0}=a_n\sum_{j=0}^{n-1}w^j w_0^{n-1-j},\qquad II_n=n a_n w_0^{n-1}.
+\]
+固定 $z\ne z_0$，先把两个部分和相减，再除以固定非零数 $z-z_0$，让截断次数趋于无穷，就得到差商为 $\sum_{n\ge1}I_n(z)$。这里还没有把 $z\to z_0$ 的极限移入求和号。约去分母后，由 $|w|,|w_0|\le r$ 得
+\[
+  |I_n(z)|\le n|a_n|r^{n-1},\qquad |II_n|\le n|a_n|r^{n-1}.
+\]
+由第一步及 $r<R$，正项级数 $\sum_{n=1}^\infty n|a_n|r^{n-1}$ 收敛。于是任给 $\varepsilon>0$，可选固定整数 $M$ 使尾和 $\sum_{n=M+1}^\infty n|a_n|r^{n-1}<\varepsilon/3$。关键在于这个 $M$ 与 $z$ 无关，两列的尾和都已小于 $\varepsilon/3$。这就把无穷多项的问题化到了有限项。
+
+对前 $M$ 项，当 $z\to z_0$ 时逐项有 $I_n(z)\to II_n$，故存在 $\delta>0$（且使 $B(z_0,\delta)\subseteq\overline B(a,r)$），当 $0<|z-z_0|<\delta$ 时 $\sum_{n=1}^M|I_n(z)-II_n|<\varepsilon/3$。把有限部分的误差与两段尾和相加，得到
+\[
+  \left|\frac{f(z)-f(z_0)}{z-z_0}-\sum_{n=1}^\infty n a_n(z_0-a)^{n-1}\right|
+  \le\sum_{n=1}^M\bigl|I_n(z)-II_n\bigr|+\sum_{n=M+1}^\infty|I_n(z)|+\sum_{n=M+1}^\infty|II_n|<\varepsilon.
+\]
+这就证明了 $f'(z_0)=g(z_0)$。若已经得到 $k$ 阶导数的展开，它的半径仍为 $R$，便可再用一次刚证的结论。常数项 $k!a_k$ 消失，余下每项的系数多出一个因子 $n-k$，次数降为 $n-k-1$，正是 $k+1$ 阶的公式。最后在 $k$ 阶展开中令 $z=a$，只有 $n=k$ 的项留下，故 $f^{(k)}(a)=k!a_k$。
+\end{proof}
+
+把此定理用于开头的等比级数，在 $|z|<1$ 内就有
+\[
+ 1+2z+3z^2+\cdots=\left(\frac1{1-z}\right)'=\frac1{(1-z)^2}.
+\]
+再对指数级数逐项求导，得 $(e^z)'=\sum_{n=1}^\infty z^{n-1}/(n-1)!=e^z$。由于 $e^z$ 处处非零，局部反函数定理保证它在每一点附近都有全纯的逆。
+
+\section{单连通区域上的解析对数与解析根}
+
+试着在复平面里解方程 $e^w=z$：从 $z=1$ 处选定 $w=0$ 出发，让 $z$ 沿着单位圆弧滑到 $i$，顺路自然可以连续取作 $w=it$（$t$ 从 $0$ 增至 $\pi/2$）；可若每走一步都随手加上 $2\pi i$ 的整数倍，方程虽然照样成立，函数值却会支离破碎地乱跳。究竟在什么样的区域上，才能把对数自始至终光滑地选成一支单值全纯函数？把右边的 $z$ 换成 $f(z)$，便得到下面的问题。
+
+设 $\Omega\subseteq\C$ 为单连通区域，$f=p+iq$ 在 $\Omega$ 上全纯且处处非零（此处假设 $p,q\in C^2$ 正则性；§6.1 后自动满足）。我们希望寻找全纯函数 $g:\Omega\to\C$ 满足 $e^g=f$。
+
+若 $e^g=f$，两边取模得 $e^{\Re g}=|f|$。因此 $g$ 的实部只能是 $U=\log|f|$。若能证明 $U$ 调和，就可以用§3.3 的调和共轭存在定理补出虚部。不过这样构造出的指数暂时只与 $f$ 有相同的模，还要利用调和共轭中可自由选取的常数来调整辐角。
+
+\begin{courseboard}
+\begin{theorem}[解析对数与解析 \texorpdfstring{$n$}{n} 次根的存在性]
+设 $\Omega\subseteq\C$ 为单连通区域，$f:\Omega\to\C$ 全纯且处处非零（$f\in C^2$）。则：
+\begin{enumerate}
+  \item 存在全纯函数 $g:\Omega\to\C$ 使 $e^g=f$（称为 $f$ 的一个\textbf{解析对数分支}）；
+  \item 对任意 $n\in\Z_+$，存在全纯函数 $h:\Omega\to\C$ 使 $h^n=f$（称为 $f$ 的一个\textbf{解析 $n$ 次根分支}）。
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}先由 (CR) 方程和 $p,q$ 调和直接算出 $\log|f|$ 是调和函数，再借单连通区域上调和函数存在共轭调和函数补出虚部 $V$，使 $e^{U+iV}$ 与 $f$ 相差一个常单位模旋转，调整常数即得解析对数，除以 $n$ 取指数便得解析 $n$ 次根。
+
+令 $s=|f|^2=p^2+q^2>0$，则 $U=\log|f|=\frac{1}{2}\log s$。要计算 $\Delta U$，先记 $m=p_x^2+p_y^2=|\nabla p|^2$。由 (CR) 方程 $p_x=q_y,p_y=-q_x$ 知 $\nabla p\perp\nabla q$ 且 $|\nabla q|^2=m$；由调和性 $\Delta p=\Delta q=0$，展开计算得
+\begin{align*}
+  \Delta s &= 2\bigl(p\Delta p+|\nabla p|^2+q\Delta q+|\nabla q|^2\bigr)=4m,\\
+  |\nabla s|^2 &= 4\bigl|p\nabla p+q\nabla q\bigr|^2=4(p^2+q^2)m=4sm.
+\end{align*}
+由 $\partial_x\log s=s_x/s$ 和 $\partial_y\log s=s_y/s$，再分别求导并相加，得
+\[
+ \Delta U=\frac{s\Delta s-|\nabla s|^2}{2s^2}
+ =\frac{4sm-4sm}{2s^2}=0.
+\]
+
+由单连通性，$U$ 有调和共轭 $V$，使 $H=U+iV$ 全纯。现在 $F=e^H/f$ 全纯，且 $|F|=e^U/|f|=1$。要调整辐角，就看 $F$ 的值会不会随着点而改变。
+
+事实上，\textbf{区域上模恒定的全纯函数必为常数}。模为零时结论直接成立，模为正常数时除以该常数即可归结到 $|F|=1$。对 $F\bar F=1$ 求偏导，用 $F_x=F',\,F_y=iF'$，得
+\[
+ 2\Re(\bar F F')=0,\qquad 2\Re(i\bar F F')=0 .
+\]
+这说明 $\bar F F'$ 的实部、虚部都为零。因 $F$ 无零点，故 $F'=0$，沿区域内的折线对实部、虚部逐段用中值定理，可知 $F$ 恒为常数。写成 $F=e^{ic}$，其中 $c\in\R$。把 $V$ 改为 $V-c$，便得到 $g=H-ic$，满足 $e^g=e^H e^{-ic}=f$。
+
+最后，对 $n\in\Z_+$，令 $h=\exp(g/n)$，则 $h$ 全纯且 $h^n=f$。若另有一个解析对数 $\tilde g$，则 $\tilde g-g$ 连续且取值于离散集 $2\pi i\Z$。由于 $\Omega$ 连通，这个差只能是固定的 $2\pi ik$。所以调节对数分支给出的根依次为 $h e^{2\pi ik/n}$。这也给出了全部解析根，因为任一其他根与 $h$ 的商连续，且只能取有限个 $n$ 次单位根中的一个。
+\end{proof}
+
+\ReadFurther{4-2}{2}{用周期判别解析对数与解析根}
+
+\section{多值对数、螺旋粘合与黎曼曲面坐标图册}
+
+沿 $z=e^{it}$ 从 $t=0$ 走到 $2\pi$，连续选取的对数 $w=it$ 从 $0$ 变成 $2\pi i$。要记录绕行次数，就要把同一点上方的不同对数值区分开来。
+
+单连通是保证分支存在的充分条件。区域有洞时，还要看绕行这个洞对函数值有何影响。例如在 $\C\setminus\{0\}$ 上取 $f(z)=z$，把方程 $e^w=z$ 的全部解收集起来，得到多值对数
+\[
+  \Ln z=\bigl\{\log|z|+i(\theta+2k\pi):k\in\Z\bigr\},
+\]
+其中 $\theta\in\Arg z$。从集合论角度，多值函数就是一个取值于幂集的映射 $F:S\to\mathcal{P}(\C)$（也称为\textbf{对应 / correspondence}），单值函数 $z\mapsto\{f(z)\}$ 以及一般函数的逆像 $z\mapsto\{w:h(w)=z\}$ 皆为其特例。若在区域 $\Omega\subseteq S$ 上能选出全纯函数 $f$ 使每点皆有 $f(z)\in F(z)$，称 $f$ 为 $F$ 的一个\textbf{解析分支}。对数在每一点都有许多取值，困难在于如何让所选的值随 $z$ 连续变化。
+
+沿单位圆 $z(t)=e^{it}$（$0\le t\le2\pi$）从 $1$ 出发，假设 $w(t)$ 是连续选取的对数且 $w(0)=0$。由 $e^{w(t)}=e^{it}$ 可知 $w(t)-it\in2\pi i\Z$，而这个连续函数只能恒等于初值 $0$——即便加上 $100\pi$ 仍表示同一方向，连续辐角也不能中途突变。于是 $w(t)=it$，绕行一周后得到 $w(2\pi)=2\pi i$；若 $w(t)$ 来自去心平面上的单值连续对数，起点与终点的取值应当一致，矛盾。
+
+既然绕一圈后对数的值不同，就让路径在新空间中落到另一个点。沿正实轴剪开去心平面，取无穷多份，用 $k\in\Z$ 编号。第 $k$ 张上取 $2k\pi<\theta<2(k+1)\pi$。沿逆时针方向接近割线下沿时，$\theta$ 趋于 $2(k+1)\pi$。从第 $k+1$ 张的割线上沿离开时，$\theta$ 也从这个值开始增加。因此应把这两条边上半径相同的点粘在一起。每张平面就像弹簧玩具（slinky）的一匝，沿圆周走一圈便从这一匝进入下一匝。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+  \draw[->, >=Stealth] (-1.65,0)--(1.8,0);
+  \draw[->, >=Stealth] (0,-1.45)--(0,1.45);
+  \draw[thick, midarrow=0.35] (1,0) arc (0:360:1);
+  \fill (0,0) circle (1.6pt) node[below left] {$0$};
+  \fill (1,0) circle (1.6pt) node[below right] {$1$};
+  \draw[->, >=Stealth, thick] (2.2,0.15)--(3.35,0.15) node[midway, above] {提升};
+  \draw[thick, accentblue, domain=0:720, samples=160, smooth, variable=\t] plot ({4.85+cos(\t)},{-1.3+0.0036*\t+0.30*sin(\t)});
+  \fill (5.85,-1.3) circle (1.6pt) node[right] {$\theta=0$};
+  \fill (5.85,-0.004) circle (1.6pt) node[right] {$\theta=2\pi$};
+  \fill (5.85,1.292) circle (1.6pt) node[right] {$\theta=4\pi$};
+\end{tikzpicture}
+
+{\small 左图的单位圆提升为右图的螺旋线。再让半径 $r$ 遍历正实数，就得到整个对数曲面。}
+\end{center}
+
+用 $(r,\theta)$（$r>0,\ \theta\in\R$）描述这张曲面。投影 $(r,\theta)\mapsto re^{i\theta}$ 把相差整圈的点映到平面的同一点，对数 $(r,\theta)\mapsto\log r+i\theta$ 却能区分它们。在曲面上，对数变成了单值函数。
+
+比较方程 $w^n=z$。绕原点逆时针走一圈，根乘以 $e^{2\pi i/n}$，绕满 $n$ 圈就回到原值。因此在 $z\ne0$ 上只要取 $n$ 张剪开的平面，最后一张再粘回第一张。比如平方根只需两张，第一圈跨入第二张，第二圈跨回第一张。
+
+\begin{example}[割去线段后的平方根分支]
+证明 $\sqrt{z^2-1}$ 在 $\Omega=\C\setminus[-1,1]$ 上恰有两个单值解析分支。
+先看割线应放在哪里。写 $z^2-1=(z-1)(z+1)$。如果只绕 $1$ 逆时针走一圈，两个因子的辐角增量分别为 $2\pi$ 和 $0$，开平方后就会变号。若沿一条正向简单闭路把两点都绕一次，辐角总增量为 $4\pi$，开平方后就回到原值。
+
+先看这个选择的几何理由，随后直接构造分支。为什么连起 $-1$ 和 $1$ 就能处理任意闭路？§7.1 将证明，绕数在闭路补集的每个连通分支上恒定。域内闭路与整条线段都不相交，因此它对两端点的绕数相同，记为 $k$。两个因子的辐角总增量便是 $4\pi k$。这个观察还提示我们，若把两个因子相除，就会消去公共的辐角增量。
+
+不用绕数也能直接构造分支。把 $z^2-1$ 写成 $(z+1)^2w$，其中 $w=(z-1)/(z+1)$。若 $w=t\le0$，则 $z=(1+t)/(1-t)\in(-1,1]$，与 $z\in\Omega$ 矛盾。故 $w$ 落在单连通割平面 $\C\setminus(-\infty,0]$ 内。这里改沿负实轴割开，以 $\Log w$ 表示虚部在 $(-\pi,\pi)$ 的对数分支。割平面以 $(\log|w|,\theta)$ 为坐标，同胚于条带 $\R\times(-\pi,\pi)$，所以是单连通的。把上节定理用于恒等函数，让对数在 $1$ 处取 $0$，就得到这个分支。其虚部不可能跨过 $\pi$ 或 $-\pi$，否则指数会落在负实轴上。于是
+\[
+  f_{\pm}(z)=\pm(z+1)\exp\!\left(\frac{1}{2}\Log\frac{z-1}{z+1}\right)
+\]
+在 $\Omega$ 上全纯且满足 $f_{\pm}^2=(z+1)^2w=z^2-1$。任一解析平方根与 $f_+$ 的商连续且只取 $\pm1$，这里 $\Omega$ 确实连通。每点都能沿从原点出发的射线走到半径为 $2$ 的圆周上而不穿过割线，再沿圆弧连接即可。因此这个商只能是常数。故恰有这两个分支。
+
+推广到 $\sqrt[n]{\prod_j(z-a_j)}$ 时，可以把支点分组，用有限割线连起每组。若每组所含因子的个数（计重数）都是 $n$ 的倍数，则避开这些割线的闭路对同组各点有相同绕数。各组贡献的辐角增量都是 $2\pi n$ 的整数倍，故在割线补集的每个连通分支上都能选取单值解析根。
+\end{example}
+
+\subsection{坐标图册与黎曼曲面的严格定义}
+
+对数在螺旋曲面上已经单值，怎样说它还是全纯的？在拓扑流形上，局部坐标之间以同胚过渡。要谈光滑性，就要求过渡映射光滑。要谈全纯性，就把坐标取在 $\C$ 中，要求两个方向的过渡映射都全纯。例如某个函数在第一张图中写作 $g$，换到第二张图时，要先把第二套坐标换回第一套，再代入 $g$。只要这个换坐标的映射全纯，复合后仍全纯。这样得到的一维复流形称为\textbf{Riemann 曲面}（Riemann surface）。
+
+\Needspace{15\baselineskip}
+\begin{courseconcept}
+\begin{definition}[黎曼曲面与复图册]
+设 $R$ 为非空、连通的 Hausdorff 拓扑空间。Hausdorff 条件指任意两个不同点都有彼此不交的开邻域，它保证序列的极限唯一。采用通常的流形约定，还要求 $R$ 第二可数，即拓扑有一组可数的基，从而可以用可数张坐标图覆盖曲面。
+
+一张\textbf{复坐标图}（chart）由开集 $U_\alpha\subseteq R$ 和到复平面开集的同胚 $\phi_\alpha:U_\alpha\to\phi_\alpha(U_\alpha)\subseteq\C$ 组成。若 $\{U_\alpha\}$ 覆盖 $R$，且每当 $U_\alpha\cap U_\beta\ne\varnothing$ 时，\textbf{过渡映射}（transition map）
+\[
+  \phi_\beta\circ\phi_\alpha^{-1}:\phi_\alpha(U_\alpha\cap U_\beta)\longrightarrow\phi_\beta(U_\alpha\cap U_\beta)
+\]
+是双全纯映射，则称 $\mathcal A=\{(U_\alpha,\phi_\alpha)\}$ 为 $R$ 上的一部\textbf{复图册}（complex atlas）。配备这套复坐标的空间 $(R,\mathcal A)$ 称为\textbf{Riemann 曲面}。重叠处要求双全纯，是为了使同一个函数换一张图来写时，仍能沿两个方向用复合映射的求导法则判断全纯性。两部图册若合在一起仍为复图册，就称它们相容。相容的图册确定同一个复结构，合并所有与原图册相容的坐标图得到极大图册。为什么两张新图彼此也相容？在它们的公共点附近取一张原图，坐标记为 $\phi$。若新图坐标为 $\psi,\chi$，则在这块邻域上
+\[
+ \chi\circ\psi^{-1}=(\chi\circ\phi^{-1})\circ(\phi\circ\psi^{-1}).
+\]
+右边两因子都双全纯，故新图之间的过渡映射也双全纯。
+\end{definition}
+\end{courseconcept}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.78]
+  \draw[rounded corners=11pt, fill=accentblue!4] (-3,1)--(-3.2,2.1)--(-1.6,2.75)--(0.5,2.6)--(2.7,2.9)--(3.2,1.55)--(1.1,0.72)--(-0.65,1.07)--cycle;
+  \node at (2.20,2.14) {$R$};
+  \draw[thick] (-0.48,1.8) ellipse (1.09 and 0.59);
+  \draw[thick] (0.56,1.80) ellipse (1.03 and 0.59);
+  \node at (-1.08,1.82) {$U_\alpha$};
+  \node at (1.12,1.80) {$U_\beta$};
+  \fill[accentblue] (0.03,1.61) circle (1.9pt);
+  \node[accentblue] at (0.03,2.01) {$p$};
+  \draw[->, >=Stealth] (-0.85,1.15)--(-2.2,-0.05) node[midway, left=2pt] {$\phi_\alpha$};
+  \draw[->, >=Stealth] (0.9,1.15)--(2.15,-0.05) node[midway, right=2pt] {$\phi_\beta$};
+  \draw (-2.55,-0.65) ellipse (1.28 and 0.45);
+  \draw (2.55,-0.65) ellipse (1.28 and 0.45);
+  \node at (-2.55,-0.65) {$\phi_\alpha(p)$};
+  \node at (2.55,-0.65) {$\phi_\beta(p)$};
+  \draw[->, >=Stealth, thick, accentblue] (-1.20,-0.65)--(1.20,-0.65) node[midway, above] {$\phi_\beta\circ\phi_\alpha^{-1}$};
+\end{tikzpicture}
+
+{\small 从左下角的 $\phi_\alpha(p)$ 回到 $p$，再取 $\phi_\beta$ 坐标，正是蓝色箭头表示的过渡映射。}
+\end{center}
+
+\textbf{复结构必须作为给定的数据：}“存在一部图册”（there exists an atlas）与“配备了一部图册”（equipped with an atlas）有何区别？若只知道图册存在，却没有指定复结构，连某个固定函数是否全纯都未必能判断。
+
+例如，在同一个拓扑平面 $\R^2$ 上，分别用全局坐标 $\phi_1(x,y)=x+iy=z$ 与 $\phi_2(x,y)=x-iy=\bar z$ 可以各自定义出一套复结构，但两图过渡映射为共轭 $w\mapsto\bar w$，处处不全纯，故两套图册不相容。取目标为通常复平面时，恒等映射在第一套源坐标下写作 $w\mapsto w$（全纯），在第二套源坐标下却写作 $w\mapsto\bar w$（不全纯）。
+
+在 Riemann 曲面 $(R,\mathcal{A})$ 上，连续函数 $h:R\to\C$ 称为\textbf{全纯}，是指对每张坐标图，局部表达式 $h\circ\phi_\alpha^{-1}$ 在平面开集上全纯。更一般地，两个 Riemann 曲面间的连续映射 $h:R_1\to R_2$ 称为\textbf{全纯映射}，是指对源图 $(U_\alpha,\phi_\alpha)$ 与目标图 $(V_\beta,\psi_\beta)$，复合映射 $\psi_\beta\circ h\circ\phi_\alpha^{-1}$ 在 $\phi_\alpha(U_\alpha\cap h^{-1}(V_\beta))$ 上全纯。在重叠区域换用相容的另一对图 $(\tilde\phi,\tilde\psi)$ 时，
+\[
+  \tilde\psi\circ h\circ\tilde\phi^{-1}=(\tilde\psi\circ\psi_\beta^{-1})\circ(\psi_\beta\circ h\circ\phi_\alpha^{-1})\circ(\phi_\alpha\circ\tilde\phi^{-1}),
+\]
+右边最先和最后施行的都是双全纯的过渡映射。由链式法则，中间的表达式若全纯，换坐标后仍全纯。反向换图可得逆向结论。
+
+再看螺旋曲面。取 $L(r,\theta)=\log r+i\theta$ 为一张全局坐标图，它把 $(0,\infty)\times\R$ 同胚地映到 $\C$，逆映射为 $x+iy\mapsto(e^x,y)$。在这个坐标下，对数就是恒等函数，投影则为 $w\mapsto e^w$。两者都全纯，而且投影导数非零，因而可以在足够小的邻域内改用投影作坐标。这就把沿割线的粘合与前面的局部对数分支联系起来了。
+
+\begin{example}[黎曼球面\texorpdfstring{ $\Chat$ }{}的两张标准坐标图]
+给 $\Chat=\C\cup\{\infty\}$ 配备两张开覆盖坐标图：
+\begin{itemize}
+  \item $U_1=\C$，坐标 $\phi_1(z)=z$；
+  \item $U_2=(\C\setminus\{0\})\cup\{\infty\}$，坐标 $\phi_2(z)=1/z$（$z\ne\infty$）且 $\phi_2(\infty)=0$。
+\end{itemize}
+$\infty$ 是曲面上的点，它在第二张图中的坐标是有限数 $0$。对任意 $R>0$，邻域 $\{|z|>R\}\cup\{\infty\}$ 恰好映成开圆盘 $\{|\zeta|<1/R\}$，这说明坐标与逆坐标在这里都连续。在重叠处 $U_1\cap U_2=\C\setminus\{0\}$ 上，过渡映射 $z\mapsto1/z$ 全纯且是自身的逆。
+
+直接写在单位球面 $x^2+y^2+t^2=1$ 上，这两张图正是从北极与南极出发的投影坐标：在删去北极处取 $u=\frac{x+iy}{1-t}$，在删去南极处取 $v=\frac{x-iy}{1+t}$。重叠处有 $uv=\frac{x^2+y^2}{1-t^2}=1$（第二张图虚部前的负号正好保证 $v=1/u$ 是全纯的，若用正号则得到 $1/\bar u$）。借助这套图册，有限平面上的幂映射 $z\mapsto z^n$（$n\ge 1$）延拓 $\infty\mapsto\infty$ 后，在 $\infty$ 附近对源与目标均取倒数坐标，写为 $\zeta\mapsto 1/(1/\zeta)^n=\zeta^n$，由此可见它在 $\infty$ 处同样全纯。
+\end{example}
+
+本卷从乘以 $i$ 使向量转过直角讲起。现在 $e^{it}=\cos t+i\sin t$ 把任意角度的旋转都写成了一次乘法。把 $t$ 换成 $t+2\pi$，平面上的点不变。若要从这个点找回走过的角度，就得记下多转的圈数。这正是对数曲面需要许多层的原因。
+
+回看开头的求导问题。把圆盘缩小一点，便能用公比小于 $1$ 的等比级数来估计余项。这既说明幂级数在哪里给出全纯函数，也让我们能逐项求导。已知系数时，这种 Weierstrass 的办法很直接。已知实部和虚部的表达式时，可以检查 Cauchy--Riemann 方程。若只知道围住一点的曲线上的函数值，还能算出这点的导数吗？第\ref{ch:06}至第\ref{ch:08}回将研究 Cauchy 的积分方法。
+
+\Needspace{34\baselineskip}
+
+\Needspace{9\baselineskip}\section*{本回拓展与选读}
+\noindent\hyperref[recap:4]{\textcolor{CourseRecall}{\small 暂时跳过选读，直接读本回复习}}\par
+
+\StudyFurther{4-1}{1}{4.1}{一致收敛的余弦级数与遍历优化}
+对单位圆上的余弦级数，系数绝对可和就能用 $M$-判别法推出一致收敛。反过来，若只知道部分和一致收敛，能否要求系数也绝对可和？一个来自动力系统的例子说明，这个附加要求可能排除我们想要的全部函数。
+
+考虑单位圆周 $\partial\D$ 上的倍角映射 $T(z)=z^2$。若 Borel 概率测度 $\mu$ 对任意 Borel 集 $A$ 都满足 $\mu(T^{-1}A)=\mu(A)$，就称 $\mu$ 为 $T$ 的\textbf{不变测度}。即起点服从这个分布时，迭代后分布不变。例如一段圆弧的原像由两段长度减半的圆弧组成，因而归一化弧长测度（Lebesgue 测度）不变。
+
+给定连续实函数 $\varphi$（势函数），\textbf{遍历优化}研究哪些不变概率测度使 $\int_{\partial\D}\varphi\,d\mu$ 最大。限定总质量为 $1$ 是为了比较平均值，否则只要积分为正，放大测度即可任意增大积分。反过来，一个曾悬而未决二十余年的问题是，能否显式构造 $\varphi$，使归一化弧长测度成为唯一的极大化测度？
+
+Huang、Jenkinson、Li 和 Zhao 给出了这样的构造。这里引用他们的结论，看看它对系数有什么限制。他们选取有理数 $c_n$，使按自然频率排列的部分和
+\[
+  \varphi_N(e^{it})=\sum_{n=1}^N c_n\cos(nt)=\Re\sum_{n=1}^N c_n e^{int}
+\]
+在整个圆周上一致收敛到具有上述性质的连续函数 $\varphi$。他们还证明，任何具有这个唯一极大化性质的连续函数都不属于 \textbf{Wiener 代数}。这个 Banach 代数由满足 $\sum_{k\in\Z}|\widehat\varphi(k)|<\infty$ 的连续函数组成，乘法是逐点乘法，其中 $\widehat\varphi(k)$ 表示第 $k$ 个 Fourier 系数。
+
+对上面的余弦级数，一致收敛允许逐项积分。用§4.1 的 Euler 公式写出 $\cos(nt)=(e^{int}+e^{-int})/2$ 得 $\widehat\varphi(n)=\widehat\varphi(-n)=c_n/2$（$n\ge1$），所以必有 $\sum_{n\ge1}|c_n|=\infty$。尤其没有有限三角多项式能满足要求。这里一致收敛的是实部组成的余弦级数，不能据此断定对应的复幂级数也在圆周上一致收敛。
+
+\StudyFurther{4-2}{2}{4.4}{用周期判别解析对数与解析根}
+\label{extra:5.4}
+学完第\ref{ch:06}--第\ref{ch:08}回的复积分与绕数后，可以用闭路积分判断一个给定的函数是否有解析对数。设 $f$ 在一般区域 $D$（不必单连通）上全纯且处处非零。若 $e^g=f$，求导立得 $g'=f'/f$。因此固定 $z_0\in D$ 与初值 $g_0$（满足 $e^{g_0}=f(z_0)$），候选函数必为
+\[
+  g(z)=g_0+\int_{z_0}^z\frac{f'(\zeta)}{f(\zeta)}\,d\zeta.
+\]
+此积分与路径无关，\textbf{当且仅当}对 $D$ 内每条分段光滑闭路 $\gamma$ 皆有周期消失条件
+\[
+  \int_\gamma\frac{f'(z)}{f(z)}\,dz=0.
+\]
+条件满足时直接求导得 $g'=f'/f$，于是 $(e^{-g}f)'=0$，由初值即得 $e^g=f$。单连通区域之所以总存在解析对数，正是因为一般 Cauchy 定理保证所有闭路积分皆为零。
+
+若只求解析 $m$ 次根 $u^m=f$（$m\in\Z_+$），闭路积分不必为零。必要条件来自 $f'/f=m u'/u$。由于 $u$ 处处非零，像闭路 $u\circ\gamma$ 避开原点，所以
+\[
+ \int_\gamma\frac{f'}{f}\,dz
+   =m\int_{u\circ\gamma}\frac{dw}{w}\in 2\pi i m\Z ,
+\]
+其中最后一个积分等于 $2\pi i$ 乘以像闭路绕原点的绕数。
+
+反过来，若每条分段光滑闭路都满足这一条件，换一条从 $z_0$ 到 $z$ 的路径，只会使积分改变 $2\pi i m$ 的整数倍。于是下式与路径无关，
+\[
+  u(z)=u_0\exp\!\left(\frac{1}{m}\int_{z_0}^z\frac{f'(\zeta)}{f(\zeta)}\,d\zeta\right)\qquad(u_0^m=f(z_0)).
+\]
+在每个小圆盘内，可固定从基点到圆心的路径，只让末段从圆心沿直线通到 $z$。因为 $f'/f$ 在小圆盘内全纯，末段的积分只依赖端点。将终点由 $z$ 改到 $z+h$ 时，可在末尾接上线段 $[z,z+h]$，因此积分的增量除以 $h$ 趋于 $f'(z)/f(z)$。这样就选定了积分的一个局部分支，对指数求导得到 $u'/u=f'/(mf)$。于是 $(u^m/f)'=0$，再由初值知 $u^m=f$。这就证明了周期条件的充分性。
+
+例如 $f(z)=z^2$ 在去心平面 $\C\setminus\{0\}$ 上有全域解析平方根 $u(z)=z$，但 $f'/f=2/z$ 沿正向单位圆的积分为 $4\pi i\ne0$，所以没有全域解析对数。
+
+\begin{chapterreview}
+\label{recap:4}
+\ReviewSection{1.\enspace 收敛半径与圆内一致收敛}\AddReviewBookmark{1. 收敛半径与圆内一致收敛}
+对 $\sum_{n=0}^\infty a_n(z-a)^n$，令 $L=\limsup|a_n|^{1/n}$，$R=1/L$（$1/0=\infty$，$1/\infty=0$）。中心处总收敛。取 $0<r<r_0<R$，最终有 $|a_n|^{1/n}<1/r_0$，故在 $|z-a|\le r$ 上，尾部各项的模不超过 $(r/r_0)^n$，级数绝对且一致收敛。若 $s=|z-a|>R$，取 $1<q<sL$，通项模无穷多次超过 $q^n$。在 $|z|=1$ 上，$\sum z^n/n$ 在 $1$ 发散、在 $-1$ 条件收敛，$\sum z^n/n^2$ 则处处绝对收敛。
+
+两绝对收敛级数满足 $\sum_{k,j\ge0}|a_kb_j|<\infty$，故乘积可按对角线 $k+j=n$ 求和，所得 $\sum c_n$ 绝对收敛，其中 $c_n=\sum_{k=0}^n a_k b_{n-k}$。若 $a_n=b_n=(-1)^n/\sqrt{n+1}$，两级数只条件收敛。同一对角线上各项同号，由 $\sqrt{(k+1)(n-k+1)}\le(n+2)/2$ 得 $|c_n|\ge 2(n+1)/(n+2)$，故卷积级数发散。
+
+\ReviewSection{2.\enspace 逐项求导与系数公式}\AddReviewBookmark{2. 逐项求导与系数公式}
+若 $R>0$，由 $n^{1/(n-1)}\to1$ 和 $n/(n-1)\to1$ 知 $\limsup|na_n|^{1/(n-1)}=L$，故形式导数的半径仍为 $R$。固定 $|z_0-a|<r<R$。在 $|z-a|\le r$ 上按两幂差公式展开差商，差商与形式导数的第 $n$ 项都受 $n|a_n|r^{n-1}$ 控制。这个上界可求和且与 $z$ 无关，所以能先统一控制两段尾和，再对有限项取极限，即可逐项求导。求导 $k$ 次再取 $z=a$，低次项已被求成零，高次项仍含 $z-a$，只剩 $k!a_k$，故 $a_k=f^{(k)}(a)/k!$。
+
+指数级数 $e^z=\sum_{n=0}^{\infty}z^n/n!$ 的半径为无穷，逐项求导得 $(e^z)'=e^z$。Cauchy 乘积与二项式定理给 $e^ze^w=e^{z+w}$，取 $w=-z$ 知 $e^z\ne0$。分开偶次、奇次项得 $e^{it}=\cos t+i\sin t$，故 $e^w=e^z$ 当且仅当 $w-z\in2\pi i\Z$。
+
+\ReviewSection{3.\enspace 单连通区域上的解析对数与解析根}\AddReviewBookmark{3. 单连通区域上的解析对数与解析根}
+设 $f=p+iq$ 在单连通区域 $\Omega$ 上全纯且无零点。与第三回一样，暂设 $p,q\in C^2$，第六回会说明这个条件自动成立。令 $s=p^2+q^2$。由 (CR) 与调和性得 $\Delta s=4|\nabla p|^2$、$|\nabla s|^2=s\Delta s$，故 $\log|f|=\frac12\log s$ 调和。补出共轭得全纯函数 $H$，使 $|e^H/f|=1$。记 $A=e^H/f$，对 $|A|^2=1$ 分别求两个实偏导，得 $\bar A A^\prime=0$。故 $A$ 恒为某个 $e^{ic}$，故 $g=H-ic$ 满足 $e^g=f$，$e^{g/m}$ 即为所求的根。
+
+在一般区域上，$f$ 全纯且无零点。它有解析对数当且仅当对任意分段光滑闭路 $\gamma$ 都有 $\int_\gamma(f'/f)\,dz=0$。求解析 $m$ 次根则只要求每个这样的积分属于 $2\pi im\Z$，因为积分除以 $m$ 后再取指数，路径差异就消失了。例如去心平面上的 $z^2$ 有解析平方根却无解析对数。
+
+\ReviewSection{4.\enspace 多值对数与 Riemann 曲面}\AddReviewBookmark{4. 多值对数与 Riemann 曲面}
+沿 $e^{it}$ 绕一周，连续对数与 $it$ 的差在 $2\pi i\Z$ 中连续，故为常数，对数增加 $2\pi i$。沿正实轴剪开各层平面，逐层下沿粘下一层上沿，则 $L=\log r+i\theta$（$r>0,\theta\in\R$）是全局坐标，投影为 $e^L$。
+
+Riemann 曲面是配有复图册的连通、第二可数的 Hausdorff 空间。各图是开集到平面开集的同胚，定义域覆盖曲面，重叠处的过渡映射双全纯，故全纯性与坐标选择无关。Riemann 球面 $\Chat$ 用 $z$ 和 $\zeta=1/z$ 两张图，约定 $\zeta(\infty)=0$。
+\end{chapterreview}
+
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+读参考书也可以带着不同的问题。Ahlfors 的教材适合了解一个构造是怎么想出来的，初读时不妨和 Conway 对照，引用定理前再逐项核准假设。复数级数所需的实分析基础，可查阅 Zorich 的《数学分析》。
+
+幂级数收敛半径、Cauchy 乘积、逐项求导与指数函数对应主教材 Conway I，第 III 章 §§1--2（印刷第 30--43 页）；中文教材可参看谭小江、伍胜健《复变函数简明教程》§2.4--§2.5（印刷第 48--64 页），以及王晓光《复变函数》第 15.3--15.4 节（对数与幂）和第 16.1 节（沿曲线选取分支）；Riemann 曲面基础亦可进一步参看 Conway I，第 IX 章 §6（印刷第 233--244 页）。关于圆周倍角映射下以 Lebesgue 测度为唯一极大化测度的构造，见 Y.\ Huang, O.\ Jenkinson, Z.\ Li, H.\ Zhao, arXiv:2608.21299v2，定理 A（PDF 第 3 页）与定理 E 后讨论（PDF 第 6 页）。
+\end{furtherreading}

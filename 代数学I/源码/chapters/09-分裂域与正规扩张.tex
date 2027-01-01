@@ -1,0 +1,730 @@
+\chapter{收众根初建分裂域\quad 察重根再辨完全域}
+
+给 $\Q$ 添入 $X^3-2$ 的一个根，选实根 $r=\sqrt[3]{2}$ 和选非实根 $\zeta_3r$ 有什么差别？这里 $\zeta_3=e^{2\pi i/3}$。两种选择得到的域同构，但在 $\C$ 里，$\Q(r)$ 只含实数，$\Q(\zeta_3r)$ 却含有非实数。若把两个根都添进来，取商就得到了 $\zeta_3$，剩下的根 $\zeta_3^2r$ 也随之而来。因此包含全部根的最小扩域，也就是这个多项式的\textbf{分裂域}，可以写成
+\[
+ \Q(r,\zeta_3r,\zeta_3^2r)=\Q(r,\zeta_3),\qquad \zeta_3=\frac{\zeta_3r}{r}.
+\]
+在 $\C$ 里，先添哪一个根都不会改变最后得到的子域。若事先没有这样的大域，只能像 §8.2 那样借商环 $F[X]/(p)$ 一次添一个根，每一步得到的域又会影响下一步的分解。两个人按不同次序做下去，最后怎样辨认他们得到的是不是同一个域？
+
+我们将证明，同一个多项式的任意两个分裂域之间，总有一个逐点固定基域的同构。反过来，给定一个有限扩张，若基域上的每个不可约多项式只要在扩域中有根就完全分裂，这个扩张便称为\textbf{正规扩张}。我们会看到，它恰好是某个多项式的分裂域。把任意有限扩张放进包含它的最小正规扩张，就得到\textbf{正规闭包}，从而把一般有限扩张拉回对称性完整的舞台。不过，多项式在分裂域里完全拆成一次因式之后，这些根未必彼此相异——在正特征下，甚至不可约多项式也可能出现重根。本回最后一节将借助 Frobenius 同态与完全域，先摸清正特征下重根何时会出现，为下一回系统讨论可分性埋下伏笔。
+
+\section{分裂域的两个条件与逐根构造}
+
+既然任意非常数多项式都能在某个扩域里找到一个根，反复添根便能让它彻底拆成一次因子；但要把“恰好够用”的最小扩域刻画清楚，必须同时写明两条要求。设 $f\in F[X]$ 的次数为 $n\ge1$。要找它的分裂域，只检查所有的根是否都在还不够。例如 $X^2-2$ 在 $\Q(\sqrt2)$、$\Q(\sqrt2,i)$、$\R$ 和 $\C$ 中都分裂，可是
+\[
+ \Q(\sqrt2,-\sqrt2)=\Q(\sqrt2)\subseteq\R,\qquad i\notin\Q(\sqrt2).
+\]
+因此这两个根生成的域是 $\Q(\sqrt2)$，添入 $i$ 并无必要。
+
+\begin{courseconcept}[分裂域（splitting field）]
+域扩张 $K/F$ 称为 $f$ 在 $F$ 上的一个\textbf{分裂域}，若同时满足：
+\begin{enumerate}
+  \item $f$ 在 $K[X]$ 中\textbf{完全分裂}（splits completely），即存在 $\alpha_1,\ldots,\alpha_n\in K$（重根按重数计）使
+  \[
+    f(X)=c\prod_{j=1}^{n}(X-\alpha_j),\qquad c\in F^{\times};
+  \]
+  \item $K=F(\alpha_1,\ldots,\alpha_n)$。
+\end{enumerate}
+\end{courseconcept}
+
+若事先指定了一个使 $f$ 完全分裂的大域 $\Omega$，第一条要求 $K$ 容纳全部根，第二条便把 $K$ 限定为 $\Omega$ 中包含 $F$ 和全部根的最小子域。没有指定 $\Omega$ 时，还得证明这样的域存在，才谈得上比较不同的构造。
+
+在逐次添根的过程中，已经添入的根可以当作系数来用。事实上，若 $K$ 是 $f$ 在 $F$ 上的分裂域且 $F\subseteq E\subseteq K$，则
+\[
+ K=F(\alpha_1,\ldots,\alpha_n)\subseteq E(\alpha_1,\ldots,\alpha_n)\subseteq K .
+\]
+两端相同，所以 $K$ 也是 $f$ 在 $E$ 上的分裂域。
+
+同一个多项式若换了基域，所需的分裂域就可能改变。例如 $X^2+1$ 在 $\Q$ 上的分裂域是 $\Q(i)$，在 $\R$ 上的分裂域却是 $\C$。
+
+\textbf{同一个方程，为什么添一根能得到两个不同次数的扩张？}\enspace 在 $\F_3$ 上考虑
+\[
+ f(X)=X^5+2X^2+2X+2=(X^2+1)(X^3-X+2).
+\]
+对任意 $a\in\F_3$，$a^2\in\{0,1\}$ 且 $a^3=a$，故 $a^2+1\ne0$，$a^3-a+2=2\ne0$。二次和三次多项式在基域中无根即不可约。按 §8.2 分别取商，所得两域的元素个数为 $3^2=9$ 和 $3^3=27$。
+
+两个域都能解 $f(X)=0$，却都不能使 $f$ 完全分裂。若其中一个还含另一个因子的根，§8.1 的塔律便会要求 $3\mid 2$ 或 $2\mid 3$。§10.7 将用有限域的子域判据算出，真正的分裂域有 $3^6$ 个元素。
+
+\begin{courseboard}[分裂域的存在性与次数上界]
+对任意次数为 $n\ge 1$ 的多项式 $f\in F[X]$，都存在一个在 $F$ 上的分裂域 $K$，且满足 $[K:F]\le n!$。
+\end{courseboard}
+
+\Needspace{5\baselineskip}
+
+没有预先选定大域时，可用 §8.2 的 Kronecker 构造，先对任一不可约因子取商，添入一个根。
+
+\Needspace{4\baselineskip}
+\begin{proof}
+每添一个根，就能从原式中除去一个一次因式。剩下的多项式次数低了一次，系数却可能已经不在原来的域里。因此归纳命题要对所有基域同时成立。
+
+对 $n=\deg f$ 归纳。$n=1$ 时唯一的根已在 $F$ 中，取 $K=F$ 即可。设 $n>1$：选 $f$ 的一个首一不可约因子 $p$，作商域 $E=F[X]/(p)$ 并记 $\alpha=X\bmod p$（若 $p$ 一次则 $E=F$）。于是 $E=F(\alpha)$、$[E:F]=\deg p\le n$，且由 $p\mid f$ 与 $p(\alpha)=0$ 得 $f(\alpha)=0$，在 $E[X]$ 中可拆出
+\[
+  f(X)=(X-\alpha)g(X),\qquad \deg g=n-1.
+\]
+对\emph{新基域 $E$} 与多项式 $g$ 施归纳假设，得 $g$ 在 $E$ 上的分裂域 $K/E$，满足 $[K:E]\le(n-1)!$。设 $\beta_1,\ldots,\beta_{n-1}$ 为 $g$ 在 $K$ 中的全部根，则 $f$ 在 $K$ 中完全分裂且 $K=E(\beta_1,\ldots,\beta_{n-1})=F(\alpha,\beta_1,\ldots,\beta_{n-1})$，由 §8.1 塔律即得
+\[
+  [K:F] = [K:E]\,[E:F] \le (n-1)!\,n = n!. \qedhere
+\]
+\end{proof}
+
+上界 $n!$ 把每一步都按剩余多项式的次数来估计。实际添根时，已有的一次因子可以直接除去，只在遇到次数大于一的不可约因子时才须扩域。若 $f$ 本身不可约，第一步的次数恰为 $n$，所以 $n\mid[K:F]$。
+
+上述上界还排不掉“三次式拥有四次分裂域”的可能，我们自然想把 $[K:F]\le n!$ 加强为整除关系 $[K:F]\mid n!$。难点在于 $\deg p\le n$ 未必能推出 $\deg p\mid n$（例如三次式可能含有一个二次因子），因此遇到可约情形时，应当按因子分开添根、分别核算两步的次数。
+
+仍对所有基域同时按 $n$ 归纳，$n=1$ 时分裂域就是基域。若 $f$ 不可约，取根 $\alpha$，对 $F(\alpha)$ 上的 $f/(X-\alpha)$ 用归纳假设，得
+\[
+ [K:F]=n[K:F(\alpha)]\mid n(n-1)!=n! .
+\]
+若 $f=gh$，其中 $\deg g=r,\ \deg h=s$ 且 $r,s>0$，先用 $g$ 的全部根在 $K$ 中生成分裂域 $L$。剩下只须给 $L$ 添齐 $h$ 的根，所以 $K$ 是 $h$ 在 $L$ 上的分裂域。两次用归纳假设就有
+\[
+ [K:F]=[K:L][L:F]\mid s!\,r!\mid n!,\qquad
+ \frac{n!}{r!\,s!}=\binom nr .
+\]
+所以三次式的分裂域不可能是四次扩张，因为 $4\nmid6$。
+
+\par\Needspace{4\baselineskip}\begin{example}[二次根、三次根与六次分裂域]
+在 $\Q$ 上，$X^2-2$ 添入 $\sqrt 2$ 后 $-\sqrt 2$ 自动在内，分裂域即 $\Q(\sqrt 2)$。再看开头的 $X^3-2$，简记 $\zeta=\zeta_3$。沿下图从 $\Q$ 经 $\Q(r)$ 到 $K=\Q(r,\zeta)$，第一步次数为 $3$，因 $\Q(r)\subset\R$ 而 $\zeta$ 与 $\zeta^2$ 都非实，第二步须添入仍不可约的 $X^2+X+1$ 的根，故 $[K:\Q]=6=3!$。若先添入 $\zeta$，下层次数变为 $2$，上层就必须是 $3$。这反过来说明 $X^3-2$ 在 $\Q(\zeta)$ 上仍不可约。
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small,inner sep=2pt},thick]
+  \node (top) at (0,2.6) {$K=\Q(r,\zeta)$};
+  \node (a) at (-4.05,1.35) {$\Q(\zeta)$};
+  \node (b) at (-1.35,1.35) {$\Q(r)$};
+  \node (c) at (1.35,1.35) {$\Q(\zeta r)$};
+  \node (d) at (4.05,1.35) {$\Q(\zeta^2r)$};
+  \node (base) at (0,0) {$\Q$};
+  \foreach \v in {a,b,c,d}{\draw[CourseDefinition!80] (base) -- (\v) -- (top);}
+\end{tikzpicture}
+
+{\small $X^3-2$ 的分裂域与四个中间域：经 $\Q(\zeta)$ 两层次数为 $2,3$，经其余三域均为 $3,2$；三个三次域两两相异（若两域重合必含根之比 $\zeta$，塔律将要求 $2\mid 3$）。}
+\end{center}
+\end{example}
+
+这个例子中，先添单位根并没有使三次式分解。选读一把这一结论推广到 $F\subseteq\C$ 上没有根的素数次二项式 $X^p-b$。
+
+\ReadFurther{9-1}{1}{添入单位根后素数次二项式的不可约性}
+
+另一类贯穿全书的基本分裂域来自 $X^n-1$ 的全体根：
+
+\begin{example}[单位根与分圆域（cyclotomic field）]
+在 $\C$ 中取本原 $n$ 次单位根 $\zeta_n=\exp(2\pi i/n)$。由于 $X^n-1=\prod_{j=0}^{n-1}(X-\zeta_n^j)$，添入 $\zeta_n$ 就得到了全部根。因此 $\Q(\zeta_n)$ 是 $X^n-1$ 在 $\Q$ 上的分裂域，称为第 $n$ 个\textbf{分圆域}。它的次数恰等于本原根的个数 $\varphi(n)$。一般情形留到 §11.6 证明，这里先看素数情形。
+
+当 $n=p$ 为素数时，$\zeta_p$ 是 $X^p-1$ 的根，但它不等于 $1$，所以可以先除去因子 $X-1$。剩下的 $\Phi_p(X)=1+X+\cdots+X^{p-1}$ 经平移 $X\mapsto X+1$ 后，除首项外各项系数都被 $p$ 整除，常数项恰为 $p$。由 §6.3 的 Eisenstein 判别法，$\Phi_p$ 在 $\Q[X]$ 中不可约。于是 $\Q[X]/(\Phi_p)\cong\Q(\zeta_p)$，扩张次数为 $p-1$。
+\end{example}
+
+怎样从单位根算出 $[\Q(\zeta_n):\Q]=\varphi(n)$？
+
+\ReadFurther{9-2}{2}{从单位根求分圆域的次数}
+
+三次式 $X^3-2$ 的分裂域次数达到了 $3!$。要让一般的 $n$ 次式也达到 $n!$，能否把根本身取作独立变元，让剩下的根始终可以互换？
+
+\ReadFurther{9-3}{3}{达到阶乘上界的构造}
+
+刚才求 $X^3-2$ 和 $X^n-1$ 的分裂域时，已预先给定大域 $\C$。如果用商环逐根构造，两种不同的添根顺序会得到两个不同写法的域。要比较它们，关键是把已经选定的对应关系延拓到下一个根。
+
+\par\Needspace{7\baselineskip}
+\section{系数同构与分裂域同构的延拓}
+
+比较两个分裂域时，第一步总可以让基域中的元素原样不动。可是选定第一对根 $\alpha\mapsto\beta$ 后，下一步要比较的系数域就成了 $F(\alpha)$ 和 $F(\beta)$。它们之间已经指定了一个同构，未必是恒等映射。这就是为什么我们从任意基域同构 $\phi:F\xrightarrow{\sim}\widetilde F$ 出发，问它能否延拓到两个分裂域之间，以及这样的延拓有几种。
+
+延拓 $\phi$ 就是扩大它的定义域，同时在 $F$ 上仍按 $\phi$ 取值。记 $\widetilde p$ 为把 $p$ 的系数逐一按 $\phi$ 变换得到的多项式。若第一步添入的根 $\alpha$ 满足 $p(\alpha)=0$，则每个延拓 $\sigma$ 都满足
+\[
+ \widetilde p\bigl(\sigma(\alpha)\bigr)=\sigma\bigl(p(\alpha)\bigr)=0.
+\]
+因此 $\alpha$ 的像只能在 $\widetilde p$ 的根中选。反过来，若 $p$ 不可约，选其中任意一个根都可行。为此要检查，同一个元素换一种多项式写法，算出的像会不会改变。
+
+\Needspace{8\baselineskip}
+\begin{courseboard}[把系数同构延拓到添根所得的域]
+设 $\phi:F\xrightarrow{\sim}\widetilde F$ 为域同构，对 $h=\sum_i a_iX^i\in F[X]$ 记 $\widetilde h=\sum_i\phi(a_i)X^i\in\widetilde F[X]$。若 $p\in F[X]$ 不可约，则 $\widetilde p\in\widetilde F[X]$ 亦不可约，且诱导域同构
+\[
+  F[X]/(p)\xrightarrow{\ \sim\ }\widetilde F[X]/(\widetilde p),
+  \qquad h\bmod p\longmapsto \widetilde h\bmod\widetilde p.
+\]
+\end{courseboard}
+
+\begin{proof}
+逐系数施行 $\phi$ 保持加法和乘法，也不改变次数。逐系数施行 $\phi^{-1}$ 就能恢复原多项式，所以这给出环同构 $F[X]\xrightarrow{\sim}\widetilde F[X]$。若 $\widetilde p$ 能分解为两个正次数多项式的乘积，施行 $\phi^{-1}$ 就得到 $p$ 的同类分解，故 $\widetilde p$ 也不可约。再看两种写法之差，
+\[
+  h_1\equiv h_2\pmod p
+  \iff h_1-h_2\in(p)
+  \iff \widetilde h_1-\widetilde h_2\in(\widetilde p),
+\]
+两边在商环上诱导的映射皆良定义且互逆，即得所求域同构。
+\end{proof}
+
+现在分别选定 $p$ 的根 $\alpha$ 与 $\widetilde p$ 的根 $\beta$。借 §8.2 的求值同构，刚才的商域同构就写成
+\[
+ F(\alpha)\longrightarrow\widetilde F(\beta),\qquad h(\alpha)\longmapsto\widetilde h(\beta).
+\]
+只要指定了系数的像和 $\alpha$ 的像，右端便没有别的选择。特别地，取 $\widetilde F=F$ 和 $\phi=\id_F$，就得到同一不可约多项式两根之间的换根同构。此时良定义的理由尤其直观，
+\[
+ h_1(\alpha)=h_2(\alpha)\iff p\mid(h_1-h_2)\iff h_1(\beta)=h_2(\beta).
+\]
+因此，给定 $\beta$ 后同构唯一，换选不同的 $\beta$ 则得到不同的同构。
+
+\begin{example}[改变基域中的根号，所添的根也跟着改变]
+令 $F=\Q(\sqrt2)$，取自同构 $\phi(a+b\sqrt2)=a-b\sqrt2$。现在添入 $u=\sqrt{5+\sqrt2}$。如果 $\sigma$ 延拓 $\phi$，就得有
+\[
+ \sigma(u)^2=\sigma(5+\sqrt2)=5-\sqrt2.
+\]
+所以记 $v=\sqrt{5-\sqrt2}$，候选的像只有 $v$ 与 $-v$。
+
+要知道两个选择能否都实现，还须检查 $X^2-5-\sqrt2$ 在 $F$ 上不可约。若有 $a,b\in\Q$ 使 $(a+b\sqrt2)^2=5+\sqrt2$，把等式与经 $\phi$ 变换后的等式相乘，就能消掉根号，得到 $(a^2-2b^2)^2=23$，这不可能。另一式 $X^2-5+\sqrt2$ 由 $\phi$ 对应过去，也不可约。再由 $\sqrt2=u^2-5=5-v^2$ 知 $\Q(u)=F(u)$ 且 $\Q(v)=F(v)$。因此有同构
+\[
+  \Q(u)\cong F[X]/(X^2-5-\sqrt 2)
+  \xrightarrow{\ \sim\ } F[X]/(X^2-5+\sqrt 2)\cong\Q(v),
+\]
+指定 $u\mapsto v$ 或 $u\mapsto -v$ 均延拓同一个 $\phi$。
+\end{example}
+
+这个例子说明，下一步该解哪个方程，要看上一步把系数送到了哪里。只要每次都能在目标域中找到变换后方程的一个根，就能继续延拓。
+
+\begin{courseboard}[分裂域的同构存在性]
+设 $\phi:F\xrightarrow{\sim}\widetilde F$ 为域同构，$f\in F[X]$ 非常数。若 $E/F$ 是 $f$ 的分裂域、$\widetilde E/\widetilde F$ 是 $\widetilde f$ 的分裂域，则存在域同构 $\sigma:E\xrightarrow{\sim}\widetilde E$ 满足 $\sigma|_F=\phi$。并且 $[E:F]=[\widetilde E:\widetilde F]$。特别地，取 $\widetilde F=F,\,\phi=\id_F$ 知同一多项式的任意两个分裂域在 $F$ 上同构，故每个分裂域皆满足 §9.1 的阶乘次数上界。
+\end{courseboard}
+
+\begin{proof}
+按 §9.1 的方法逐根造一个分裂域 $K$，它的每一步怎样添根都是已知的。若能沿着这些步骤分别把 $K$ 映到 $E$ 和 $\widetilde E$ 上，就能借 $K$ 把两者联系起来。
+
+除掉一个一次因子后，原来的目标域仍然含有剩余多项式的全部根，却未必恰由这些根在原基域上生成。为了在归纳中一直使用同一个目标域，我们先证明，只要 $\widetilde f$ 在扩域 $M/\widetilde F$ 中完全分裂，就存在延拓 $\phi$ 的嵌入 $\sigma:K\hookrightarrow M$。
+
+对 $n=\deg f$ 归纳。$n=1$ 时 $K=F$，直接取 $F\xrightarrow{\phi}\widetilde F\hookrightarrow M$。设 $n>1$：构造 $K$ 的第一步对不可约因子 $p\mid f$ 取了 $L=F[X]/(p)=F(\alpha)$。因 $\widetilde p\mid\widetilde f$ 且 $\widetilde f$ 在 $M$ 中完全分裂，在 $M$ 中任选 $\widetilde p$ 的一个根 $\beta$，上条引理给出延拓 $\phi$ 且送 $\alpha\mapsto\beta$ 的同构 $\phi_1:L\xrightarrow{\sim}\widetilde F(\beta)\subseteq M$。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \node (K) at (0,2.2) {$K$};
+  \node (M) at (3.2,2.2) {$M$};
+  \node (L) at (0,1.1) {$L=F(\alpha)$};
+  \node (Fb) at (3.2,1.1) {$\widetilde F(\beta)$};
+  \node (F) at (0,0) {$F$};
+  \node (Ft) at (3.2,0) {$\widetilde F$};
+  \draw[thick,CourseResult!80] (F) -- (L) -- (K);
+  \draw[thick,CourseResult!80] (Ft) -- (Fb) -- (M);
+  \draw[->,thick,CourseDefinition!85] (F) -- node[above,font=\footnotesize] {$\phi$} (Ft);
+  \draw[->,thick,CourseDefinition!85] (L) -- node[above,font=\footnotesize] {$\phi_1$} (Fb);
+  \draw[{Hooks[right]}-Stealth,thick,dashed,CourseRecall!90] (K) -- node[above,font=\footnotesize] {$\sigma$} (M);
+\end{tikzpicture}
+\end{center}
+图中两列竖线都是域的包含。中间的 $\phi_1$ 已经确定，最上一条虚线必须在 $L$ 上与它相符。写作 $f=(X-\alpha)g$，施以 $\phi_1$ 得 $\widetilde f=(X-\beta)\phi_1(g)$，由 §6.1 域上多项式环 $M[X]$ 的唯一分解知 $\phi_1(g)$ 仍在 $M[X]$ 中完全分裂。既然 $K$ 是 $g$ 在 $L$ 上逐根造出的分裂域且 $\deg g=n-1$，归纳假设把 $\phi_1$ 延拓为嵌入 $\sigma:K\hookrightarrow M$（它在 $F$ 上仍为 $\phi$）。
+
+\par\Needspace{10\baselineskip}当 $M=\widetilde E$ 本身是分裂域时，将 $\sigma$ 作用于 $f$ 在 $K$ 中的一次因子分解，就得到 $\widetilde f$ 在 $\sigma(K)$ 中的一次因子分解。因此 $\sigma(K)$ 包含 $\widetilde F$ 和 $\widetilde f$ 的全部根，故 $\sigma(K)=\widetilde E$，记此同构为 $v:K\xrightarrow{\sim}\widetilde E$；同理对 $\phi=\id_F,\,M=E$ 得固定 $F$ 的同构 $u:K\xrightarrow{\sim}E$：
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \node (E) at (-2.6,1.25) {$E$};
+  \node (K) at (0,1.25) {$K$};
+  \node (Et) at (2.6,1.25) {$\widetilde E$};
+  \node (F1) at (-2.6,0) {$F$};
+  \node (F2) at (0,0) {$F$};
+  \node (Ft) at (2.6,0) {$\widetilde F$};
+  \draw[thick,CourseResult!80] (F1) -- (E) (F2) -- (K) (Ft) -- (Et);
+  \draw[->,thick,CourseDefinition!85] (K) -- node[above,font=\footnotesize] {$u$} node[below,font=\footnotesize] {$\sim$} (E);
+  \draw[->,thick,CourseDefinition!85] (K) -- node[above,font=\footnotesize] {$v$} node[below,font=\footnotesize] {$\sim$} (Et);
+  \draw[->,thick,CourseAside!85] (F2) -- node[above,font=\footnotesize] {$\id_F$} (F1);
+  \draw[->,thick,CourseAside!85] (F2) -- node[above,font=\footnotesize] {$\phi$} (Ft);
+\end{tikzpicture}
+\end{center}
+沿图的上排先逆着 $u$、再顺着 $v$，得到 $v\circ u^{-1}:E\xrightarrow{\sim}\widetilde E$。下排对应的复合是 $\phi$，故这就是所求延拓。它把 $E$ 的一组 $F$-基送成 $\widetilde E$ 的一组 $\widetilde F$-基，因为每个向量的唯一坐标展开只需把系数逐一经 $\phi$ 变换。故两扩张次数相等。
+\end{proof}
+
+回到开头的问题。同一个 $f\in F[X]$ 的分裂域，无论按什么顺序添根，在固定 $F$ 的同构意义下都是唯一的。选根时却可能有不同的选择，延拓得到的同构也就未必唯一。例如在 $\Q(\sqrt 2)$ 中，恒等映射与把 $\sqrt 2$ 送到 $-\sqrt 2$ 的自同构都延拓了 $\id_{\Q}$。§11.1 正要研究这些自同构组成的群。
+
+延拓有多少种，也可沿第一张图逐层数。每步要选的是\emph{当前极小多项式}变换系数后的不同根，选择数至多等于该步的次数。§10.4 将说明如何把各层的估计合起来，以及何时每层都能取等。
+
+\coursetopic{把分裂域放进同一个大域}
+
+如果一开始就把两个分裂域放在同一个大域内，比较起来就更直接了。尽管根的对应方式可以不同，两个域所含的元素却一定完全相同。
+
+\begin{courseboard}[分裂域在共同环境中的唯一性与自同构不变性]
+设 $F\subseteq E,\widetilde E\subseteq K$，且 $E,\widetilde E$ 都是同一个非常数多项式 $f\in F[X]$ 在 $F$ 上的分裂域。则作为 $K$ 的子集，必有 $E=\widetilde E$。进而，对任意满足 $\sigma|_F=\id_F$ 的自同构 $\sigma:K\to K$，恒有 $\sigma(E)=E$。
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}抽象的同构未必唯一，但两种分解现在都可以放进同一个多项式环中比较。先由一次因子确定根集，再用同一个根集确定生成域。
+
+将 $f$ 在 $E$ 与 $\widetilde E$ 中的完全分解同写进 $K[X]$：
+\[
+  f(X) = c\prod_{i=1}^n(X-\alpha_i) = c\prod_{i=1}^n(X-\widetilde\alpha_i)\qquad(c\in F^\times).
+\]
+由 §6.1，$K[X]$ 中的分解唯一。两组根按重数计只差一个排列，故生成同一子域，即 $E=F(\alpha_1,\ldots,\alpha_n)=F(\widetilde\alpha_1,\ldots,\widetilde\alpha_n)=\widetilde E$。记 $\Aut_F(K)$ 为逐点固定 $F$ 的域自同构群。任取 $\sigma\in\Aut_F(K)$，对系数施行 $\sigma$ 得 $f(X)=\sigma(f)(X)=c\prod_{i=1}^n(X-\sigma(\alpha_i))$，说明 $\sigma(E)=F(\sigma(\alpha_1),\ldots,\sigma(\alpha_n))$ 同样是 $f$ 在 $K$ 中的分裂域，于是立即有 $\sigma(E)=E$。
+\end{proof}
+
+例如复共轭逐点固定 $\Q$，故把 $\C$ 内任何有理系数多项式的分裂域整体映回自身，同时互换其中的共轭非实根。
+
+这里必须固定同一个多项式：在 $\C$ 中取 $F=\Q(\sqrt2)$，把 $\sqrt2$ 送到 $-\sqrt2$ 的系数同构使 $X^2-\sqrt2$ 变成 $X^2+\sqrt2$。前者的分裂域 $F(\sqrt[4]2)$ 只含实数，后者的分裂域 $F(i\sqrt[4]2)$ 含有非实数。这个同构可以延拓到两个分裂域之间，却不能据此说它们是同一个子域。
+
+下面用三次与四次多项式说明哪些根的置换能由域自同构实现。所得的两个群分别是 §1.1 中的 $S_3$ 与 $D_8$。
+
+\begin{example}[三次分裂域的六个自同构]
+令 $r=\sqrt[3]{2}$，$\zeta=e^{2\pi i/3}$，$K=\Q(r,\zeta)$，并记 $r_i=\zeta^ir$（$0\le i\le 2$）。三个根生成 $K$，所以知道一个自同构怎样排列这三个根，就知道它怎样作用在整个 $K$ 上。这给出从 $\Aut_{\Q}(K)$ 到 $S_3$ 的单射。
+
+要得到整个 $S_3$，只需实现一个三循环和一个换位。复共轭固定 $r_0$ 并互换 $r_1,r_2$，已经给出了换位。若想让 $r_i$ 依次移到 $r_{i+1}$（下标模 $3$），相邻两根的比 $\zeta$ 必须不动。由 §9.1，$[K:\Q(\zeta)]=3$，所以 $X^3-2$ 在 $\Q(\zeta)$ 上仍不可约。固定 $\zeta$ 的换根同构 $r\mapsto\zeta r$ 正好给出这个三循环。于是 $\Aut_{\Q}(K)\cong S_3$。
+
+更一般地，对 $f$ 的分裂域 $E/F$，延拓同一系数同构的任意两条嵌入 $s,t:E\hookrightarrow M$ 在 $M$ 中共享同一个像（对应多项式的根生成的子域），于是 $t^{-1}\circ s\in\Aut_F(E)$；固定 $t$ 后，所有延拓恰形如 $t\circ u$（$u\in\Aut_F(E)$），在本例中六条延拓正好一一对应 $S_3$ 的六个置换。
+\end{example}
+换一个不可约三次式，能否让三循环仍然可行，却连一个换位也做不到？
+\ReadFurther{9-4}{4}{只有循环置换的三次方程}
+
+在 $X^3-2$ 的三个根上，六种排列全部可以实现。再看四次式。即使把四个根画成正方形，根之间的代数关系也会限制允许的置换。
+
+\begin{example}[$X^4-2$ 的分裂域与自同构群]
+对 $f=X^4-2\in\Q[X]$，令 $\alpha=\sqrt[4]2>0$。四根为 $\pm\alpha,\pm i\alpha$，故分裂域 $K=\Q(\alpha,i)$，其中 $i=(i\alpha)/\alpha$。由 §6.3 的 Eisenstein 判别法（$p=2$）和 $\Q(\alpha)\subseteq\R$，按 §8.1 的塔律有
+\[
+ [K:\Q]=[K:\Q(\alpha)]\,[\Q(\alpha):\Q]=2\cdot4=8<4! .
+\]
+
+哪些根置换能由 $\Q$-自同构实现？相反数必须仍为相反数，因为 $\sigma(-x)=-\sigma(x)$。又 $K$ 由 $\alpha,i$ 生成，而
+\[
+ \sigma(\alpha)\in\{\pm\alpha,\pm i\alpha\},\qquad
+ \sigma(i)\in\{i,-i\},\qquad |\Aut_{\Q}(K)|\le4\cdot2=8 .
+\]
+
+若要使 $\alpha$ 沿正方形转过九十度，就应当把 $\alpha$ 送到 $i\alpha$，同时保持相邻两根的比 $i$ 不变。能否固定 $i$ 来换根，取决于 $\alpha$ 在 $\Q(i)$ 上的极小多项式。因为 $[K:\Q(i)]=8/2=4$ 且 $K=\Q(i)(\alpha)$，极小多项式仍是 $X^4-2$。所以确实有这样的自同构 $\rho$，它的阶为 $4$。
+
+再用复共轭 $\tau$ 固定 $\alpha$ 而把 $i$ 换成 $-i$，就能实现其余四种选择。具体地，$\rho^j$ 与 $\rho^j\tau$ 都把 $\alpha$ 送到 $i^j\alpha$，但它们在 $i$ 上取值相反。让 $0\le j<4$ 就得到八个不同的映射。又因 $\tau\rho\tau$ 把 $\alpha$ 送到 $-i\alpha$ 并固定 $i$，它等于 $\rho^{-1}$。因此
+\[
+  \Aut_{\Q}(K) = \langle\rho,\tau\mid \rho^4=\tau^2=1,\ \tau\rho\tau=\rho^{-1}\rangle \cong D_8.
+\]
+几何上，四根恰在复平面上排成正方形，保持对角顶点（相反数）配对的置换正构成 $D_8$。
+\end{example}
+
+$X^4+1$ 的四根也构成正方形。记 $\zeta=e^{\pi i/4}$。若 $\sigma(\zeta)=\zeta^3$，则 $\sigma(\zeta^3)=(\zeta^3)^3=\zeta$，而逆时针旋转九十度会将 $\zeta^3$ 送到 $\zeta^5$。
+
+\ReadFurther{9-5}{5}{同样一个正方形，为什么这次不能转九十度？}
+
+\Needspace{6\baselineskip}
+\section{正规扩张与有限分裂域的等价刻画}
+
+$K=\Q(\sqrt[3]2)$ 不是 $X^3-2$ 的分裂域。它能否是\emph{别的}有理系数多项式的分裂域？
+
+若 $K$ 是某个 $f\in\Q[X]$ 的分裂域，记 $f$ 的不同根组成的集合为 $S$。任何 $\Q$-嵌入 $\sigma:K\hookrightarrow\C$ 都把根映为根，因而在有限集 $S$ 上是单射，也就必为满射。于是
+\[
+ \sigma(S)=S\quad\Longrightarrow\quad
+ \sigma(K)=\Q(\sigma(S))=\Q(S)=K .
+\]
+但 §9.2 的换根同构给出 $\sqrt[3]2\mapsto\zeta_3\sqrt[3]2\notin K$，矛盾。
+
+这个矛盾给了我们一个不必猜 $f$ 的办法。任取 $\alpha\in K$，如果能像上面那样把它送到某个域外的共轭根，就排除了所有的 $f$。我们把“每添进一个元素，它的共轭根也都在域内”这个条件单独提出来。
+
+\begin{courseconcept}[正规扩张（normal extension）]
+代数扩张 $K/F$ 称为\textbf{正规}的，若对每个不可约多项式 $p\in F[X]$，只要 $p$ 在 $K$ 中有至少一个根，就有
+\[
+  p(X)=c\prod_{i=1}^{\deg p}(X-\beta_i),\qquad c\in F^\times,\quad \beta_i\in K
+\]
+（允许根重复，亦允许 $[K:F]=\infty$）。等价地说，对每个 $\alpha\in K$，极小多项式 $m_{\alpha,F}$ 都在 $K$ 中完全分裂。
+\end{courseconcept}
+
+称同一 $F$-不可约多项式的全部根在 $F$ 上互为\textbf{共轭根}；限定多项式“不可约”至关重要，因为可约多项式有根只说明其中某一个因子有根，不能据此判断其余因子有没有根。对于有限扩张，这一内在条件恰与“是某个多项式的分裂域”完全等价：
+
+\begin{courseboard}[有限正规扩张的分裂域刻画]
+设 $K/F$ 为有限扩张。则 $K/F$ 正规，当且仅当存在非常数多项式 $f\in F[X]$，使 $K$ 是 $f$ 在 $F$ 上的分裂域。
+\end{courseboard}
+
+\begin{proof}
+假设 $K/F$ 有限且正规。要找到一个以 $K$ 为分裂域的多项式，它的根至少要能生成 $K$。因此先取一组有限生成元 $\alpha_1,\ldots,\alpha_r$（例如一组 $F$-基），再让每个生成元都成为根。我们可以取
+\[
+ f(X)=\prod_{i=1}^r m_{\alpha_i,F}(X).
+\]
+正规性保证每个因子都在 $K$ 中完全分裂，因而不会引来域外的根。即使有重复因子，根集也不变，所以这些根生成的域恰好就是 $K$。
+
+反向设 $K$ 是 $f\in F[X]$ 的分裂域，任取在 $K$ 中有根 $\alpha$ 的不可约多项式 $p\in F[X]$。要让 $p$ 的各个根都有机会成为 $\alpha$ 的像，又要保证原来的 $K$ 在换根中不变，须同时保留 $p$ 和 $f$ 的全部根。取 $p$ 在 $K$ 上的分裂域 $L$，由 $K$ 的生成方式，它同时也是 $fp$ 在 $F$ 上的分裂域。对 $p$ 在 $L$ 中的任意根 $\beta$，不可约性给出固定 $F$ 的换根同构 $\tau:F(\alpha)\xrightarrow{\sim}F(\beta),\ \alpha\mapsto\beta$。
+
+\par\Needspace{9\baselineskip}
+按 §9.1 关于基域的观察，无论以 $F(\alpha)$ 还是 $F(\beta)$ 为基域，$L$ 都是 $fp$ 的分裂域，且 $\tau(fp)=fp$；由 §9.2 的分裂域同构延拓定理，$\tau$ 可延拓为自同构 $\sigma:L\xrightarrow{\sim}L$：
+\begin{center}
+\begin{tikzpicture}[>=Stealth,every node/.style={font=\small}]
+  \node (L1) at (0,1.25) {$L$};
+  \node (L2) at (2.8,1.25) {$L$};
+  \node (Fa) at (0,0) {$F(\alpha)$};
+  \node (Fb) at (2.8,0) {$F(\beta)$};
+  \draw[thick,CourseResult!80] (Fa) -- (L1) (Fb) -- (L2);
+  \draw[->,thick,CourseDefinition!85] (Fa) -- node[above,font=\footnotesize] {$\tau$} node[below,font=\footnotesize] {$\sim$} (Fb);
+  \draw[->,thick,CourseRecall!90] (L1) -- node[above,font=\footnotesize] {$\sigma$} node[below,font=\footnotesize] {$\sim$} (L2);
+\end{tikzpicture}
+\end{center}
+因 $\sigma|_F=\id_F$ 且 $K$ 是 $f$ 在 $L$ 中的分裂域，§9.2 的不变性给出 $\sigma(K)=K$，故 $\beta=\sigma(\alpha)\in K$。这对 $p$ 的每个根皆成立，故 $p$ 在 $K$ 中完全分裂，$K/F$ 正规。
+\end{proof}
+
+这就回答了开头的问题：要证明有限扩张 $K/F$ 是某个多项式的分裂域，只须找到一个符合要求的多项式；要否定这种可能，则只须找到一个在 $K$ 中有根却没有完全分裂的 $F$-不可约多项式。对 $\Q(\sqrt[3]{2})/\Q$ 而言，$X^3-2$ 正是这样的多项式，因此它也不可能是任何别的有理系数多项式的分裂域。
+
+\textbf{用更大域中的嵌入判别正规性：}对有限扩张 $K/F$，上述证明还给出另一个判据：$K/F$ 正规，当且仅当对任意包含 $K$ 的域 $L$ 和任意逐点固定 $F$ 的嵌入 $\sigma:L\to L$，总有 $\sigma(K)=K$。
+
+若 $K/F$ 正规，取一个以 $K$ 为分裂域的 $f\in F[X]$，则 $\sigma$ 在 $f$ 的有限根集上单射，因而在这个集合上满射，故它把根生成的域 $K$ 映到 $K$ 自身。这里不需要 $\sigma$ 在整个 $L$ 上满射。
+
+反过来，若 $K/F$ 不正规，就有某个 $a\in K$，它在 $F$ 上的极小多项式不能在 $K$ 中完全分裂。在 $K$ 的一个代数闭包中取这个多项式的一个根 $b\notin K$。选取 $K/F$ 的一组有限生成元，把 $a$ 也列入其中。在同一代数闭包中取它们在 $F$ 上的极小多项式之积的分裂域 $L$，于是 $L$ 同时包含 $K$ 和 $b$。像上面的证明一样，把换根同构 $a\mapsto b$ 延拓为 $L$ 的 $F$-自同构，就得到 $\sigma(K)\ne K$。
+
+这里要分清两种检验的范围。若只看 $L=K$，就已经在定义中要求像落在 $K$ 内，而 §8.5 说明此时任何代数扩张的自嵌入都是满射。若把 $K$ 放进一个固定的代数闭包 $\overline F$，只检验每个 $F$-嵌入 $K\hookrightarrow\overline F$ 是否将 $K$ 映到自身就够了。确实，若有上面的 $b\notin K$，从 $F(a)$ 起按 §8.5 把换根同构延拓到 $K$，所得嵌入就将 $a$ 送到了 $K$ 外。
+
+对于无限扩张，“单个多项式的分裂域”不再够用——例如 $\Q^{\mathrm{alg}}/\Q$ 是正规扩张（每个有理多项式全在其中分裂），却因次数无限而不可能是单个多项式的分裂域。
+
+再考察域塔 $F\subseteq E\subseteq K$ 中的正规性升降：
+
+\begin{courseboard}[把基域扩大到中间域]
+设 $F\subseteq E\subseteq K$。若 $K/F$ 正规，则上层 $K/E$ 必正规；但下层 $E/F$ 未必正规。
+\end{courseboard}
+
+\par\Needspace{6\baselineskip}\begin{proof}
+若 $K/F$ 有限，我们已经知道 $K$ 是某个 $f\in F[X]$ 的分裂域。按 §9.1 的观察，改用中间域 $E$ 作基域，同一批根仍然生成 $K$，故 $K/E$ 正规。
+
+若不假定次数有限，可以一次只看一个 $\alpha\in K$。扩大基域后，原来的方程仍成立，极小多项式却可能变小。确切地说，§8.4 给出 $m_{\alpha,E}\mid m_{\alpha,F}$。右边在 $K$ 中完全分裂，左边当然也在 $K$ 中完全分裂，所以 $K/E$ 正规。
+\end{proof}
+
+上面的理由只适用于顶层域不变的情形。若改问 $E/F$ 是否正规，就必须证明共轭根已经落在较小的 $E$ 中。若已知相邻两层正规而想推出 $K/F$ 正规，则须把只在 $E$ 上共轭的根扩大到在 $F$ 上共轭的全部根。这两步都不能由整除关系推出。
+
+在六次分裂域 $K=\Q(\sqrt[3]2,\zeta_3)$ 中，$K/\Q$ 正规，但下层 $E=\Q(\sqrt[3]{2})\subset\R$ 缺少 $X^3-2$ 的两个非实共轭根，故 $E/\Q$ 不正规。
+
+要检验\textbf{正规性是否传递}，可以先让相邻两层的次数都等于 $2$。这样选的好处是任意二次扩张 $B/A$ 都正规。事实上，$\alpha\in A$ 的极小多项式只有一次。若 $\alpha\in B\setminus A$，由塔律知 $[A(\alpha):A]=2$。从二次极小多项式中除去 $X-\alpha$ 后只剩一次因式，所以另一根也在 $B$ 中，即使它和 $\alpha$ 重合也无妨。
+
+若 $\charac A\ne2$，把极小多项式 $X^2+sX+t$ 配方还可得 $(2\alpha+s)^2=s^2-4t$，于是 $B=A(\sqrt{s^2-4t})$。配方用到了 $2$ 可逆，刚才证明正规性却用不到这一点。连续开两次平方根，正好能构造出相邻两层都正规而整体不正规的例子。考虑
+\[
+  \Q \subset \Q(\sqrt 2) \subset \Q(\sqrt[4]{2}),
+\]
+相邻两层都是二次扩张从而各自正规，但顶层 $\Q(\sqrt[4]{2})\subset\R$ 漏掉了不可约多项式 $X^4-2$ 的两个非实根 $\pm i\sqrt[4]{2}$，故 $\Q(\sqrt[4]{2})/\Q$ 并不正规。
+
+若取交域或合成域时保持基域 $F$ 不变，情况要好得多。设 $K_1/F$ 与 $K_2/F$ 是同一大域 $\Omega$ 中的正规扩张，则 $K_1\cap K_2$ 与 $K_1K_2$ 都包含在 $\Omega$ 中所有对 $F$ 代数的元素组成的子域里。我们来验证这两个代数扩张都正规：
+\begin{itemize}
+  \item \textbf{交的正规性（不限次数）：} 若不可约 $p\in F[X]$ 在 $K_1\cap K_2$ 中有根，则在 $K_1,K_2$ 中各有根从而各自完全分裂；由 $\Omega[X]$ 一次因式分解唯一性，两批根完全重合，全部落入 $K_1\cap K_2$。
+  \item \textbf{合成域的正规性：} 有限情形下，若 $K_1,K_2$ 分别是 $f_1,f_2$ 的分裂域，则 $K_1K_2$ 恰为 $f_1f_2$ 的分裂域。一般情形下，$\gamma\in F$ 时其极小多项式为 $X-\gamma$，已在 $F$ 中分裂。若 $\gamma\in K_1K_2\setminus F$，表示 $\gamma$ 的有理式只涉有限个 $a_1,\ldots,a_s\in K_1$ 与 $b_1,\ldots,b_t\in K_2$；乘积 $f=\prod_i m_{a_i,F}\prod_j m_{b_j,F}$ 在 $K_1K_2$ 中完全分裂，其根在 $F$ 上生成的有限正规扩张 $L\subseteq K_1K_2$ 已包含 $\gamma$，故 $m_{\gamma,F}$ 在 $L$（从而在 $K_1K_2$）中完全分裂。
+
+  \item \textbf{算例：}$K=\Q(\sqrt[3]2,\sqrt3,i)$ 看似只添入 $X^3-2$ 的一个根，但 $(-1+i\sqrt3)/2=\zeta_3$ 也在其中，故 $K$ 恰是 $(X^3-2)(X^2-3)(X^2+1)$ 的分裂域。又 $\Q(\sqrt3,i)/\Q$ 的次数为 $4$（先添实平方根再添 $i$），与 $\Q(\sqrt[3]2)/\Q$ 的次数 $3$ 互素，由 §8.4 得 $[K:\Q]=12$。
+\end{itemize}
+\par\Needspace{9\baselineskip}
+\section{正规闭包的构造与唯一性}
+
+已经知道 $\Q(\sqrt[3]2)/\Q$ 不正规。至少要添进哪些数，才能得到一个在 $\Q$ 上正规的域？$X^3-2$ 已有一个根，所以另两个根都不能缺。反过来，把它们添齐，得到的分裂域按 §9.3 已经正规。我们称这个最小的正规扩域为 $\Q(\sqrt[3]2)/\Q$ 的\textbf{正规闭包}。
+
+要补齐这两个根，再扩张一次便已足够：设 $a=\sqrt[3]2$，另两根为 $b,c$，由 $a+b+c=0$ 得 $c=-a-b$，故只需再添入 $b$。又 $b/a$ 是本原三次单位根，所以
+\[
+ \Q(a,b,c)=\Q(a,b)=\Q(a,b/a)=\Q(a,\zeta_3).
+\]
+
+\Needspace{8\baselineskip}
+\begin{courseconcept}[正规闭包（normal closure）]
+设 $K/F$ 为代数扩张。在域塔 $F\subseteq K\subseteq L$ 中，若 $L/F$ 正规，且对任意中间域 $K\subseteq L_0\subseteq L$ 均有
+\[
+  L_0/F\text{ 正规}\quad\Longrightarrow\quad L_0=L,
+\]
+则称 $L$ 为 $K/F$ 的一个\textbf{正规闭包}。
+\end{courseconcept}
+
+一般的有限扩张中，若给每个元素都去找共轭根，可能要处理无穷多个多项式。好在只给一组生成元补齐共轭根就够了。
+
+\begin{courseboard}[有限扩张的正规闭包]
+每个有限扩张 $K/F$ 都存在次数有限的正规闭包；任意两个正规闭包之间都存在逐点固定 $K$ 的域同构（但此类同构未必唯一）。
+\end{courseboard}
+
+\begin{proof}
+取一组生成元使 $K=F(\alpha_1,\ldots,\alpha_r)$（$r\ge1$），记 $m_i=m_{\alpha_i,F}$。任何包含 $K$ 且在 $F$ 上正规的域都要让每个 $m_i$ 完全分裂，所以先取 $f=\prod_i m_i$，在 $K$ 上构造它的分裂域 $L$。这里从 $K$ 出发是为了保留原来的扩张。若 $S$ 是 $f$ 在 $L$ 中的根集，因每个 $\alpha_i$ 都在 $S$ 中，便有
+\[
+  L=K(S)=F(\alpha_1,\ldots,\alpha_r,S)=F(S),
+\]
+这说明 $L$ 同时也是 $f$ 在 $F$ 上的分裂域。因此由 §9.1 和 §9.3，$[L:F]\le(\deg f)!$ 且 $L/F$ 正规。若 $K\subseteq L_0\subseteq L$ 且 $L_0/F$ 正规，那么 $L_0$ 必含 $S$，只能等于 $L$。在任何包含 $L$ 的大域中，所有含 $K$ 且在 $F$ 上正规的子域都得包含 $S$，它们的交正是 $L$。这也说明为什么换一组生成元仍得到同一个子域。
+
+若 $L'/F$ 是另一个含 $K$ 的正规闭包，每个 $m_i$ 亦在 $L'$ 中完全分裂；记 $S'$ 为 $f$ 在 $L'$ 中的根集，由 §9.2 的分裂域同构延拓定理，$\id_K$ 延拓为 $K$-同构 $L\xrightarrow{\sim}K(S')\subseteq L'$。其像 $K(S')=F(S')$ 在 $F$ 上正规且含 $K$，由 $L'$ 的极小性即等于 $L'$。
+\end{proof}
+
+因而构造正规闭包时只需给一组生成元补齐共轭根。其余元素的共轭根由正规性保证也都在其中，无须逐个再添。正规闭包在固定 $K$ 的同构意义下唯一，但同构本身未必唯一。例如记 $r=\sqrt[3]2$、$\zeta=e^{2\pi i/3}$，则 $\Q(r,\zeta)$ 是 $\Q(r)/\Q$ 的正规闭包，但恒等映射与复共轭都逐点固定 $\Q(r)$，后者把 $\zeta$ 送到 $\zeta^2$。若原扩张已经正规，就不必再添根，例如 $\Q(\zeta)/\Q$ 的正规闭包是它自身。
+
+\par\Needspace{7\baselineskip}
+回到 §9.2 的两层二次扩张。记 $F=\Q(\sqrt 2)$，$u=\sqrt{5+\sqrt 2}$，$v=\sqrt{5-\sqrt 2}$，$K=\Q(u)$。这次 $u,v$ 都是实数，不能再靠实根和非实根的区别断定 $v$ 在域外。由 $[K:F]=2$ 得 $[K:\Q]=4$，所以把 $\sqrt2=u^2-5$ 两边平方后得到的首一四次式就是极小多项式。它和全部四根为
+\[
+  m_{u,\Q}(X)=(X^2-5)^2-2=X^4-10X^2+23,\qquad u,-u,v,-v.
+\]
+检验 $v$ 是否在 $K$ 中，可以利用 $K$ 在 $F$ 上只有两个基向量。若 $v=a+bu$（$a,b\in F$），由 §9.2 知 $v\notin F$，故 $b\ne0$。又 $v^2\in F$，所以展开平方后 $u$ 的系数必须消失，即
+\[
+ 5-\sqrt2=v^2=a^2+b^2(5+\sqrt2)+2ab\,u
+ \quad\Longrightarrow\quad 2ab=0\quad\Longrightarrow\quad a=0.
+\]
+于是 $\sqrt{23}=uv=b(5+\sqrt2)\in F$。但对 $c,d\in\Q$，
+\[
+ (c+d\sqrt2)^2=23\quad\Longrightarrow\quad
+ cd=0,\quad c^2+2d^2=23,
+\]
+而 $23$ 与 $23/2$ 都不是有理数的平方。故 $v\notin K$，$K/\Q$ 不正规。由 $v^2\in K$ 得 $[K(v):K]=2$。结合 $uv=\sqrt{23}$，得正规闭包
+\[
+  N = K(v) = K(\sqrt{23}),\qquad [N:K]=2,\qquad [N:\Q]=8.
+\]
+
+上述两层实二次扩张补齐正规闭包后，次数依然是 $2$ 的幂。可以把这一观察推广到 §8.1 的尺规问题。
+
+\begin{courseboard}[尺规作图对分裂域次数的限制]
+若实数 $a$ 可由单位线段用尺规作出，则 $a$ 在 $\Q$ 上的极小多项式的分裂域次数必为 $2$ 的幂。
+\end{courseboard}
+\begin{proof}
+上例中，添入 $u=\sqrt{5+\sqrt2}$ 时，还得把 $\sqrt2$ 换成它的共轭根 $-\sqrt2$，一起添入 $v$。一般地，每开一次平方，就把被开方数所有共轭元的平方根都添进去。这样虽多开了几次平方，扩张次数仍只会多出因子 $2$。
+
+由 §8.1，$a$ 落在从 $\Q$ 出发逐次开实平方根的有限域塔中。在 $\C$ 内逐层构造包含当前层的正规扩张 $N/\Q$，并保持 $[N:\Q]$ 为 $2$ 的幂。起初取 $N=\Q$。若下一步添入 $\sqrt d$（$d\in N$），由正规性 $d$ 在 $\Q$ 上的全部共轭根 $d_1,\ldots,d_s$ 皆在 $N$ 中，令
+\[
+  N'=N(\sqrt{d_1},\ldots,\sqrt{d_s}).
+\]
+从 $N$ 到 $N'$ 每步次数为 $1$ 或 $2$。要看 $N'/\Q$ 为什么仍正规，注意到 $m_{d,\Q}(X)=\prod_i(X-d_i)$，把 $X$ 换成 $X^2$ 就得到 $\prod_i(X^2-d_i)$，它的根恰是刚添的各个平方根及其相反数。因此若 $N$ 是 $h$ 的分裂域，$N'$ 就是 $h(X)m_{d,\Q}(X^2)$ 的分裂域。这样逐层做完，所得正规扩张含有 $a$，也就包含它的极小多项式的分裂域。由塔律，后一个域在 $\Q$ 上的次数整除一个 $2$ 的幂，因而也是 $2$ 的幂。
+\end{proof}
+
+回到 §8.1 留下的问题。若一个实数在 $\Q$ 上的次数恰为四，能断定它可作吗？取 $f(X)=X^4-X-1$。由 $f(1)<0<f(2)$，在 $(1,2)$ 内取一根 $a$。模 $2$ 后得到 §6.3 已证不可约的 $X^4+X+1$，故 $f$ 在 $\Q$ 上不可约，$a$ 的次数确为四。
+
+若能在分裂域中找出一个三次元，塔律就会排除 $2$ 的幂。四个根分成两对恰有三种分法，试找一个只由分法决定的量。记其余三根为 $b,c,d$。因四根之和为零，两对的和 $a+b$ 与 $c+d$ 互为相反数，平方后就不分先后了。令 $s=a+b=-(c+d)$、$z=s^2$，再记 $u=ab,v=cd$。比较
+\[
+ X^4-X-1=(X^2-sX+u)(X^2+sX+v)
+\]
+的系数得 $u+v=z$、$uv=-1$、$s(u-v)=-1$。将末式平方，得到
+\[
+ 1=z\bigl((u+v)^2-4uv\bigr)=z(z^2+4).
+\]
+三次式 $Z^3+4Z-1$ 的候选有理根只有 $\pm1$，代入均非零，故 $[\Q(z):\Q]=3$。分裂域包含 $z$，次数必被 $3$ 整除。因此 $a$ 不可作，单看 $[\Q(a):\Q]$ 还不够。若改看极小多项式的分裂域，次数为 $2$ 的幂就够了吗？§11.6 将用子群与中间域的对应来回答。
+
+另外两种配对会给出这个三次式的其余两根吗？
+
+\ReadFurther{9-6}{6}{四根的三种配对与三次方程的根}
+
+\section{Frobenius 同态、重根现象与完全域}
+
+正规闭包让极小多项式的全部根都落在域内。如果极小多项式是三次的，就一定有三个数可供选择吗？$X^3-2$ 在 $\C$ 中的确有三个不同的根。现在换到 $\F_3(t)$（其中 $t$ 是不定元），给 $X^3-t$ 添入一根 $u$，再试着寻找另一根 $v$。由于 $3=0$，展开 $(v-u)^3$ 时两个中间项都消失了。于是
+\[
+ X^3-t=(X-u)^3,\qquad v^3=t\ \Longrightarrow\ (v-u)^3=0\ \Longrightarrow\ v=u.
+\]
+最后一步用到了域中非零元的立方非零。即便再扩大这个域，找到的也只能是原来那个 $u$。
+
+\begin{example}[不可约多项式的所有根重合]
+设 $p$ 为素数，$t$ 为不定元，$F=\F_p(t)$，考察 $f(X)=X^p-t$。在 $\F_p[t][X]$ 中对素元 $t$ 用 §6.3 的 Eisenstein 判别法与 Gauss 引理，知 $f$ 在 $F[X]$ 中不可约。添入根 $u$ 使 $u^p=t$，因特征 $p$ 下 $p\mid\binom pj$（$1\le j<p$），展开即得
+\[
+  X^p-t = (X-u)^p.
+\]
+所以这里的两件事并不矛盾。在 $F$ 上不能再分解，说明极小多项式的次数为 $p$，即 $[F(u):F]=p$。在 $F(u)$ 上分解后，$p$ 个一次因子却完全相同。任给 $M\supseteq F(u)$ 和 $F$-嵌入 $\sigma:F(u)\hookrightarrow M$，因为 $\sigma$ 固定 $t$，必须有 $\sigma(u)^p=\sigma(t)=t$，故只能取 $\sigma(u)=u$。决定嵌入数的是不同根的个数。
+\end{example}
+
+上例中，$t$ 在原域里没有 $p$ 次根，添入以后又只有这一个。若 $t=a^p$ 且 $a\in F$，则 $X^p-t=(X-a)^p$ 在 $F[X]$ 中已经可约。要排除上面这种不可约而又有重根的现象，不妨先问，域里每个元素都能开 $p$ 次方吗？这正是在问取 $p$ 次幂的映射是否满射。
+
+\Needspace{7\baselineskip}
+\begin{courseconcept}[Frobenius 自同态与完全域（perfect field）]
+在特征为素数 $p$ 的域 $F$ 上，映射
+\[
+  \sigma_F:F\longrightarrow F,\qquad x\longmapsto x^p
+\]
+称为 \textbf{Frobenius 自同态}（Frobenius endomorphism）。若 $\charac F=0$，或 $\charac F=p>0$ 且 $\sigma_F$ 为同构，则称 $F$ 为\textbf{完全域}（正特征下等价于每个 $a\in F$ 皆在 $F$ 内有 $p$ 次根，即 $F^p:=\{x^p:x\in F\}=F$）。
+\end{courseconcept}
+
+取 $p$ 次幂保持乘法和 $1$。在特征 $p$ 下，二项式展开的中间系数都被 $p$ 整除，所以 $(x+y)^p=x^p+y^p$，连加法也保留了。这个在特征零时通常不成立的等式，有时戏称为“Freshman's Dream”。因此 $\sigma_F$ 是保幺域同态，自动单射。要判断 $F$ 是否完全，确实只须检查满射性。
+
+同一等式也可用于多项式。在 $\F_p[X]$ 中展开 $(1+X)^{pn}$，从 $(1+X)^p=1+X^p$ 能读出哪些二项式系数的同余式？
+
+\ReadFurther{9-7}{7}{用 Frobenius 读出二项式系数的模 $p$ 同余式}
+
+\par\Needspace{7\baselineskip}现在用这个判据比较有限域和有理函数域，再看怎样给后者补齐 $p$ 次根。
+
+\begin{example}[在特征 $p$ 的域中怎样添入 $p$ 次根]
+\leavevmode
+\begin{enumerate}
+\item 任何有限域都完全，因为有限集合到自身的单射必为满射。
+  \item $\F_p(t)$ 却不完全。刚才已证 $X^p-t$ 在 $\F_p(t)$ 上不可约，因而没有根。也可直接看 $t=0$ 处的阶数。一个非零有理函数取 $p$ 次幂后，分子与分母中因子 $t$ 的指数差是 $p$ 的倍数，而 $t$ 本身的指数差是 $1$。
+  \item 给 $t$ 添入 $p$ 次根后，所有关于 $t$ 的有理函数也都有了 $p$ 次根，可是新添的根自己又需要开方。为此从 $u_0=t$ 和 $P_0=\F_p(t)$ 出发，逐层令 $u_{n+1}^p=u_n$。
+
+  具体地，若 $P_n=\F_p(u_n)$ 且 $u_n$ 在 $\F_p$ 上超越，由 §6.3 对素元 $u_n$ 用 Eisenstein 判别法可知 $X^p-u_n$ 在 $P_n$ 上不可约。所以可取 $P_{n+1}=P_n[X]/(X^p-u_n)$，令 $u_{n+1}=\overline X$。由 $u_n=u_{n+1}^p$ 得 $P_{n+1}=\F_p(u_{n+1})$，而 $u_{n+1}$ 仍然超越，否则它的 $p$ 次幂也会代数。现在取并
+  \[
+    P = \F_p(t,t^{1/p},t^{1/p^2},\ldots) = \bigcup_{n\ge 0}\F_p(u_n).
+  \]
+任意两个元素都在某个共同的 $P_n$ 里，可以在这一层做四则运算，故 $P$ 是域。又因 Frobenius 固定 $\F_p$ 的每个元素，对 $g,h\in\F_p[T]$ 且 $h\ne0$ 有
+  \[
+   \frac{g(u_n)}{h(u_n)}=\left(\frac{g(u_{n+1})}{h(u_{n+1})}\right)^p .
+  \]
+  因此每层元素都在下一层有 $p$ 次根，$P$ 是完全域。在同一大域中，任何包含 $\F_p(t)$ 的完全子域都必须含有 $t$ 的唯一 $p$ 次根 $u_1$，继而也必须含有 $u_2,u_3,\ldots$。所以 $P$ 是 $\F_p(t)$ 的\textbf{完全闭包}（perfect closure）。
+\end{enumerate}
+\end{example}
+
+再看两个独立变元：令 $u=x^{1/p},\,v=y^{1/p}$ 与 $K=\F_p(u,v)$。若 $u,v$ 在 $\F_p$ 上有非零多项式关系，取 $p$ 次幂就得到 $x,y$ 间的同一关系。因此 $u$ 在 $\F_p(v)$ 上超越。此时 $u$ 在 $K$ 中仍无 $p$ 次根（若 $u=(A(u)/B(u))^p$，其中 $A,B$ 系数在 $\F_p(v)$ 中，比较关于 $u$ 的次数得 $p\deg A=1+p\deg B$，矛盾），故 $K$ 仍不完全；§10.6 还将证明 $K$ 不能由单个元素在 $\F_p(x,y)$ 上生成。
+
+从 $\F_p(t)$ 出发，刚才每一步都没有得到完全域，取并以后却得到了。为什么有这一区别？在特征 $p$ 下，所有 $p$ 次幂组成 $F$ 的子域 $F^p$。我们来考察扩张次数 $[F:F^p]$。它等于 $1$ 恰好表示 $F$ 完全。
+
+\begin{courseboard}[完全性的传递与有限扩张双向判据]
+\begin{enumerate}
+  \item 若 $F$ 完全且 $K/F$ 为代数扩张（次数可无限），则 $K$ 亦完全。
+  \item 若 $K/F$ 为\textbf{有限扩张}，则 $K$ 完全当且仅当 $F$ 完全；在特征 $p>0$ 时，更一般地恒有 $[K:K^p]=[F:F^p]$。
+\end{enumerate}
+\end{courseboard}
+
+\begin{proof}
+特征零的情形由定义直接成立，以下设 $\charac F=p>0$ 并先考察有限扩张 $E/F$（记 $n=[E:F]$）。我们想比较 $[E:E^p]$ 与 $[F:F^p]$，虽然这两段扩张的端点各不相同，却恰好都能装进从 $F^p$ 到 $E$ 的同一座域塔里——要套用塔律，唯一尚待确定的便是中间那段的次数 $[E^p:F^p]$。
+
+Frobenius 把 $E$ 同构映到 $E^p$，把 $F$ 同构映到 $F^p$。取 $E$ 的一组 $F$-基 $b_1,\ldots,b_n$，由
+\[
+  \left(\sum_i c_i b_i\right)^p=\sum_i c_i^p b_i^p\qquad(c_i\in F)
+\]
+可知 $b_i^p$ 张成 $E^p$。若右边为零，左边括号内的和也为零，由原基的线性无关性知所有 $c_i$ 都为零。因此 $b_i^p$ 构成 $E^p$ 的一组 $F^p$-基，下图两条标 $n$ 的边确实有相同的次数。
+\begin{center}
+\begin{tikzpicture}[every node/.style={font=\small},thick]
+  \node (big) at (0,2.3) {$E$};
+  \node (image) at (-2.3,1.15) {$E^p$};
+  \node (base) at (2.3,1.15) {$F$};
+  \node (small) at (0,0) {$F^p$};
+  \draw[CourseDefinition!85] (small) -- node[below left=1pt,font=\footnotesize] {$n$} (image);
+  \draw[CourseDefinition!85] (image) -- (big);
+  \draw[CourseResult!85] (small) -- (base);
+  \draw[CourseResult!85] (base) -- node[above right=1pt,font=\footnotesize] {$n$} (big);
+\end{tikzpicture}
+
+\end{center}
+沿 $F^p\subseteq E^p\subseteq E$ 与 $F^p\subseteq F\subseteq E$ 两次计算 $[E:F^p]$，得
+\[
+  [E:E^p]\,n = [E:E^p]\,[E^p:F^p] = [E:F^p] = [E:F]\,[F:F^p] = n\,[F:F^p].
+\]
+这里能约去 $n$ 是因为它是有限正整数：两边若是有限数，照通常的除法即可；若是无限基数，乘以 $n$ 则不改变基数本身，因此总有 $[E:E^p]=[F:F^p]$，即得（2）。
+
+若 $F$ 完全而代数扩张 $K/F$ 可能是无限次的，只须为每个 $\alpha\in K$ 找一个 $p$ 次根。对有限扩张 $E=F(\alpha)$ 应用（2），得 $E^p=E$。所需的根在 $E$ 中已经有了，这就证明了（1）。
+\end{proof}
+
+若 $F$ 完全且特征为 $p$，则每个 $a\in F$ 已有 $p$ 次根 $u$。此时 $X^p-a=(X-u)^p$ 虽有重根，却已可约。下一回将证明，完全域上的每个不可约多项式都没有重根。
+
+为什么构造 $\F_p(t)$ 的完全闭包时不能在有限步停下来？由（2）可知，只要上层对 $F=\F_p(t)$ 的次数有限，它就和 $F$ 一样不完全。取并以后，$[P_n:F]=p^n$ 无上界，各层有限基之并又可数且张成 $P$，所以 $[P:F]=\aleph_0$。另一方面，$F^p=\F_p(t^p)$。把超越元 $t^p$ 当作一个变元，对素元 $t^p\in\F_p[t^p]$ 用 Eisenstein 判别法，得 $X^p-t^p$ 在 $F^p$ 上不可约，故 $[F:F^p]=p$。这时沿两条路径算次数，只得到 $1\cdot\aleph_0=p\cdot\aleph_0$。若仍想从中约去 $\aleph_0$，就会把 $1$ 和 $p$ 混为一谈。
+
+在特征 $p$ 下，次数为 $p$ 的不可约多项式也可以有 $p$ 个互不相同的根。关键在于方程怎样限制一个根和另一个根的差。
+
+\begin{example}[{比较 $X^p-X-1$ 与 $X^p-t$ 的根}]
+在 $\F_p$ 上取 $g(X)=X^p-X-1$，设 $K$ 为其分裂域，$\alpha\in K$ 是一根。要找其余的根，把另一个候选写成 $\alpha+j$。相减后就只剩 $j^p-j$。由 Fermat 小定理，任取 $j\in\F_p$ 都有 $j^p=j$，于是
+\[
+  g(\alpha+j) = (\alpha^p+j^p) - (\alpha+j) - 1 = (\alpha^p-\alpha-1)+(j^p-j) = 0.
+\]
+所以 $\alpha,\alpha+1,\ldots,\alpha+(p-1)$ 恰是 $g$ 的 $p$ 个不同的根，分裂域就是 $K=\F_p(\alpha)$。
+
+要证 $g$ 不可约，可以利用这些根都只比 $\alpha$ 多一个常数的特点。若有真因子，把它的根相加，$\alpha$ 出现的次数少于 $p$，因而在特征 $p$ 下不会消失。具体说，若首一因子 $h=\prod_{j\in S}(X-\alpha-j)\in\F_p[X]$ 的次数 $m=|S|$ 满足 $1\le m<p$，则它的 $X^{m-1}$ 项系数为 $-m\alpha-\sum_{j\in S}j$。因为 $m$ 可逆，可以从这个系数解出 $\alpha\in\F_p$，与每个 $a\in\F_p$ 都满足 $g(a)=-1$ 矛盾。
+
+这就证明 $[K:\F_p]=p$。按 §9.2 可取换根自同构 $\rho:\alpha\mapsto\alpha+1$。因 $\rho^j(\alpha)=\alpha+j$ 遍历所有的根，而 $\alpha$ 的像决定整个自同构，故 $\Aut_{\F_p}(K)=\langle\rho\rangle\cong C_p$。
+
+并排对照两个 $p$ 次单扩张分裂域：$\F_p(t^{1/p})/\F_p(t)$ 只有恒等自同构，而 $\F_p(\alpha)/\F_p$ 拥有 $p$ 个自同构——差异全部源于极小多项式不同根的个数。
+\end{example}
+
+回到开头的问题：在 $\C$ 中无论先添实根 $\sqrt[3]{2}$ 还是非实根，添齐之后得到的最小子域都是 $\Q(\sqrt[3]{2},\zeta_3)$；即便脱离环境域分别用取商构造，分裂域同构延拓定理也保证两者在基域上同构（只是同构未必唯一）。
+
+正规性要求每个元素的共轭根都在域内。若有根落在域外，就不能把该元素送到那个根而得到域自身的同构。还有一种情形也会使自同构的个数减少：即使根已添齐，极小多项式若有重根，供选择的不同根仍少于它的次数，继续扩域也不会把重根分开。下一回 §10.2 将证明特征零或完全域上的不可约多项式没有重根，再借可分性和代数闭包计算嵌入的个数。
+
+\par\Needspace{9\baselineskip}\section*{本回拓展与选读}
+\noindent\hyperref[recap:9]{\textcolor{CourseRecall}{\small 暂时跳过选读，直接读本回复习}}\par
+
+\StudyFurther{9-1}{1}{9.1}{添入单位根后素数次二项式的不可约性}
+对一般二项式 $X^n-b$（$b\in\Q^\times$），选定一个复根 $a$ 后，其余根与它的比值都是 $n$ 次单位根。反过来，$a\zeta_n^j$（$0\le j<n$）恰给出全部 $n$ 个不同的根。故分裂域是 $\Q(a,\zeta_n)$。这里要求 $b\ne0$ 才能作除法，若 $b=0$，分裂域就是 $\Q$。
+
+设 $p$ 为素数，$a=\sqrt[p]{2}$，$\zeta_p=e^{2\pi i/p}$。由上面的比值计算，分裂域为 $K=\Q(a,\zeta_p)$。用 §6.3 的 Eisenstein 判别法，对 $X^p-2$ 取素数 $2$，对 $\Phi_p(X+1)$ 取素数 $p$，分别得到 $[\Q(a):\Q]=p$ 和 $[\Q(\zeta_p):\Q]=p-1$。这两个次数互素，§8.4 的合成域次数公式给出
+\[
+   [K:\Q]=p(p-1),\qquad [K:\Q(\zeta_p)]=p.
+\]
+可见 $a$ 在新基域上的次数仍为 $p$，故 $X^p-2$ 仍不可约。取 $p=3$ 恰好得到 §9.1 的六次分裂域。
+
+对任意子域 $F\subseteq\C$ 和 $b\in F$，还可证明 $X^p-b$ 只要在 $F$ 中无根（此时必有 $b\ne0$），就在 $F[X]$ 中不可约。若有次数 $0<d<p$ 的首一因子，我们知道它的系数在 $F$ 中，却不知道单个根是否在 $F$ 中。为利用每个根的 $p$ 次幂都等于 $b$，可以看这个因子的常数项。把它的 $d$ 个根相乘得 $c\in F^\times$（即常数项乘 $(-1)^d$）。每个根的 $p$ 次幂都是 $b$，所以 $c^p=b^d$。为把指数 $d$ 降到 $1$，取整数 $u,v$ 使 $ud+vp=1$，就有 $(c^u b^v)^p=b$，矛盾。素数条件用在 $\gcd(d,p)=1$，例如 $X^4-4$ 在 $\Q$ 中无根却能拆成两个二次因子。
+
+若 $u^p=b$ 且 $X^p-b$ 在 $F$ 中无根，刚才已证 $[F(u):F]=p$。又因 $\zeta_p$ 满足 $1+X+\cdots+X^{p-1}=0$，有 $[F(\zeta_p):F]\le p-1$，与 $p$ 互素。再用 §8.4 得 $[F(\zeta_p,u):F(\zeta_p)]=p$。所以无根时添入单位根后仍不可约，有根时在两域上都可约。
+
+\StudyFurther{9-2}{2}{9.1}{从单位根求分圆域的次数}
+素数次单位根的次数由平移后的 Eisenstein 判别法给出。若 $n$ 是合数，怎样证明次数仍为 $\varphi(n)$？这里直接在 $X^n-1$ 中找出极小多项式，用平移后的一次项排除重根。§11.6 将先构造分圆多项式，再用形式导数判别重根。
+
+取 $\zeta_n=e^{2\pi i/n}$（$n\ge 1$），令 $m=m_{\zeta_n,\Q}$。由 $m\mid X^n-1$ 知其复根两两不同；若其中某根 $\xi$ 乘法阶为 $d$，则 $d\mid n$。又因 $m$ 也是 $\xi$ 的极小多项式，有 $m\mid X^d-1$，故 $\zeta_n^d=1$，即 $n\mid d$。于是 $d=n$，故 $\deg m\le\varphi(n)$。欲证取等，只需证每个本原 $n$ 次单位根皆为 $m$ 的根；由 §1.1 的循环群生成元判据，每个本原根都形如 $\zeta_n^a$，其中 $a$ 是与 $n$ 互素的正整数。将 $a$ 拆成素数乘积，问题归结为单步断言：若 $m(\xi)=0$ 且素数 $\ell\nmid n$，则 $m(\xi^\ell)=0$。
+
+写作 $X^n-1=mh$，由 §6.3 的 Gauss 引理，$m,h$ 都是 $\Z[X]$ 中的首一多项式。反设 $\xi^\ell$ 不是 $m$ 的根。由于 $(\xi^\ell)^n=1$，
+\[
+ m(\xi^\ell)\ne0\ \Longrightarrow\ h(\xi^\ell)=0\
+ \Longrightarrow\ m(X)\mid h(X^\ell).
+\]
+最后一步用到 $m$ 是 $\xi$ 的极小式。$m$ 首一，带余除法不引入分母，故整除关系在 $\Z[X]$ 中成立。这里 $h(X^\ell)$ 与 $h(X)$ 看似隔着一次代换。若能把 $\ell$ 次幂从变元上移到多项式外，就能比较 $m$ 和 $h$ 的因子。这正是取模 $\ell$ 的用处。由 $\ell\mid\binom\ell j$（$0<j<\ell$）和 §1.2 的 Fermat 小定理 $c^\ell=c$（$c\in\F_\ell$）得
+\[
+  \overline m(X) \mid \overline h(X^\ell) = \overline h(X)^\ell.
+\]
+$\overline m$ 首一，模 $\ell$ 不降次，故有不可约因子。由 §6.1，任取这样的因子，它在 $\F_\ell[X]$ 中是素元，因而整除 $\overline h$，其平方整除 $X^n-1$。按 §8.2 给该因子添根 $\eta$，则 $(X-\eta)^2\mid X^n-1$。因此把 $\eta$ 平移到零后，常数项和一次项都应为零。令 $X=\eta+Y$，展开 $(\eta+Y)^n-1$，一次项系数 $n\eta^{n-1}$ 却因 $\ell\nmid n$ 与 $\eta^n=1$ 而非零，矛盾。从 $\zeta_n$ 出发，只用不整除 $n$ 的素数作指数反复取幂，就能遍历全部本原根，故 $\deg m=\varphi(n)$。
+
+\StudyFurther{9-3}{3}{9.1}{达到阶乘上界的构造}
+设 $n\ge1$。对一个 $n$ 次多项式，若要使总次数达到 $n!$，第 $j$ 步添根的次数必须达到 $n-j+1$。怎样保证前 $j-1$ 个根选定后，余下的根仍然可以任意互换？
+
+把根本身当作 $n$ 个代数独立的变元 $T_1,\ldots,T_n$。也就是说，它们之间没有非零的有理系数多项式关系。令 $K=\Q(T_1,\ldots,T_n)$、$f(X)=\prod_{i=1}^n(X-T_i)$，并令 $F$ 为 $f$ 的全部系数在 $\Q$ 上生成的子域。因 $\Q\subseteq F\subseteq K$，有 $K=F(T_1,\ldots,T_n)$，故 $K$ 是 $f$ 在 $F$ 上的分裂域。
+
+记 $E_0=F$、$E_j=F(T_1,\ldots,T_j)$，令 $m_j$ 为 $T_j$ 在 $E_{j-1}$ 上的极小式。对 $k\ge j$，交换 $T_j$ 与 $T_k$ 的代换可逆，故保持分母非零，给出 $K$ 的自同构。它固定 $f$ 的系数及 $T_1,\ldots,T_{j-1}$，故固定 $E_{j-1}$。于是
+\[
+ m_j(T_k)=0\quad(j\le k\le n),\qquad
+ m_j(X)\mid\frac{f(X)}{\prod_{i<j}(X-T_i)}\quad\text{于 }E_{j-1}[X].
+\]
+左式给出 $\deg m_j\ge n-j+1$，右式给出相反的不等式。故 $[E_j:E_{j-1}]=n-j+1$。沿塔相乘即得 $[K:F]=n!$。
+
+\StudyFurther{9-4}{4}{9.2}{只有循环置换的三次方程}
+§9.2 中 $X^3-2$ 的六个根置换全都能实现。换一个不可约三次式，知道一个根的像，有时就足以确定另外两个根的像。
+
+令 $f(X)=X^3-3X+1$。可能的有理根只有 $\pm1$，代入都不为零，所以 $f$ 在 $\Q$ 上不可约。怎样利用 $X^3-3X$ 的形状？展开 $(z+w)^3$ 后，两项混合项之和恰好是 $3zw(z+w)$。若让 $zw=1$，再减去 $3(z+w)$ 就消去了这两项，得到
+\[
+   (z+z^{-1})^3-3(z+z^{-1})=z^3+z^{-3}.
+\]
+希望右边等于 $-1$，只须使 $z^3$ 为本原三次单位根。于是取 $\zeta=e^{2\pi i/9}$，记 $a_j=\zeta^j+\zeta^{-j}$，则 $a_1,a_2,a_4$ 都是根。它们两两不同，因为 $Z^2-a_jZ+1$ 的两根恰为 $\zeta^{\pm j}$，而 $1,2,4$ 模 $9$ 两两不相等也不互为相反数。
+
+把 $a_j$ 平方可得 $a_{2j}=a_j^2-2$。于是反复使用同一个有理系数多项式 $T(X)=X^2-2$，就能从任意一根算出其余两根，
+\[
+   a_1\xrightarrow{T}a_2\xrightarrow{T}a_4\xrightarrow{T}a_8=a_1 .
+\]
+因此分裂域 $K=\Q(a_1)=\Q(a_2)=\Q(a_4)$ 在 $\Q$ 上的次数只有 $3$。对 $i=1,2,4$，§9.2 的换根同构 $\Q(a_1)\to\Q(a_i)$ 因而就是 $K$ 的 $\Q$-自同构。由于 $\sigma(T(a))=T(\sigma(a))$，一旦指定 $a_1$ 的像，就必须沿图依次确定其余两根的像。故仅有恒等置换与两个三循环，$\Aut_{\Q}(K)\cong C_3$。这里 $T$ 只描述三个根的排列，把整个域中的 $x$ 都送到 $x^2-2$ 并不是域同态（试代 $0$）。
+
+把三个根同时换成相反数，就得到 §8.1 三等分角时遇到的 $X^3-3X-1$ 的三个根。两式的分裂域相同，允许的根置换也一一对应。
+
+\StudyFurther{9-5}{5}{9.2}{同样一个正方形，为什么这次不能转九十度？}
+在 §9.2 的 $X^4-2$ 一例中，旋转四分之一圈可由自同构实现。若四根仍是正方形的顶点，域的乘法关系会不会排除这种旋转？§6.3 遇到的不可约四次式 $X^4+1$，四根是 $\zeta,\zeta^3,\zeta^5,\zeta^7$（$\zeta=e^{\pi i/4}$），同样排成正方形；但这次添入一个根便包揽全部根（都是 $\zeta$ 的幂），分裂域 $\Q(\zeta)$ 只有四次。由换根同构，奇数 $a$ 模 $8$ 的四个剩余类恰给出全部自同构 $\sigma_a(\zeta)=\zeta^a$。因 $\sigma_a\sigma_b=\sigma_{ab}$，且奇数的平方模 $8$ 总为 $1$，故
+\[
+  \Aut_{\Q}(\Q(\zeta))\cong(\Z/8\Z)^\times\cong C_2\times C_2.
+\]
+这个群里没有四阶元，所以不可能实现四分之一圈的旋转。也可以直接看两个相邻的顶点。若 $\sigma(\zeta)=\zeta^3$，乘法就要求 $\sigma(\zeta^3)=\zeta^9=\zeta$，可是同向再转四分之一圈应当到达 $\zeta^5$。
+
+\StudyFurther{9-6}{6}{9.4}{四根的三种配对与三次方程的根}
+设 $a,b,c,d$ 是 $f(X)=X^4-X-1$ 的四个根。若有重根 $x$，则 $(X-x)^2$ 整除 $f(X)$。把 $X$ 换成 $x+Y$，一次项系数 $4x^3-1$ 必为零。代入 $x^4-x-1=0$ 得 $x=-4/3$，与 $f$ 在 $\Q$ 上不可约矛盾。故四个根两两不同。
+
+若只把两根相加，交换两对就可能改变符号。用另一种办法消去这个选择，先把每对的积相加。对配对 $\{a,b\},\{c,d\}$，由 $X^2$ 项系数为零得
+\[
+ ab+cd=-(a+b)(c+d)=(a+b)^2.
+\]
+所以 §9.4 取的平方也可以从对内的乘积读出来。固定 $a$，只需给它依次选 $b,c,d$ 作伴，就列全了三种分法，所得的数依次为 $ab+cd,ac+bd,ad+bc$。
+
+这三个数会不会重合？前两个的差为 $(a-d)(b-c)\ne0$，另外两组比较只要交换 $b,c,d$ 的位置。每种配对都能照 §9.4 比较系数，故三者恰好给出了 $Z^3+4Z-1$ 的全部根。
+
+\StudyFurther{9-7}{7}{9.5}{用 Frobenius 读出二项式系数的模 $p$ 同余式}
+Frobenius 保持加法的证明只用了交换律与特征 $p$，所以在特征 $p$ 的交换环中同样有效，只是单射性未必保留——例如在 $\F_p[T]/(T^2)$ 中，$\overline T\ne0$ 而 $\overline T^2=0$，故 $\overline T^p=0$。回到 $\F_p[X]$ 中，由于 $a^p=a$ 对每个系数都成立，有 $f(X)^p=f(X^p)$；特别地，$(1+X)^p=1+X^p$。两边再取 $n$ 次幂，得到
+\[
+       (1+X)^{pn}=(1+X^p)^n .
+\]
+比较 $X^{pr}$ 的系数，便得到整数同余式 $\binom{pn}{pr}\equiv\binom nr\pmod p$（$0\le r\le n$）；若 $p\nmid j$ 且 $0<j<pn$，右边没有 $X^j$ 这一项，故左边的系数 $\binom{pn}{j}$ 必被 $p$ 整除。同样，在 $\F_p[X]$ 中反复应用 Frobenius 得 $X^{p^n}-1=(X-1)^{p^n}$，因此求它的分裂域时一个新根也不用添，分裂域就是 $\F_p$。
+
+\begin{chapterreview}
+\label{recap:9}
+%
+\ReviewSection{分裂域的构造与同构延拓}
+设 $f\in F[X]$ 次数为 $n\ge 1$。扩张 $K/F$ 称为 $f$ 的\textbf{分裂域}，是指 $f$ 在 $K[X]$ 中完全分解为一次因式之积（重根按重数计）且 $K$ 恰由这些根在 $F$ 上生成。一次式已在基域分裂。若 $n>1$，先选不可约因子 $p\mid f$ 在商域 $E=F[X]/(p)=F(\alpha)$（$[E:F]=\deg p\le n$）中添入一根，剥离 $X-\alpha$ 后在 $E$ 上对 $n-1$ 次商式归纳，由塔律即得 $[K:F]\le n!$。
+
+\ReviewSubsection{阶乘整除。} 要把上界加强到 $[K:F]\mid n!$，按次数归纳时须区分两种情形。若 $f$ 不可约，添一根的次数恰为 $n$，余下的分裂域次数整除 $(n-1)!$，故还得到 $n\mid[K:F]$。若 $f=gh$，两因子次数为 $r,s>0$，先添齐 $g$ 的根，再添齐 $h$ 的根，两层次数分别整除 $r!,s!$，而 $r!\,s!\mid n!$。
+
+给定系数同构 $\phi:F\xrightarrow{\sim}\widetilde F$，逐系数作用将 $f,p$ 映为 $\widetilde f,\widetilde p$。若 $\widetilde f$ 在 $M/\widetilde F$ 中完全分裂，则 $\widetilde p$ 仍不可约且在 $M$ 中分裂，选它的一根 $\beta\in M$，由商域构造得到同构 $F(\alpha)\xrightarrow{\sim}\widetilde F(\beta),\ h(\alpha)\mapsto\widetilde h(\beta)$。此后对剩余的多项式重复这一步，每一步都要按已选定的同构变换系数。这样逐根延拓即得嵌入 $K\hookrightarrow M$。若 $M$ 是 $\widetilde f$ 的分裂域，像含全部根，故这是同构。选根不同，同构未必唯一。
+
+在同一大域内固定基域 $F$ 和同一个非常数多项式 $f\in F[X]$，则由唯一分解，$f$ 的根集已确定。分裂域由 $F$ 和这些根生成，因而作为集合唯一。逐点固定 $F$ 的大域自同构只会重排这些根，所以保持分裂域整体不变。
+
+\ReviewSubsection{再试一次。} $X^3-2$ 的三个根能任意置换，为什么 $X^3-3X+1$ 只能循环置换？对前者，令 $r=\sqrt[3]2$、$\zeta_3=e^{2\pi i/3}$。次数 $3,2$ 互素，故 $X^3-2$ 在 $\Q(\zeta_3)$ 上仍不可约。固定 $\zeta_3$ 并把 $r$ 送到 $\zeta_3 r$ 得三循环，与复共轭给出的对换生成 $S_3$。后者无有理根，故不可约。取 $\zeta=e^{2\pi i/9}$、$a_j=\zeta^j+\zeta^{-j}$，由 $a_j^3-3a_j=\zeta^{3j}+\zeta^{-3j}$ 知三个根为 $a_1,a_2,a_4$。它们由 $a_{2j}=a_j^2-2$ 循环相连，故 $\Q(a_1)$ 已是分裂域，指定 $a_1$ 的像就决定了全部根的像。
+
+\ReviewSection{正规扩张与正规闭包}
+代数扩张 $K/F$ 称为\textbf{正规扩张}，若每个在 $K$ 中有根的 $F$-不可约多项式都在 $K$ 中完全分裂。对\textbf{有限}扩张，这等价于 $K$ 是某个非常数 $f\in F[X]$ 的分裂域：
+\begin{itemize}
+  \item 正向取一组非空的有限生成元 $K=F(\alpha_1,\ldots,\alpha_r)$，令 $f=\prod_i m_{\alpha_i,F}$，各因子全在 $K$ 中分裂且根已包含全部生成元；
+  \item 反向设 $K$ 为 $f$ 的分裂域，对有根 $\alpha\in K$ 的不可约 $p\in F[X]$，在 $K$ 上取 $p$ 的分裂域 $L$（即 $fp$ 在 $F$ 上的分裂域）；对 $p$ 在 $L$ 中任意根 $\beta$，因 $L$ 在 $F(\alpha)$ 和 $F(\beta)$ 上都是 $fp$ 的分裂域，换根同构 $F(\alpha)\xrightarrow{\sim}F(\beta)$ 可延拓为 $L$ 的 $F$-自同构 $\sigma$，因 $\sigma$ 必保分裂子域 $K$，故 $\beta=\sigma(\alpha)\in K$。
+\end{itemize}
+若只知道 $K=F(\alpha_1,\ldots,\alpha_r)$ 是有限扩张，仍可取上述乘积 $f=\prod_i m_{\alpha_i,F}$。它在 $K$ 上的分裂域 $L$，便是有限扩张 $K/F$ 的\textbf{正规闭包}（包含 $K$ 的极小 $F$-正规扩张，在固定 $K$ 的同构意义下唯一）。这是因为任何包含 $K$ 的正规扩张都必须补齐每个生成元的全部共轭根。若 $F=\Q$ 且 $K$ 来自逐次开实平方根，在前一步的正规闭包上添齐被开方数全部共轭根的平方根，便得到只增加若干次二次扩张的分裂域。正规闭包嵌入其中，故次数仍为 $2$ 的幂。
+
+沿域塔 $F\subseteq E\subseteq K$，若 $K/F$ 正规，由 $m_{\alpha,E}\mid m_{\alpha,F}$ 知 $K/E$ 正规（不限次数），但下层 $E/F$ 未必正规（如 $\Q\subset\Q(\sqrt[3]{2})\subset\Q(\sqrt[3]{2},\zeta_3)$）。正规性也不传递：$\Q\subset\Q(\sqrt 2)\subset\Q(\sqrt[4]{2})$ 两步皆二次正规，顶层却漏掉 $X^4-2$ 的非实根而在 $\Q$ 上不正规。同一环境域中，两个 $F$-正规扩张的交与合成域仍在 $F$ 上正规。交中元素的共轭根同时落在两域内；合成域中每个元素只用到两域的有限多个元素，故落在这些元素极小多项式之积的分裂域中，而该分裂域仍在合成域内。
+
+\Needspace{7\baselineskip}
+
+\ReviewSection{正特征下的重根与完全域}
+在特征 $p>0$ 的域 $F$ 上，二项展开中间系数被 $p$ 整除，故 \textbf{Frobenius 自同态} $\sigma_F(a)=a^p$ 是单射域同态，像记作 $F^p$。称域 $F$ 为\textbf{完全域}，若 $\charac F=0$ 或 $\charac F=p>0$ 且 $F^p=F$。一切有限域因单射必满而完全。$\F_p(t)$ 中 $t$ 无 $p$ 次根（非零有理函数取 $p$ 次幂后，分子与分母中因子 $t$ 的指数差必为 $p$ 的倍数，$t$ 本身的指数差却为 $1$），故不完全。对素元 $t$ 用 Eisenstein 判别知 $X^p-t$ 不可约。它在分裂域中等于 $(X-u)^p$（$u^p=t$），扩张 $\F_p(u)/\F_p(t)$ 虽为 $p$ 次正规扩张却仅有恒等自同构；取并 $P=\bigcup_{n\ge 0}\F_p(t^{1/p^n})$，每层元素到下一层都可开 $p$ 次根，又因根唯一，同一大域内任何含原域的完全子域都须含各层，故 $P$ 是其完全闭包。
+
+\Needspace{11\baselineskip}
+
+\ReviewSubsection{用两座域塔比较 Frobenius 的像。} 设 $E/F$ 为有限扩张（$n=[E:F]$）且 $\charac F=p>0$。Frobenius 同构给出 $[E^p:F^p]=[E:F]=n$；沿 $F^p\subseteq E^p\subseteq E$ 与 $F^p\subseteq F\subseteq E$ 两次计算 $[E:F^p]$ 得 $[E:E^p]\,n=n[F:F^p]$，因 $n$ 是有限正整数，有限次数时可约去它，无限基数乘以它仍为原基数，故 $[E:E^p]=[F:F^p]$。因此\textbf{有限扩张中 $E$ 完全当且仅当 $F$ 完全}。
+
+若 $F$ 完全且 $K/F$ 代数（允许无限次），对每个 $\alpha\in K$ 施有限结论于 $F(\alpha)/F$ 可知 $K$ 完全；反方向在无限代数扩张中则可能失效（如完全域 $P=\bigcup\F_p(t^{1/p^n})$ 的子域 $\F_p(t)$ 不完全）。
+
+\ReviewSubsection{用 Frobenius 求分圆域的次数。}
+借助特征 $\ell$ 下的 Frobenius 恒等式，无需分圆多项式的全部理论也能直接证得 $[\Q(\zeta_n):\Q]=\varphi(n)$（详见本回选读二，§11.6 还将给出分圆多项式版本）。
+
+\ReviewSubsection{同一分裂域里的自同构与重根。}
+在 $\F_2$ 上，$X^6-1$ 的分裂域有多少元素、几个 $\F_2$-自同构？基域完全为何仍有重根？在特征 $2$ 下，$X^6-1=(X-1)^2(X^2+X+1)^2$。给二次不可约式添入一根 $v$，另一根 $v+1=v^2$ 就已经在域内。因此分裂域 $\F_2(v)$ 有 $4$ 个元素，两个自同构分别是恒等映射和 $a\mapsto a^2$。完全性只保证每个不可约因子本身没有重根。这里出现重根，是因为每个因子都用到了两次。
+\end{chapterreview}
+
+\Needspace{14\baselineskip}
+\begin{furtherreading}
+冯荣权等《代数学（三）》§6.2（印刷页 239--240）的例 6.2.1、定理 6.2.1 分别讨论添一个根与添齐全部根。习题 6.2 第 4、7、10、11 题（印刷页 247--248）可依次练习阶乘整除、扩大基域后的因子次数、循环三次扩张与 $X^p-2$ 的分裂域。
+
+Dummit--Foote，§13.6（印刷页 554--555，定理 41 与推论 42）从分圆多项式出发作模素数约化。对照本回选读二，注意模 $\ell$ 约化后对 $X^n-1$ 作平移 $X=\eta+Y$：因 $\ell\nmid n$ 且 $\eta^n=1$，一次项系数 $n\eta^{n-1}$ 非零，故 $\eta$ 不可能是重根。
+
+肖梁讲义，§§15.1--15.2（印刷页 101--103）对读分裂域构造与同构延拓，§15.3 定理 15.3.2、引理 15.3.6（印刷页 103--104）对读正规性与正规闭包。习题 15.3.4（印刷页 104）要求去掉推论 15.3.3 的有限性假设，证明 $K/F$ 正规仍推出 $K/E$ 正规。§15.4 命题 15.4.3（印刷页 106）对读 Frobenius 与完全性。Dummit--Foote，§13.5（印刷页 547--549）以形式导数衔接 §10.1。
+\end{furtherreading}

@@ -1,0 +1,672 @@
+\chapter{弧长变分引出测地线\quad 指数映射辨明最短路}
+
+赤道上相隔 $90^\circ$ 的两座城市之间，沿着赤道往东、往西绕行都是测地线，但显然只有较短的那段弧才是最短路。这就引出一个直击本质的问题：测地线究竟在多大范围内真正承担“最短路径”的角色？弧长的一阶变分说明最短路必是测地线，1854 年，Riemann 在哥廷根那场著名的就职演讲《论作为几何学基础的假设》中，正是沿着 Gauss 的内蕴思想再进一步，借测地法坐标把曲率与度量彻底摆脱外围欧氏空间的束缚，开创了高维黎曼几何。本回先通过指数映射与 Gauss 引理证明每条测地线在充分短的段落内确实局部最短；最后再用沿测地线铺开的 Fermi 坐标，精确量出邻近点到基线的局部距离。
+
+\section{固定端点曲线族与弧长的一阶变分}\label{sec:l19-first-variation}
+
+在平面上，匀速直线运动的速度不变，直线段也是两点间的最短路。§8.4 已经把前一个条件改写为曲面上的 $(\gamma'')^\top=0$。现在从后一个条件入手。假设连接 $p,q$ 的光滑正则曲线 $\gamma$ 已经最短，把它的一小段往左或往右推，长度都不能减小。这对曲线的加速度有什么要求？
+
+固定端点时，沿弧移动参数点只改变参数化，弧长不变。因此在一阶变分中，变分速度的切向分量应当消失。下面看它怎样化成端点项。
+
+将待考察的曲线按弧长参数化为 $\gamma:[0,\ell]\to\Sigma$，选取一族经过 $\gamma$ 的曲面光滑曲线 $\Gamma:[0,\ell]\times(-\varepsilon,\varepsilon)\to\Sigma$，满足
+\[
+ \Gamma(s,0)=\gamma(s),\qquad \Gamma(0,t)=p,\quad \Gamma(\ell,t)=q
+ \qquad (|t|<\varepsilon).
+\]
+固定 $t$ 让 $s$ 变化，得到一条竞争曲线。反过来，固定 $s$ 让 $t$ 变化，便能看出曲线上这个参数点怎样移动。它的初速度
+$X(s)=\partial_t\Gamma(s,0)\in T_{\gamma(s)}\Sigma$
+称为沿 $\gamma$ 的\textbf{变分向量场}。两端始终固定，故 $X(0)=X(\ell)=0$。这里的 $s$ 只在中心曲线 $t=0$ 上要求是弧长参数。
+
+\textbf{固定参数区间，长度还可以变吗？}\enspace 可以。固定参数区间只规定起止时刻。譬如对正则曲线 $c:[0,1]\to\Sigma$，长度是曲线空间上的泛函，局部坐标下有
+\[
+ \mathcal L[c]=\int_0^1 |c'(u)|\,du
+   =\int_0^1\sqrt{g_{ij}(x(u))\,\dot x^i(u)\dot x^j(u)}\,du .
+\]
+跨越坐标图时分段积分即可。被积函数是长度泛函的 Lagrange 量，积分值与所选坐标无关，保向重参数化也不改变长度。让 $\gamma$ 在 $[0,1]$ 上匀速走完，速率为 $\ell$。把公共参数区间改为 $[0,\ell]$，便能让中心曲线的速率等于 $1$，族中其余曲线仍可以各自的速率行进。若要求每条曲线都以单位速率走完 $[0,\ell]$，长度就都等于 $\ell$ 了。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.93]
+  \draw[gray] (0,0) .. controls (1.0,-.75) and (3.05,-.50) .. (4,0);
+  \draw[gray] (0,0) .. controls (1.0,1.25) and (3.05,1.03) .. (4,0);
+  \draw[thick,accentblue] (0,0) .. controls (1,.36) and (3.05,.36) .. (4,0);
+  \draw[->,qabar] (.9,.20) -- (1.02,.60);
+  \draw[->,qabar] (2,.27) -- (2.08,.84);
+  \draw[->,qabar] (3.08,.20) -- (3.14,.58);
+  \fill (0,0) circle(1.6pt) node[left] {$p$};
+  \fill (4,0) circle(1.6pt) node[right] {$q$};
+  \node[accentblue] at (2.04,-.06) {$\gamma=\Gamma(\cdot,0)$};
+  \node[gray,font=\small] at (2.04,1.15) {$\Gamma(\cdot,t)$};
+  \node[anchor=west] at (4.65,.42) {$X(s)=\partial_t\Gamma(s,0)$};
+  \node[anchor=west] at (4.65,-.09) {$X(0)=X(\ell)=0$};
+\end{tikzpicture}
+\end{center}
+比较两点间的路径时，两端都是固定的。稍后要研究从一点出发、终点沿圆周滑动的测地线，所以先把端点也允许移动，看看它们对长度有何贡献。
+\begin{courseboard}
+\begin{theorem}[弧长的一阶变分]\label{thm:first-variation}
+设 $\gamma:[0,\ell]\to\Sigma$ 为曲面上的光滑单位速曲线，$\Gamma:[0,\ell]\times(-\varepsilon,\varepsilon)\to\Sigma$ 为穿过 $\gamma$ 的任一光滑变分（两端暂不要求固定），记变分向量场 $X(s)=\partial_t\Gamma(s,0)$、弧长函数 $L(t)=\int_0^\ell|\partial_s\Gamma(s,t)|\,ds$。则有\textbf{弧长第一变分公式}：
+\begin{equation}\label{eq:first-variation}
+  L'(0)=\bigl[\langle\gamma'(s),X(s)\rangle\bigr]_0^\ell
+        -\int_0^\ell\langle(\gamma''(s))^\top,X(s)\rangle\,ds .
+\end{equation}
+特别地，对一切固定端点的光滑变分均有
+\[
+  L'(0)=-\int_0^\ell\langle(\gamma''(s))^\top,X(s)\rangle\,ds .
+\]
+因此，对所有固定端点的光滑变分皆有 $L'(0)=0$，当且仅当 $\gamma$ 是测地线。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}在积分号下对弧长求导，交换混合偏导，再分部积分把 $X$ 上的导数转给 $\gamma'$。端点项单独保留，积分中因 $X$ 切于曲面，只剩 $A=(\gamma'')^\top$ 和 $X$ 的内积。固定两端后，若 $A$ 在某段上非零，就在该段取非负、非零的光滑截断函数 $\eta$，在坐标片内实现 $X=\eta A$ 的变分，得到 $L'(0)<0$，与驻值矛盾。
+
+由于 $|\partial_s\Gamma(s,0)|=|\gamma'(s)|\equiv 1$ 且 $[0,\ell]$ 紧致，缩小 $\varepsilon>0$ 后在 $[0,\ell]\times(-\varepsilon,\varepsilon)$ 上恒有 $|\partial_s\Gamma(s,t)|>0$。因而被积函数 $|\partial_s\Gamma|$ 光滑，可在积分号下对 $t$ 求导。对变动向量 $Y(t)$ 的模长求导，将其写成 $|Y|=\langle Y,Y\rangle^{1/2}$，由链式法则得 $\partial_t|Y|=\langle Y,\partial_t Y\rangle/|Y|$。在 $t=0$ 处计算时分母恰好等于 $1$；再交换混合偏导 $\partial_t\partial_s\Gamma=\partial_s\partial_t\Gamma$，于 $\R^3$ 中作一次分部积分，得
+\begin{align*}
+ L'(0)&=\int_0^\ell
+    \langle\gamma'(s),\,\partial_s\partial_t\Gamma(s,0)\rangle\,ds\\
+ &=\bigl[\langle\gamma'(s),X(s)\rangle\bigr]_0^\ell
+   -\int_0^\ell\langle\gamma''(s),X(s)\rangle\,ds .
+\end{align*}
+分部积分把 $X$ 上的导数转给了 $\gamma'$，于是被积式只含 $X$ 的值。端点如何移动则由单独一项记录。高维变分中把全导数换成散度、再用散度定理，也是同样的思路。这里 $t\mapsto\Gamma(s,t)$ 始终留在曲面上，因而 $X(s)$ 切于曲面，只能测出 $\gamma''(s)$ 的切向分量。这就得到 \eqref{eq:first-variation}。若中心曲线采用一般正则参数 $u$，求导时保留分母 $|\partial_u\Gamma(u,0)|$，与分子中的速度合成单位切向量，再换回弧长即得同一公式。
+
+固定两端时，$X(0)=X(\ell)=0$ 使边界项消失。若 $\gamma$ 是测地线，积分项也为零，故任一定端变分都满足 $L'(0)=0$。
+
+反过来，设对一切固定端点的光滑变分均有 $L'(0)=0$，我们用反证法证明 $A(s):=(\gamma''(s))^\top$ 处处为零。倘若 $A$ 在某一点非零，由连续性可在开区间 $(0,\ell)$ 内找到闭子区间 $[a,b]$，使得 $A$ 在 $[a,b]$ 上处处非零且曲线段 $\gamma([a,b])$ 完整落入一幅局部参数图 $r:U\to\Sigma$ 中。取紧支于 $(a,b)$ 内的非负光滑截断函数 $\eta\not\equiv 0$，构造测试切向量场 $X(s)=\eta(s)A(s)$。若在空间中直接写 $\gamma+tX$，虽然初速度正确，离开 $t=0$ 却未必还在曲面上。为此先在参数平面内作直线移动，再用 $r$ 送回曲面。在 $[a,b]$ 上记 $\gamma(s)=r(x(s))$ 并把切向量写成 $X(s)=dr_{x(s)}w(s)$，则 $w:[a,b]\to\R^2$ 光滑且在 $a,b$ 附近恒为零。因为紧集 $\{x(s):s\in[a,b]\}$ 落在开集 $U\subset\R^2$ 内部，它到 $\partial U$ 有正距离，取一个小于这个距离的正数 $d$，再取 $M=\max_{[a,b]}|w|$。只要 $|t|<d/(1+M)$，所有参数点的位移都小于 $d$，故恒有 $x(s)+tw(s)\in U$。于是令
+\[
+  \Gamma(s,t)=
+  \begin{cases}
+    r\bigl(x(s)+tw(s)\bigr), & s\in[a,b],\\
+    \gamma(s), & s\in[0,\ell]\setminus[a,b].
+  \end{cases}
+\]
+由于 $w$ 在 $a,b$ 附近恒为零，两段在接头处光滑衔接且两端点严格固定。将该变分代入第一变分公式即得
+\[
+  L'(0)=-\int_a^b\eta(s)\,|A(s)|^2\,ds<0,
+\]
+这与驻值条件矛盾，故 $A\equiv0$。这里选择 $X=\eta A$ 的好处是内积变成非负的平方，邻近各点的贡献不会抵消。类似地，在有限区间上，设 $1<p<\infty$ 且 $\frac1p+\frac1q=1$。若实函数 $f\in L^p$ 对一切 $g\in L^q$ 满足 $\int fg=0$，取 $g=\sgn(f)|f|^{p-1}\in L^q$ 便得 $\int |f|^p=0$，所以 $f=0$ 几乎处处。这里的 $A$ 连续，用光滑截断函数还能得到逐点结论。
+\end{proof}
+
+\textbf{任意沿曲线的切向量场怎样实现为变分：}上述逆向证明只用到了局部支撑的测试场。事实上，对沿 $\gamma$ 任给的\emph{全局}光滑切向量场 $X(s)$（满足 $X(0)=X(\ell)=0$），也可以一次性将它实现为整个区间上的光滑变分。将每个 $X(s)$ 视为 $\R^3$ 中的常向量，取其到曲面在任意点 $z\in\Sigma$ 切平面 $T_z\Sigma$ 的正交投影
+\[
+  P_z X(s)=X(s)-\langle X(s),n(z)\rangle\,n(z)
+\]
+（该式与法向 $n(z)$ 的正负号选择无关，故在 $\Sigma$ 上处处光滑）。对每个 $s\in[0,\ell]$ 在曲面上求解自治初值问题
+\[
+   \partial_t\Gamma(s,t)=P_{\Gamma(s,t)}X(s),\qquad
+   \Gamma(s,0)=\gamma(s).
+\]
+右端是光滑切向量场且光滑依赖参数 $s$，由常微分方程解对初值与参数的光滑依赖及 $[0,\ell]$ 的紧性，存在公共的小区间 $(-\varepsilon,\varepsilon)$ 使解 $\Gamma(s,t)$ 处处定义光滑。两端处 $X(0)=X(\ell)=0$，故右端恒为零，端点始终不动；在 $t=0$ 处 $P_{\gamma(s)}X(s)=X(s)$ 恰好还原指定初速度。即使曲线自身有交点，对应不同 $s$ 的扰动也能互不干扰地独立展开。（待下一节建立指数映射后，这一构造还可不借助外围 $\R^3$ 直接写成纯内蕴的 $\Gamma(s,t)=\exp_{\gamma(s)}(tX(s))$。）
+
+\textbf{只检查一族相邻曲线够吗？}\enspace 即使曲线族确实在动，也可能只沿着 $\gamma$ 的切向挪动参数点。譬如取非零光滑函数 $\psi$，令 $\psi(0)=\psi(\ell)=0$。当 $|t|$ 足够小时，$s\mapsto s+t\psi(s)$ 严格递增。取 $\Gamma(s,t)=\gamma(s+t\psi(s))$，每条曲线的长度都相同，无论 $\gamma$ 是否为测地线。这时 $X=\psi\gamma'$ 恰好与 $A$ 正交。若取 $\psi=0$，就退化为平凡变分。只要不局限于切向重参数化、允许沿法向的局部定端变分，就可以在 $A$ 非零处选择沿 $A$ 方向的扰动，检测出曲线能否一阶变短。
+
+因此，光滑正则最短路按弧长参数化后必为测地线。反过来，弧长的\textbf{驻值}能保证多少？半径为 $R$ 的球面上，扫过圆心角介于 $\pi$ 与 $2\pi$ 之间的大圆优弧处处满足测地线方程，但连接同一对端点的劣弧更短。
+
+甚至很小的扰动也可能使长度减小。若允许闭曲线的基点移动，把赤道上每一点沿经线移至纬度 $t$，所得纬圈的周长为 $L(t)=2\pi R\cos t$。虽然 $L'(0)=0$，两侧邻近的纬圈却都比赤道短。这里每条变分曲线都首尾相接，故 $X(0)=X(\ell)$。中心曲线又是光滑闭合的赤道，故 $\gamma'(0)=\gamma'(\ell)$。这两个条件一起保证式 \eqref{eq:first-variation} 的边界项相消。若闭曲线在接头处有角点，两端的切向量就可能不同。
+
+\textbf{固定赤道上的一点，仍能缩短整圈吗？}\enspace 若要求变分始终经过赤道上的某固定基点 $p=(R,0,0)$，平移至纬圈就不再被允许，但整条赤道依然不是极小闭曲线。保持平面过 $p$，将赤道平面 $z=0$ 绕其在 $p$ 处的切线 $\{x=R,z=0\}$ 转动一个小角 $t$，得到倾斜平面 $(x-R)\sin t+z\cos t=0$。该平面到球心的距离恰为 $R|\sin t|$，它与半径 $R$ 球面的交线是过 $p$、半径为 $R\cos t$ 的小圆，周长仍为 $L(t)=2\pi R\cos t<2\pi R$（$0<|t|<\pi/2$）。可见，无论是否固定基点，球面赤道都只是弧长泛函的驻点而非极小点。
+
+一阶变分从已经存在的光滑最短路推出方程，未用到曲面完备性。若给定两点，最短路是否存在又是另一个问题。Hopf--Rinow 定理保证，连通且测地完备的 Riemann 曲面上，任意两点都可由最短测地线连接。
+
+\textbf{长度下确界能否取到：}在穿孔平面 $\R^2\setminus\{0\}$ 中连接 $(-1,0)$ 和 $(1,0)$。把线段中穿过原点的一段换成半径 $\varepsilon$ 的半圆，长度为 $2+(\pi-2)\varepsilon$。下确界为 $2$，但达到它的曲线必须沿直线段前进，必经过原点。另一方面，欧氏开圆盘也不完备，却因凸性而处处有最短线段。可见完备性是上述存在性的充分条件。
+
+回到测地线本身。即使没有整体完备性，也可以在给定的一点附近证明短测地弧最短。为此先把从这点出发的所有短测地弧一起写出来。
+
+\section{指数映射与测地法坐标}\label{sec:l19-exponential}
+
+在平面上，从 $p$ 以速度 $v$ 直走一个单位时间，落点是 $p+v$。曲面上的 $p+v$ 却往往落在曲面之外。要让终点仍在曲面上，就从 $p$ 出发，沿初速度为 $v\in T_p\Sigma$ 的测地线 $\gamma_v$ 走一个单位时间，用 $\gamma_v(1)$ 代替 $p+v$。
+
+在单位球上取北极 $p=(0,0,1)$ 与初速度 $v=(\pi/2,0,0)$：不必硬算，沿经线走过弧长 $\pi/2$ 自然停在赤道 $(1,0,0)$（与 §8.4 的球面公式吻合）；把 $v$ 加倍便抵达南极，此时无论怎么旋转出发方向，只要长度仍为 $\pi$，终点都重合在南极——可见用初速度给终点编号，首先只能指望在起点附近不重号。
+
+若从落点能光滑地反求初速度，就可用初速度的两个分量作局部坐标。
+
+先观察初速度的齐次缩放规律。对任意常数 $c\in\R$，在定义区间允许的范围内，曲线 $t\mapsto\gamma_v(ct)$ 代入测地线方程 \eqref{eq:geodesic-ode} 时，二阶导数与速度二次项各自同乘 $c^2$，因而依然是测地线；它在 $t=0$ 处经过 $p$ 且初速度为 $cv$，由解的唯一性有
+\[
+  \gamma_{cv}(t)=\gamma_v(ct).
+\]
+由此可见，把起步速度减半，走原来两倍的时间，终点不变。所以我们可以把行走时间固定为 $1$，只让初速度 $v$ 变化。可是常微分方程的局部存在定理只保证能走一小段时间。怎样保证能走到时刻 $1$？
+
+定义指数映射需要走到 $t=1$，局部存在定理却可能只给出很短的时间。缩放律让我们用较大的初速走较短的时间，到达同一个终点。零初速对应常值解 $\gamma_0(t)\equiv p$。由解对初值的光滑依赖，存在 $\eta>0$ 和 $\tau_0>0$，使得对一切 $|w|<\eta$，测地线 $\gamma_w(t)$ 都定义在 $(-\tau_0,\tau_0)$ 上，且 $(w,t)\mapsto\gamma_w(t)$ 光滑。令 $c=\tau_0/2$，取 $\delta=c\eta$。任取 $|v|<\delta$，则 $|v/c|<\eta$。当 $|t|<2$ 时，$|ct|<\tau_0$，所以 $\gamma_{v/c}(ct)$ 有定义。用缩放律就把 $\gamma_v$ 定义到了 $(-2,2)$，特别有
+\[
+  v\longmapsto\gamma_v(1)=\gamma_{v/c}(c)
+\]
+在 $B_\delta(0)$ 上光滑。这里直接让初速度向量 $v$ 变化，因而光滑性包括 $v=0$ 的情形。若只考察单位方向与行走时间，时间为零时所有方向都对应同一个点，不能由这种极坐标表示直接推出原点处的光滑性。
+
+\begin{courseconcept}
+\begin{definition}[指数映射]
+在使上述解存在至时间 $1$ 的开球 $B_\delta(0)\subset T_p\Sigma$ 上，定义点 $p$ 处的\textbf{指数映射}（exponential map）$\exp_p:B_\delta(0)\to\Sigma$，将初速度 $v$ 映到相应测地线在时间 $1$ 的位置：
+\[
+ \exp_p(v)=\gamma_v(1),\qquad
+ \exp_p(0)=p,\qquad \exp_p(tv)=\gamma_v(t).
+\]
+最后一式在相应解存在且两端均有定义时成立。特别地，若 $|v|=1$，从 $p$ 沿单位方向 $v$ 走过弧长 $t\ge 0$，抵达的点正是 $\exp_p(tv)$。
+\end{definition}
+\end{courseconcept}
+
+矩阵李群提供了理解“指数”这个名称的例子。若群上取双不变 Riemann 度量，过单位元、初速度为李代数元素 $A$ 的测地线就是单参数群 $t\mapsto e^{tA}$。在时间 $1$ 取值便得到矩阵指数 $e^A$。对于三维旋转群 $\mathrm{SO}(3)$，这些 $A$ 恰为实反对称矩阵。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.88]
+  \draw[gray] (0,0) circle(1.2);
+  \draw[->,gray] (-1.35,0)--(1.52,0);
+  \draw[->,gray] (0,-1.28)--(0,1.37);
+  \draw[thick,accentblue,->] (0,0)--(.82,.62) node[above right] {$tv$};
+  \fill (0,0) circle(1.6pt) node[below left] {$0$};
+  \node at (0,-1.65) {$B_\delta(0)\subset T_p\Sigma$};
+  \draw[->] (1.92,.05)--(3.48,.05) node[midway,above] {$\exp_p$};
+  \draw[gray] (3.75,-.82) .. controls (4.55,-.35) and (5.34,-.86) .. (6.50,-.58)
+         -- (7.22,1.02) .. controls (6.18,.98) and (5.48,1.24) .. (4.52,.84) -- cycle;
+  \draw[thick,accentblue] (4.45,-.40) .. controls (4.89,.04) and (5.40,.38) .. (6.24,.30);
+  \draw[->,qabar] (4.45,-.40)--(5.04,.20) node[above left] {$v$};
+  \fill (4.45,-.40) circle(1.6pt) node[below=2pt] {$p$};
+  \fill (6.24,.30) circle(1.6pt) node[above=2pt] {$\gamma_v(t)$};
+  \node at (5.50,-1.65) {$\exp_p(B_\delta(0))\subset\Sigma$};
+\end{tikzpicture}
+\end{center}
+
+在指数映射下，切平面中穿过原点的每条射线都直接描出曲面上从 $p$ 出发的一条测地线。如果曲面测地完备，每条测地线都能向两端无限延拓，$\exp_p$ 便定义在整个切平面 $T_p\Sigma$ 上；若曲面同时连通，Hopf--Rinow 定理保证任一点均可由最短测地线从 $p$ 到达，故 $\exp_p$ 是满射。不过全局单射性通常并不成立：在球面上，从北极沿任意方向走出弧长 $\pi R$ 都会汇聚到同一个南极对跖点。那么，在原点充分小的邻域内，$\exp_p$ 能否成为一张合格的局部坐标图？答案藏在它在原点处的微分之中。
+
+\begin{courseboard}
+\begin{theorem}[指数映射在原点附近为微分同胚]
+在自然的线性同构 $T_0(T_p\Sigma)\simeq T_p\Sigma$ 下，$(d\exp_p)_0=\Id_{T_p\Sigma}$。因此存在 $\delta>0$，使得 $\exp_p$ 将开球 $B_\delta(0)$ 微分同胚地映到 $p$ 的开邻域 $U=\exp_p(B_\delta(0))\subset\Sigma$ 上。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}要用逆函数定理，只需算出 $\exp_p$ 在零向量处的微分。沿直线 $t\mapsto tv$ 来算，本节开头的测地线缩放关系恰好把像曲线写成初速度为 $v$ 的测地线。
+
+任取 $v\in T_p\Sigma$，有
+\[
+ (d\exp_p)_0(v)=\left.\frac{d}{dt}\right|_{t=0}\exp_p(tv)
+     =\left.\frac{d}{dt}\right|_{t=0}\gamma_v(t)=\gamma_v'(0)=v .
+\]
+输入的 $v$ 是 $T_0(T_p\Sigma)$ 中的向量，输出的 $v$ 属于 $T_p\Sigma$。把向量空间在原点的切空间与它自身自然认同，刚才的计算就说明 $(d\exp_p)_0$ 是恒等映射。由逆函数定理，缩小 $\delta>0$ 即得所需的微分同胚。
+\end{proof}
+
+当 $\exp_p:B_\delta(0)\to U$ 为微分同胚时，称 $U$ 为 $p$ 的一个\textbf{法邻域}（normal neighborhood）。从 $p$ 到任意 $q\in U$，恰有一条初速度在 $B_\delta(0)$ 中、于时刻 $1$ 到达 $q$ 的测地线。下一节将证明它在整个曲面上也是最短的。
+
+这里的唯一性限制了初速度，并且固定了中心。以球面北极为中心，设球半径为 $R$，把§8.4 大圆的显式解写成
+\[
+ \exp_p(sv)=p\cos(s/R)+Rv\sin(s/R),\qquad |v|=1.
+\]
+当 $0<s<\pi R$ 时，右侧和 $p$ 的内积决定 $s$，再用垂直于 $p$ 的分量除以 $R\sin(s/R)$ 就能光滑地恢复 $v$。中心处已由逆函数定理处理，所以可取去掉南极的整张球面为法邻域。从北极到一个非极点，除了短经线弧，还有绕过南极的长经线弧。若改取赤道上一对对跖点为端点，赤道的两个半圆都留在这个法邻域内，而且都达到 §2.3 角距估计给出的下界 $\pi R$。所以这两点之间的最短弧并不唯一。若要求邻域内\emph{任意两点}之间都有唯一一条完全留在其中的最短测地段，就得到更强的\textbf{测地凸邻域}（geodesically convex neighborhood）条件。
+
+在切平面 $T_p\Sigma$ 中任选一组标准正交基 $\{e_1,e_2\}$，对法邻域内任意一点 $q\in U$，唯一地展开
+\[
+   \exp_p^{-1}(q)=x^1e_1+x^2e_2 .
+\]
+由此给出的局部坐标 $(x^1,x^2)$ 称为以 $p$ 为中心的\textbf{测地法坐标}（geodesic normal coordinates，简称\textbf{法坐标}）。中心 $p$ 的坐标为 $(0,0)$；若初速度为 $v=a^1e_1+a^2e_2$，则径向测地线 $\gamma_v(t)=\exp_p(tv)$ 在法坐标中的坐标表示正是过原点的直线 $(ta^1,ta^2)$。这是因为法坐标直接用从 $p$ 出发的初速度给终点编号。把速度乘以 $t$，坐标就随之乘以 $t$。曲面上的这条弧在三维空间中仍可弯曲，换成不经过 $p$ 的测地线，坐标图中的轨迹也未必是直线。
+
+\subsection{法坐标中心的第一基本形式}
+
+固定 $T_p\Sigma$ 的标准正交基 $\{e_1,e_2\}$，将法坐标参数化写作 $X(x^1,x^2)=\exp_p(x^1e_1+x^2e_2)$。从中心出发的测地线都变成了坐标直线。这对第一基本形式有什么约束？把这些直线代回测地线方程，就能同时确定中心的度量及其一阶导数。
+
+\begin{courseboard}
+\begin{proposition}[法坐标在中心处的一阶性质]\label{prop:normal-coord}
+在以 $p$ 为中心的测地法坐标 $X(x^1,x^2)=\exp_p(x^1e_1+x^2e_2)$ 下，记 $g_{ij}=\langle X_i,X_j\rangle$，则中心处满足
+\[
+ g_{ij}(0)=\delta_{ij},\qquad
+ \Gamma^k_{ij}(0)=0,\qquad \partial_k g_{ij}(0)=0 \qquad (i,j,k\in\{1,2\}).
+\]
+因而当 $x\to0$ 时有 $g_{ij}(x)=\delta_{ij}+O(|x|^2)$，其中 $|x|=\sqrt{(x^1)^2+(x^2)^2}$ 为切向量的长度。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}中心处度量 $g_{ij}(0)=\delta_{ij}$ 直接由 $(d\exp_p)_0=\Id$ 给出；再利用所有径向测地线在法坐标中都是直线，把直线代入测地线方程得到 $\Gamma^k_{ij}(0)=0$，结合度量相容性推出所有一阶偏导 $\partial_k g_{ij}(0)=0$，最后作二阶 Taylor 展开即得 $g_{ij}(x)=\delta_{ij}+O(|x|^2)$。
+
+因为 $(d\exp_p)_0=\Id$，坐标切基在中心处就是 $X_i(0)=(d\exp_p)_0(e_i)=e_i$，从而 $g_{ij}(0)=\langle e_i,e_j\rangle=\delta_{ij}$。
+
+为了求中心处的 Christoffel 符号，充分利用所有径向测地线在法坐标中都是直线的特点。任取 $v=v^1e_1+v^2e_2\in T_p\Sigma$，径向测地线 $\gamma_v(t)$ 的坐标为 $x^i(t)=tv^i$，其二阶导数恒为零。将其代入测地线方程 \eqref{eq:geodesic-ode} 并在 $t=0$ 处取值，立刻得到对一切 $(v^1,v^2)\in\R^2$ 均成立的二次恒等式：
+\[
+ \Gamma^k_{11}(0)(v^1)^2+2\Gamma^k_{12}(0)v^1v^2
+       +\Gamma^k_{22}(0)(v^2)^2=0\qquad(k=1,2),
+\]
+其中交叉项用到了无挠对称性 $\Gamma^k_{12}=\Gamma^k_{21}$。依次取 $(v^1,v^2)=(1,0)$ 与 $(0,1)$ 立得 $\Gamma^k_{11}(0)=\Gamma^k_{22}(0)=0$，再取 $(1,1)$ 得 $2\Gamma^k_{12}(0)=0$，于是全部八个 $\Gamma^k_{ij}(0)$ 均为零。
+
+最后对 $g_{ij}=\langle X_i,X_j\rangle$ 求偏导，由 Gauss 公式 $X_{ki}=\Gamma^a_{ki}X_a+b_{ki}n$ 且法向与切基正交，得到度量相容恒等式
+\[
+ \partial_k g_{ij}=\Gamma^a_{ki}g_{aj}+\Gamma^a_{kj}g_{ia}.
+\]
+在原点代入 $\Gamma^a_{ki}(0)=0$ 即证 $\partial_k g_{ij}(0)=0$（反之，由 Christoffel 符号公式亦知在任意点 $\Gamma^k_{ij}=0$ 与 $\partial_k g_{ij}=0$ 彼此等价）。对光滑函数 $g_{ij}(x)$ 在 $0$ 处作 Taylor 展开，零阶项为 $\delta_{ij}$、一阶项全为零，余项即为 $O(|x|^2)$。
+\end{proof}
+
+为什么只在中心能这样推理？在 $p$ 处，每个方向都是某条径线的初方向。在另一点 $q\ne p$ 处，只剩一个径向可供代入，无法由此断言 $\Gamma^k_{ij}(q)$ 全为零。若整片邻域内所有 $\partial_k g_{ij}$ 都为零，则度量是常矩阵，曲率也处处为零。
+
+这也解释了\textbf{为什么度量的一阶数据不足以确定曲率}。在球面、平面和马鞍面上分别选一点建立法坐标，中心处看到的 $g_{ij}$ 和 $\partial_k g_{ij}$ 都是同一组数据 $\delta_{ij}$ 和 $0$。任何只依赖这些数据的坐标不变量，都不能区分三者。下一节将从测地圆的周长变化中看出度量的二阶项如何记录 $K(p)$。
+
+\section{测地极坐标、Gauss 引理与小圆径向最短性}
+
+为证从 $p$ 到附近的 $q$ 的径向测地段最短，希望用径向坐标的增量给任意连接曲线的长度作下界。
+
+这一步需要正交性。若两单位向量 $U,V$ 夹角为 $120^\circ$，则 $|U+\tfrac12V|^2=1+\tfrac14-\tfrac12=\tfrac34<1$。可见斜坐标下第一分量增加了 $1$，路程却可以小于 $1$。Gauss 引理将排除这种抵消。
+
+在法邻域 $U=\exp_p(B_\delta(0))$ 中取 $0<\ell<\delta$。切平面上以原点为心、半径为 $\ell$ 的圆周，经指数映射得到曲面上的\textbf{测地圆} $C_\ell=\exp_p(\partial B_\ell(0))$。这里 $\ell$ 暂指径向弧长，尚未证明它就是内蕴距离。指数映射一般会改变长度和夹角，但半径与圆周之间的直角保留了下来。
+
+\begin{courseboard}
+\begin{lemma}[Gauss 引理的径向形式]\label{lem:gauss}
+设 $U=\exp_p(B_\delta(0))$ 为 $p$ 的法邻域，$\{e_1,e_2\}$ 为 $T_p\Sigma$ 的标准正交基。对任意 $0<\ell<\delta$，令
+\[
+ v(\theta)=\cos\theta\,e_1+\sin\theta\,e_2,\qquad
+ X(s,\theta)=\exp_p\bigl(s v(\theta)\bigr)\qquad (s\in[0,\delta)).
+\]
+则每条径向单位速测地线在交点 $q=X(\ell,\theta)$ 处都与测地圆 $C_\ell$ 正交，即
+\[
+  \langle X_s(\ell,\theta),\,X_\theta(\ell,\theta)\rangle=0 .
+\]
+\end{lemma}
+\end{courseboard}
+
+\begin{center}
+\begin{tikzpicture}[scale=.9,>=Stealth]
+ \draw[gray] (0,0) circle(1.25);
+ \foreach \ang in {-25,28,77} {\draw[gray!70] (0,0)--(\ang:1.25);}
+ \draw[thick,accentblue,->] (0,0)--(28:1.25);
+ \fill (0,0) circle(1.5pt) node[below left]{$0$};
+ \node[below] at(0,-1.36){$T_p\Sigma$};
+ \draw[->] (1.7,0)--node[above]{$\exp_p$}(3.05,0);
+ \begin{scope}[shift={(5.20,0)}]
+  \draw[thick] (0,0) ellipse(1.64 and 1.13);
+  \draw[gray!70] (0,0) to[bend left=9] (-1.1,.84);
+  \draw[gray!70] (0,0) to[bend left=7] (1.07,-.85);
+  \draw[thick,accentblue,->] (0,0) .. controls (.55,.13) and (1.20,0) .. (1.64,0);
+  \draw[gray] (1.50,0)--(1.50,.14)--(1.64,.14);
+  \draw[thick,qabar,->] (1.64,0)--(1.64,.77) node[above]{$X_\theta$};
+  \fill (0,0) circle(1.6pt) node[below left]{$p$};
+  \fill (1.64,0) circle(1.6pt) node[below right]{$q$};
+  \node[above] at(-.2,1.10){$C_\ell$};
+  \node[below] at(0,-1.36){$\Sigma$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+要看径线与圆周的交角，可以让终点沿圆周移动。这正是 §9.1 的第一变分公式保留活动端点项的用处。
+
+\begin{proof}
+\textbf{思路：}改变初方向，保持每段径线的长度不变。这样弧长的导数为零，而第一变分中的积分项和起点项也都为零，剩下的终点项便给出正交性。
+
+对每个固定的 $\theta$，曲线 $s\mapsto X(s,\theta)$ 都是从 $p$ 出发的单位速测地线，满足 $|X_s(s,\theta)|\equiv 1$ 与 $(X_{ss})^\top\equiv 0$。于是从 $p$ 到 $X(\ell,\theta)$ 的径向弧长
+\[
+  L(\theta)=\int_0^\ell |X_s(s,\theta)|\,ds=\ell
+\]
+与角度 $\theta$ 无关。把 $\theta$ 视为变分参数、$X_\theta$ 视为变分向量场，对 $L(\theta)\equiv\ell$ 求导并直接应用弧长第一变分公式 \eqref{eq:first-variation}（交换混合偏导后分部积分），即得
+\[
+ 0=L'(\theta)
+   =\int_0^\ell\langle X_s,X_{s\theta}\rangle\,ds
+   =\bigl[\langle X_s,X_\theta\rangle\bigr]_0^\ell
+       -\int_0^\ell\langle X_{ss},X_\theta\rangle\,ds .
+\]
+由于每条径向曲线都是测地线，$X_{ss}$ 垂直于曲面，而变分向量 $X_\theta$ 切于曲面，故右端积分项逐点为零。在起点处 $X(0,\theta)\equiv p$ 不随 $\theta$ 变动，故 $X_\theta(0,\theta)=0$，仅余终点处的边界项
+\[
+  \langle X_s(\ell,\theta),\,X_\theta(\ell,\theta)\rangle=0 .
+\]
+内积为零这一步只用到了光滑的测地线变分。限制 $0<\ell<\delta$ 是为了保证 $X_\theta(\ell,\theta)=(d\exp_p)_{\ell v(\theta)}(\ell v'(\theta))\ne 0$，从而它确实给出测地圆的切向。半径过大时，测地圆可能自交或退化。例如在半径为 $R$ 的球面上取 $\ell=\pi R$，圆周缩成对跖点，处处有 $X_\theta=0$，这时便无从谈论两条曲线的交角。
+\end{proof}
+
+在去心法邻域 $U\setminus\{p\}$ 上，用径向弧长 $\rho$ 和初方向角 $\theta$ 标记点，就得到\textbf{测地极坐标}。角度按模 $2\pi$ 理解，需要时在局部选取分支。在欧氏平面上，两条初始夹角为 $d\theta$ 的射线在半径 $\rho$ 处截出长为 $\rho\,d\theta$ 的小弧。换成曲面，对应的长度系数 $\sqrt G=|X_\theta|$ 与 $\rho$ 能差多少？
+
+\begin{courseboard}
+\begin{proposition}[测地极坐标的角向系数]
+在去心法邻域 $U\setminus\{p\}$ 中，记径向弧长为 $\rho\in(0,\delta)$，角向系数为 $G(\rho,\theta)=|X_\theta(\rho,\theta)|^2>0$，则第一基本形式写作 $\I=d\rho^2+G(\rho,\theta)\,d\theta^2$。当 $\rho\downarrow 0$ 时，
+\[
+   G(\rho,\theta)=\rho^2+O(\rho^4),
+\]
+且余项对所有方向角 $\theta$ 一致成立。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}由单位速径线和 Gauss 引理得 $\I=d\rho^2+G\,d\theta^2$。换回直角法坐标，把两个对角分量相加，得到 $g_{11}+g_{22}=1+G/\rho^2$，从而消去方向因子。左端在小闭圆盘内为 $2+O(\rho^2)$，余项界与方向无关，故一致地有 $G=\rho^2+O(\rho^4)$。
+
+由于每条径线是单位速测地线，有 $|X_\rho|\equiv 1$；再由 Gauss 引理 \ref{lem:gauss} 得 $\langle X_\rho,X_\theta\rangle\equiv 0$，故 $\I=d\rho^2+G(\rho,\theta)\,d\theta^2$。困难出在中心。所有角度都指向同一个点，不能把 $\rho=0$ 直接代入含 $d\theta$ 的式子。要用上命题 \ref{prop:normal-coord} 在中心给出的信息，先将度量写回同一标准正交基 $\{e_1,e_2\}$ 对应的直角法坐标 $u=\rho\cos\theta,\,v=\rho\sin\theta$。在 $\rho>0$ 处，由正变换求微分并解出 $d\rho,d\theta$，立得
+\[
+ d\rho=\frac{u\,du+v\,dv}{\rho},\qquad
+ d\theta=\frac{u\,dv-v\,du}{\rho^2}.
+\]
+尽管极角 $\theta$ 不能在整个去心圆盘上取全局单值函数，右端的 $1$-形式在各重叠角坐标片上完全一致且处处光滑。把角向系数和欧氏平面上的 $\rho^2$ 相比，记相对偏差 $A(\rho,\theta):=G(\rho,\theta)/\rho^2-1$，利用欧氏恒等式 $du^2+dv^2=d\rho^2+\rho^2\,d\theta^2$，可以把度量写成
+\[
+ \I = (d\rho^2+\rho^2\,d\theta^2)+(G-\rho^2)\,d\theta^2
+    = du^2+dv^2+\frac{A}{\rho^2}(v\,du-u\,dv)^2 .
+\]
+展开右端即读出直角法坐标下的度量分量：
+\[
+ g_{11}=1+\frac{Av^2}{\rho^2},\qquad
+ g_{12}=-\frac{Auv}{\rho^2},\qquad
+ g_{22}=1+\frac{Au^2}{\rho^2}.
+\]
+只看 $g_{11}$，在 $v=0$ 时它总等于 $1$，无法判断 $A$ 有多大。同样，$g_{22}$ 在 $u=0$ 时也没有帮助。好在两个因子 $v^2/\rho^2$ 和 $u^2/\rho^2$ 之和恒为 $1$，所以把两个对角项相加就能消去方向的影响，得到
+\[
+ g_{11}+g_{22} = 2+A = 1+\frac{G(\rho,\theta)}{\rho^2}.
+\]
+固定任意 $0<\delta_0<\delta$。根据命题 \ref{prop:normal-coord}，光滑函数 $g_{ij}(u,v)$ 在原点满足 $g_{ij}(0)=\delta_{ij}$ 且一阶偏导全为零，故在紧闭圆盘 $\overline{B_{\delta_0}(0)}$ 上由 Taylor 余项的一致界即得 $g_{ij}(u,v)=\delta_{ij}+O(\rho^2)$（常数与 $\theta$ 无关）。代回上式得 $G/\rho^2=1+O(\rho^2)$，两边同乘 $\rho^2$ 即证 $G(\rho,\theta)=\rho^2+O(\rho^4)$ 对所有方向一致成立。
+\end{proof}
+
+以半径为 $1$ 的单位球面为例，取北极为中心，经线即从北极出发的单位速径向测地线，纬圈半径为 $\sin\rho$，故测地极坐标度量为 $\I=d\rho^2+\sin^2\!\rho\,d\theta^2$。在北极附近展开得 $\sin^2\!\rho=\rho^2-\frac13\rho^4+O(\rho^6)$，可见 $O(\rho^4)$ 修正项一般确实非零——后面的补充会进一步算出，这个四阶项的精确系数正是 $-\frac13 K(p)$。
+
+一阶变分告诉我们，固定端点稍微改变径线，长度的一阶变化为零。现在还得排除所有可能的捷径，连那些先绕出法邻域再回来的路也要算在内。
+
+\begin{courseboard}
+\begin{proposition}[从中心出发的内蕴距离]
+设 $q=X(\ell,\theta_0)$，其中 $0<\ell<\delta$。记 $d_\Sigma(p,q)$ 为整个曲面 $\Sigma$ 上连接 $p,q$ 的一切分段光滑曲线的长度下确界，则 $d_\Sigma(p,q)=\ell$。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}设 $q$ 的径向坐标为 $\ell$。任意路径都得先碰到半径为 $\ell$ 的圆周，哪怕后来走出了法邻域。只计算第一次碰到圆周为止的路长，再用本节的 Gauss 引理把它与径向坐标的增量比较。
+
+记 $h(s,\theta)=\sqrt{G(s,\theta)}>0$，于是 $\I=ds^2+h^2d\theta^2$。任取连接 $p,q$ 的分段光滑曲线 $c:[a,b]\to\Sigma$。开测地盘 $U_\ell=\exp_p(B_\ell(0))$ 位于法邻域 $U$ 内。因为 $\ell<\delta$，闭盘 $\overline{B_\ell(0)}$ 仍在 $\exp_p$ 的微分同胚范围中。它的像是紧集，因而在整个曲面中闭，包含 $\overline{U_\ell}$。反向包含也成立，因为闭球的每一点都能从开球内沿半径逼近，连续映射把这列点送到像中的收敛点列。故该像正好是 $\overline{U_\ell}$。再由单射性，去掉开盘后剩下的边界就是 $C_\ell$。记
+\[
+  t_2=\inf\{t\in[a,b]:c(t)\notin U_\ell\}.
+\]
+曲线从盘内起步，终点 $q$ 在圆周上。由连续性，$a<t_2\le b$，且 $c(t_2)\in C_\ell$，在此之前曲线都在盘内。
+
+还不能从 $t=a$ 开始直接用极坐标计算。圆心处没有确定的极角，曲线又可能多次返回圆心。因此取 $0<\varepsilon<\ell$，只看最后一次离开小盘到第一次碰到大圆的这段路。令
+\[
+ t_1=\sup\{t\in[a,t_2]:c(t)\in\overline{U_\varepsilon}\}.
+\]
+由连续性，$a\le t_1<t_2$，且 $c(t_1)\in C_\varepsilon$。在 $t_1<t<t_2$ 时，曲线一直留在圆环 $U_\ell\setminus\overline{U_\varepsilon}$ 内。
+
+在 $(t_1,t_2)$ 的每一光滑段上，用测地极坐标读出径向函数 $s(t)=|\exp_p^{-1}(c(t))|$ 与局部角函数 $\theta(t)$。由于度量中没有交叉项，忽略角向运动只会减小或保持速度的大小，所以
+\[
+  |c'(t)|=\sqrt{s'(t)^2+h\bigl(s(t),\theta(t)\bigr)^2\theta'(t)^2}\ge |s'(t)|\ge s'(t).
+\]
+若曲线跨过选定角分支的切口，可在交叠的小段上改选角度。两种连续选角只差 $2\pi$ 的常整数倍，角速度便完全相同。因而这里无须预先限制曲线能绕几圈。沿 $[t_1,t_2]$ 分段积分得
+\[
+  L(c)\ge\int_{t_1}^{t_2}|c'(t)|\,dt\ge\int_{t_1}^{t_2}s'(t)\,dt=s(t_2)-s(t_1)=\ell-\varepsilon .
+\]
+令 $\varepsilon\downarrow 0$ 即证 $L(c)\ge\ell$。另一方面，径向测地线 $s\mapsto X(s,\theta_0)$（$0\le s\le\ell$）的长度恰好等于 $\ell$，故 $p,q$ 之间的内蕴距离正是 $d_\Sigma(p,q)=\ell$。由此，命题 \ref{prop:normal-coord} 中法坐标度量的余项 $O(|x|^2)$ 也可等价地写成纯内蕴形式 $O\bigl(d_\Sigma(p,q)^2\bigr)$。
+\end{proof}
+
+\textbf{径向最短的取等条件：}进一步假设某条连接 $p$ 与 $q$ 的分段光滑曲线 $c:[a,b]\to\Sigma$ 恰好达到最短长度 $L(c)=\ell$。刚证得的距离公式对每个小半径 $\varepsilon\in(0,\ell)$ 都成立，而 $c(t_1)\in C_\varepsilon$，故初段 $c|_{[a,t_1]}$ 的长度至少为 $\varepsilon$。把全程拆成三段相加，便得到如下不等式
+\[
+ \ell=L(c)=L(c|_{[a,t_1]})+L(c|_{[t_1,t_2]})+L(c|_{[t_2,b]})
+      \ge \varepsilon+(\ell-\varepsilon)+L(c|_{[t_2,b]})\ge\ell .
+\]
+于是中间的每一处不等号都必须取等号：
+\begin{enumerate}[topsep=0.2em,itemsep=0.1em]
+  \item 尾段长度为零，故 $c$ 在 $[t_2,b]$ 上恒为常值，从而 $c(t_2)=c(b)=q=X(\ell,\theta_0)$；
+  \item 中段 $[t_1,t_2]$ 恰长 $\ell-\varepsilon$，从而每个光滑子区间上非负连续函数 $|c'|-s'$ 的积分为零，必处处有 $|c'|=s'$；又在圆环 $U_\ell\setminus\overline{U_\varepsilon}$ 上 $h>0$，这迫使 $s'\ge 0$ 且 $\theta'\equiv 0$。由连续性，整段 $c([t_1,t_2])$ 只能沿终点方向 $\theta_0$ 单调向外行进，完全落在径向测地线 $\gamma_{\theta_0}:s\mapsto\exp_p(sv(\theta_0))$ 上；
+  \item 初段恰长 $L(c|_{[a,t_1]})=\varepsilon$。对任意满足 $c(t)\ne p$ 的时刻 $t\in[a,b]$，选一个比 $d_\Sigma(p,c(t))$ 更小的 $\varepsilon$。若 $t\le t_1$，走到 $c(t)$ 的路程至多为 $\varepsilon$，比两点的距离还短，矛盾。因此 $t>t_1$，该点也在这条径线上。
+\end{enumerate}
+由此可见，最短曲线的轨迹只能是这条径向测地弧（不允许绕出后再折回，也不允许偏离方向角 $\theta_0$）；若按弧长参数化，它便唯一地等于 $s\mapsto\exp_p(sv(\theta_0))$。
+
+\textbf{从测地圆的周长与面积直接读出 Gauss 曲率：}测地极坐标的度量为 $\I=ds^2+h(s,\theta)^2\,d\theta^2$。沿每条径线走同样的距离 $s$ 后，$h$ 表示单位初始角张开的弧长。把 $h$ 对角度积分便得到周长，再对半径积分便得到面积。要回答导言中怎样只靠曲面内的测量确定 $K(p)$ 的问题，关键就是求出 $h$ 偏离欧氏值 $s$ 的第一项。这将给出\textbf{Bertrand--Diguet--Puiseux 公式}。
+
+在以 $p$ 为中心的法坐标 $(x^1,x^2)$ 中写入极坐标 $x(s,\theta)=(s\cos\theta,s\sin\theta)$，记单位向量 $w(\theta)=(-\sin\theta,\cos\theta)$。由链式法则 $X_\theta=s(-\sin\theta\,X_1+\cos\theta\,X_2)$，故
+\[
+  h(s,\theta)^2=|X_\theta(s,\theta)|^2=s^2\Phi(s,\theta),\qquad
+  \Phi(s,\theta):=\sum_{i,j=1}^2 g_{ij}(s\cos\theta,s\sin\theta)\,w^i(\theta)w^j(\theta).
+\]
+根据命题 \ref{prop:normal-coord}（$g_{ij}(0)=\delta_{ij}$ 且 $\partial_k g_{ij}(0)=0$），光滑函数 $\Phi$ 满足 $\Phi(0,\theta)\equiv 1$ 与 $\partial_s\Phi(0,\theta)\equiv 0$。于是 $\sqrt{\Phi(s,\theta)}$ 在 $s=0$ 附近光滑，同样满足 $\sqrt{\Phi}(0,\theta)=1$ 与 $\partial_s\sqrt{\Phi}(0,\theta)=0$，从而 $h(s,\theta)=s\sqrt{\Phi(s,\theta)}$ 光滑延拓过 $s=0$ 且具有初值
+\[
+  h(0,\theta)=0,\qquad h_s(0,\theta)=1,\qquad h_{ss}(0,\theta)=0.
+\]
+另一方面，将测地极坐标 $E=1$、$G=h^2$ 代入§7.2 正交坐标的 Gauss 曲率公式 \eqref{eq:orth-K}，所有对 $\theta$ 求导的项全部消失，只留下极为简洁的\textbf{Jacobi 方程}：
+\[
+  K=-\frac{1}{h}\frac{\partial^2 h}{\partial s^2}
+  \quad\Longleftrightarrow\quad h_{ss}+K h=0\qquad (s>0).
+\]
+两边除以 $s$ 并令 $s\downarrow 0$（注意 $h_{ss}(0,\theta)=0$ 且 $h(s,\theta)/s\to 1$），立刻读出三阶导数：
+\[
+  h_{sss}(0,\theta)=\lim_{s\downarrow 0}\frac{h_{ss}(s,\theta)}{s}
+  =\lim_{s\downarrow 0}\Bigl(-K\bigl(X(s,\theta)\bigr)\frac{h(s,\theta)}{s}\Bigr)=-K(p).
+\]
+先固定足够小的 $s_0>0$。在紧矩形 $[0,s_0]\times[0,2\pi]$ 上，光滑延拓后的 $\partial_s^4 h$ 有同一个上界和下界。于是对 $h$ 关于 $s$ 作 Taylor 展开即得关于 $\theta$ 一致的估计
+\[
+  h(s,\theta)=s-\frac{K(p)}{6}s^3+O(s^4),
+  \qquad
+  G(s,\theta)=h(s,\theta)^2=s^2-\frac{K(p)}{3}s^4+O(s^5).
+\]
+因此 $G$ 的四阶项系数正是 $-K(p)/3$。取 $K(p)=1$，就得到前面单位球面上 $\sin^2 s$ 的四阶项。由于余项对方向一致，可以沿 $\theta\in[0,2\pi]$ 积分，再对 $s\in[0,\ell]$ 积分，得到小测地圆的周长和圆盘的面积
+\[
+  L(C_\ell)=\int_0^{2\pi}h(\ell,\theta)\,d\theta
+           =2\pi\ell\left(1-\frac{K(p)}{6}\ell^2+O(\ell^3)\right),
+\]
+\[
+  \Area(U_\ell)=\int_0^\ell\!\!\int_0^{2\pi}h(s,\theta)\,d\theta\,ds
+               =\pi\ell^2\left(1-\frac{K(p)}{12}\ell^2+O(\ell^3)\right).
+\]
+因此可以画一列半径 $\ell$ 趋于零的测地圆，比较其周长或面积与欧氏圆的差，由下列极限恢复中心的 Gauss 曲率：
+\[
+  K(p)=\lim_{\ell\downarrow 0}\frac{3}{\pi}\cdot\frac{2\pi\ell-L(C_\ell)}{\ell^3}
+      =\lim_{\ell\downarrow 0}\frac{12}{\pi}\cdot\frac{\pi\ell^2-\Area(U_\ell)}{\ell^4}.
+\]
+不妨用半径 $R$ 的球面（$K=1/R^2$）检验：测地圆半径为 $\ell$ 时余纬角为 $\ell/R$，空间圆半径为 $R\sin(\ell/R)$，周长 $2\pi R\sin(\ell/R)=2\pi\ell\bigl(1-\frac{1}{6R^2}\ell^2+O(\ell^4)\bigr)$，与上式的三次项一致。若 $K(p)>0$，在充分小的相同半径处，每单位初始角所对应的圆弧长 $h(\ell,\theta)$ 比欧氏值 $\ell$ 小，圆周和面积也较小；$K(p)<0$ 时不等号方向相反。这里比较的是两种几何的张开速率，径线仍能随半径增加而彼此远离。
+
+\begin{exercise}[两条异面直线的公垂线]
+把 Gauss 引理里“一端固定、一端滑动”的思想再往前推一步：在三维空间中，设一条线段的两个端点各自可以沿两条异面直线自由滑动。为什么最短线段必定同时垂直于这两条直线？先说明无穷长的直线上确实能够取到最短距离，再借助弧长一阶变分公式 \eqref{eq:first-variation} 分别变动两端点，读出两个正交条件。
+\end{exercise}
+
+\textbf{用平方距离完成极小化，以及最小二乘与 Riesz 表示定理的类比：}将两条异面直线参数化为 $a+tu$ 与 $b+sv$，其中方向向量 $u,v$ 线性无关。令连线向量为 $w(t,s)=(a+tu)-(b+sv)$，改为最小化光滑的平方距离 $F(t,s)=|w(t,s)|^2$（与最小化长度等价，且免去了根号）。因为线性映射 $(t,s)\mapsto tu-sv$ 是单射，其范数在参数平面的单位圆 $t^2+s^2=1$ 上有正的最小值 $m_0>0$，故 $|tu-sv|\ge m_0\sqrt{t^2+s^2}$，从而当 $|(t,s)|\to\infty$ 时 $F(t,s)\to+\infty$。于是 $F$ 的全局极小值必在某个紧圆盘内取到。在极小点 $(t_0,s_0)$ 处令偏导为零，即得
+\[
+  \partial_t F=2\langle w,u\rangle=0,\qquad \partial_s F=-2\langle w,v\rangle=0 .
+\]
+因两直线异面不相交，有 $w\ne 0$，它正是两直线的公垂线段（若从一阶变分公式 \eqref{eq:first-variation} 看，内部段为直线使积分项为零，分别固定一端而让另一端沿直线滑动，边界项 $\langle T,u\rangle=0$、$\langle T,v\rangle=0$ 直接给出同一正交性）。此外，$F$ 的二次齐次部分 $|tu-sv|^2$ 严格正定，故极小点唯一，公垂线存在且唯一。
+
+\textbf{延伸视角：最小二乘与 Riesz 表示定理。} 这种“选定二次泛函并求极小，借一阶变分读出正交条件”的思路贯穿整个分析与几何。在最小二乘法中，对误差的平方范数求极小，所得残差同样垂直于一切允许的参数变化方向。更进一步，它甚至给出泛函分析中实 Hilbert 空间 \textbf{Riesz 表示定理}的极简变分证法：给定连续线性泛函 $f:H\to\R$，构造二次能量泛函
+\[
+  J(x)=\tfrac12\|x\|^2-f(x).
+\]
+若 $z\in H$ 是 $J$ 的极小点，沿任意方向 $h\in H$ 对 $t\mapsto J(z+th)$ 在 $t=0$ 求导，立刻读出 $0=\langle z,h\rangle-f(h)$，即 $f(h)=\langle z,h\rangle$。而极小点的存在性则依赖完备性。配方得 $J(x)\ge\frac12\|x\|^2-\|f\|\,\|x\|=\frac12(\|x\|-\|f\|)^2-\frac12\|f\|^2$，故 $m=\inf_{x\in H}J(x)$ 有限。取极小化序列 $J(x_n)\to m$，由平行四边形恒等式与 $f$ 的线性性直接算出
+\[
+ \tfrac14\|x_n-x_k\|^2
+ = J(x_n)+J(x_k)-2J\!\left(\frac{x_n+x_k}{2}\right)
+ \le J(x_n)+J(x_k)-2m\longrightarrow 0 ,
+\]
+所以 $(x_n)$ 是 Cauchy 列；由 Hilbert 空间的完备性与 $J$ 的连续性，其极限 $z$ 正是所求的极小点。若另有表示向量 $z^*$，把两式相减后取 $h=z-z^*$，便有 $\|z-z^*\|^2=0$，故表示唯一。
+
+\subsection{从一点的径向族到沿线的正交坐标}
+
+上面的测地线都从同一点出发。现在把出发点沿一条基准曲线移动。能不能像在平面上画直角坐标网那样，让一族坐标线沿测地线走，让另一族处处与它们垂直？
+
+先在小区域里给定一族切向随位置光滑变化的测地线，要求每点恰好经过其中一条。离开这块区域后它们是否相交，不影响这里的讨论。取这族测地线的单位切向量场 $e_1$，再在切平面内选取与之正交的单位向量场 $e_2$。我们要找的是局部参数化 $r(u,v)$，使
+\[
+     r_u\parallel e_1,\qquad r_v\parallel e_2 .
+\]
+回到§3.4 正交坐标存在性（定理 \ref{thm:orth-coord}）的证明：对曲面上任意两个光滑且线性无关的方向场（此处为正交单位场 $e_1,e_2$），只需适当缩小邻域，即可借积分因子造出局部坐标 $(u,v)$ 满足 $r_u\parallel e_1,r_v\parallel e_2$（允许两族坐标切向量各自乘以非零光滑函数）。于是 $u$-坐标线沿给定测地线族行走，$v$-坐标线处处与之正交（第二族本身不必是测地线）。
+
+上述两族方向只有正交条件，沿各条曲线怎样选取参数还有自由。下一节倒过来构造坐标网。先固定一条基准测地线 $\eta(u)$，再从它的各点沿面内单位法向发出测地线。此时改用 $u$ 表示基线弧长，用 $v$ 表示法测地线上的有向弧长。这种取法称为 \textbf{Fermi 坐标}，又称沿线的测地平行坐标或 Gauss 法坐标。我们还要验证这样选出的两族坐标线在离开基线后仍处处正交。
+
+\begin{center}
+\begin{tikzpicture}[scale=.96,>=Stealth]
+ \draw[gray,dashed] (0,0) ellipse(2.75 and 1.28);
+ \foreach \h in {-.64,-.21,.22,.65}{
+   \draw[accentblue,thick] (-2.95,{\h+.24}) .. controls (-1.55,{\h-.09}) and
+       (1.55,{\h-.09}) .. (2.95,{\h+.24});
+ }
+ \draw[qabar!75,dashed,semithick] (0,-1.18)--(0,1.18);
+ \fill (0,-.215) circle (1.6pt);
+ \draw[thick,->] (0,-.215)--(.98,-.215) node[below=2pt,pos=.75,fill=white,inner sep=1pt]{$e_1$};
+ \draw[thick,->] (0,-.215)--(0,.78) node[above right=0pt and 2pt,fill=white,inner sep=1pt]{$e_2$};
+ \node[below,font=\small] at (0,-1.36){局部区域内每点恰过该测地线族中的一条，虚线示其正交截线};
+\end{tikzpicture}
+\end{center}
+
+\section{沿测地线的 Fermi 坐标与点到基线的距离}
+\label{sec:fermi}
+
+平面直角坐标 $(u,v)$ 给出垂足 $(u,0)$ 与到横轴的距离 $|v|$。换成曲面上的测地线作基线，先证法测地线给出局部坐标，再证明 $|v|$ 仍是点到这段基线的距离。
+
+例如以赤道为基线，北极到赤道的距离确定，垂足却可取赤道上任一点。Fermi 坐标的唯一性只能在局部保证。
+
+设 $\eta(u)$ 是曲面 $\Sigma$ 上一条以弧长为参数的单位速测地线，满足 $\eta(0)=p$。适当缩短弧段并选定基准线的一侧作为正侧，在沿 $\eta$ 的切平面内取唯一光滑的单位向量场 $X(u)$，使之处处垂直于切向量 $\eta'(u)$（若曲面局部已定向，即可直接取 Darboux 标架的左法向 $e_2(u)=n(\eta(u))\times\eta'(u)$）。定义映射
+\[
+    r(u,v)=\exp_{\eta(u)}\!\bigl(vX(u)\bigr).
+\]
+固定 $u$ 时，曲线 $v\mapsto r(u,v)$ 是从 $\eta(u)$ 出发、初速度为 $X(u)$ 的单位速测地线，参数 $v$ 的正负恰好标记离开基准线的两侧。由测地线方程解对初点与初速度的光滑依赖性，指数映射 $(z,w)\mapsto\exp_z(w)$ 在切丛零截面上的点 $(p,0)$ 附近光滑，因此适当缩小 $(u,v)$ 的取值矩形后，$r$ 在同一个开矩形内有良好定义且无限次光滑。
+
+检查 $r$ 在原点 $(0,0)$ 处的两个偏导向量：沿 $v=0$ 有 $r(u,0)=\eta(u)$，沿 $u=0$ 有 $r(0,v)=\exp_p(vX(0))$，从而
+\[
+ r_u(0,0)=\left.\frac{d}{du}\right|_{u=0}\eta(u)=\eta'(0),
+ \qquad r_v(0,0)=X(0).
+\]
+这两个向量恰构成 $T_p\Sigma$ 的一组标准正交基，微分 $(dr)_{(0,0)}$ 可逆。由逆函数定理，存在充分小的 $\varepsilon_1>0$，使 $r$ 把开矩形 $(-\varepsilon_1,\varepsilon_1)\times(-\varepsilon_1,\varepsilon_1)$ 微分同胚地映到点 $p$ 的一个开邻域 $V\subset\Sigma$ 上。这套以基准测地线 $\eta$ 为轴建立的局部坐标 $(u,v)$ 称为\textbf{Fermi 坐标}（又称沿线的测地平行坐标）。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.02,>=Stealth,font=\small]
+  % 基线 η(u)
+  \draw[thick,accentblue] (-2.9,-0.25) .. controls (-1.1,0.12) and (1.1,0.12) .. (2.9,-0.25);
+  \node[right,accentblue] at (2.9,-0.25) {$\eta(u)$};
+  % 等距线 v = const
+  \draw[gray!75,dashed] (-2.75,0.62) .. controls (-1.05,0.92) and (1.05,0.92) .. (2.75,0.62);
+  \draw[gray!75,dashed] (-2.60,1.42) .. controls (-1.00,1.64) and (1.00,1.64) .. (2.60,1.42);
+  \node[right,gray!75!black] at (2.72,1.42) {等距线 $v=\mathrm{const}$};
+  % 几条法测地线（起自基线略下方，避免遮挡下方文字）
+  \draw[gray!70] (-1.65,-0.22) .. controls (-1.60,0.45) and (-1.48,1.15) .. (-1.35,1.76);
+  \draw[gray!70] (0,-0.16) .. controls (0,0.45) and (0,1.15) .. (0,1.82);
+  \draw[thick,qabar] (1.35,-0.20) .. controls (1.30,0.44) and (1.20,1.15) .. (1.10,1.78);
+  % 直角记号 (在 u=0 处)
+  \draw[gray!80] (0,0.20) -- (0.17,0.20) -- (0.17,0.03);
+  % p 与 X(0)
+  \fill (0,0.03) circle (1.6pt);
+  \node[below=5pt] at (-0.18,0.03) {$p=\eta(0)$};
+  \draw[->,thick] (0,0.03) -- (0,0.72) node[left] {$X(0)$};
+  % 垂足 η(u) 与点 q=r(u,v)
+  \fill (1.32,-0.04) circle (1.6pt);
+  \node[below=5pt] at (1.38,-0.04) {$\eta(u)$};
+  \fill (1.15,1.47) circle (1.6pt) node[above right] {$q=r(u,v)$};
+  \node[right,qabar] at (1.27,0.70) {法测地线};
+\end{tikzpicture}
+\end{center}
+
+\textbf{离开基线之后，一个点的横坐标 $u$ 究竟怎样认出？}\enspace 构造映射 $r$ 时，我们是从基线出发“先选 $u$、再沿法向走 $v$”。反过来，若在基线附近取一个不在基线上的点 $q$，该怎样读取它的横坐标 $u$？在足够小的坐标邻域 $V$ 内，逆函数定理保证了 $r$ 是到其像的微分同胚，因此恰有一对 $(u,v)$ 满足 $q=r(u,v)$，此时 $u$ 唯一地标出了发出这条法测地线的基点 $\eta(u)$。但一旦超出坐标邻域，不同的法测地线完全可能再次相交——最直观的例子是球面赤道：赤道上每一点发出的法测地线都是经线，所有经线在走到距离 $\pi R/2$ 时齐聚于北极，此时便再也无法据此指定唯一的垂足 $u$。
+
+单射性只告诉我们经过 $q$ 的短法测地段从何处出发。要把 $|v|$ 解释为点到基线的距离，还要排除从基线上其他点出发的更短路径。
+
+\begin{courseboard}
+\begin{proposition}[点到基线的距离、梯度与半测地度量]\label{prop:fermi-metric}
+取基线上包含 $p$ 为内点的充分短嵌入闭弧 $J=\eta([-\varepsilon_1,\varepsilon_1])$。在点 $p$ 的充分小邻域内，对任意点 $q=r(u,v)$，其在 $J$ 上有唯一的最近点 $\eta(u)$，且 $d_\Sigma(q,J)=|v|$。由此，坐标函数 $v$ 是点到 $J$ 的有向内蕴距离，并且处处满足
+\[
+   \nabla_\Sigma v=r_v,\qquad
+   \I=E(u,v)\,du^2+dv^2,\qquad E(u,v)=|r_u(u,v)|^2>0 .
+\]
+\end{proposition}
+\end{courseboard}
+
+这里需要区分 $d_\Sigma(q,\eta(u))$ 和 $\min_{z\in J}d_\Sigma(q,z)$。前者只比较到指定端点的路线，后者还允许在整段基线上选择端点。
+
+\begin{proof}
+\textbf{思路：}先让基线上各点共用一个法球半径，才能在移动起点时得到光滑变化的最短段。再排除端点处取到最小值的可能，用 §9.1 的第一变分公式确定最短段的方向，最后由坐标的单射性认出垂足。这样就能从距离的性质推出两族坐标线正交。
+
+\textbf{第一步：选取对附近各点通用的法球半径。} 这次要让起点 $z$ 在基线上移动。若只对每个 $z$ 分别选法邻域，还不能保证移到邻近起点后，原终点仍在相应的法邻域里。因此把起点也作为变量并保留在输出中。考虑切丛中 $(p,0)$ 附近的光滑映射 $\Psi(z,w)=(z,\exp_z w)$。在局部坐标下，沿零截面有 $\Psi(z,0)=(z,z)$，沿纤维有 $(d\exp_p)_0=\Id$，故
+\[
+ d\Psi_{(p,0)}(\xi,\zeta)=(\xi,\xi+\zeta).
+\]
+这个线性映射可逆。由逆函数定理，$\Psi$ 在 $(p,0)$ 的某邻域内是到其像的微分同胚。用局部标准正交标架表示 $w$，便能在该邻域内取一个乘积区域 $z\in W,\ |w|<\delta_0$，其中 $p\in W$。于是对每个 $z\in W$，$\exp_z$ 都把半径 $\delta_0$ 的开球微分同胚地映到法邻域 $U_{\delta_0}(z)$。由 §9.3 的径向最短性，从 $z$ 到 $y\in U_{\delta_0}(z)$ 的唯一最短测地段就是径向弧，长度为 $|\exp_z^{-1}(y)|$。
+
+再缩小 $W$，使 $W\times W$ 落在上述指数映射族限制于 $|w|<\delta_0$ 的像内。这是可行的，因为该像含 $(p,p)$ 的开邻域。于是 $W$ 中的任意两点 $z,y$ 都满足 $y\in U_{\delta_0}(z)$。
+
+现在缩小 $\varepsilon_1\in(0,\delta_0/2)$，使 Fermi 映射 $r$ 在闭矩形 $[-\varepsilon_1,\varepsilon_1]^2$ 上（及略大的开矩形上）是微分同胚，且整个矩形的像包含于 $W$。记基准闭弧 $J=\eta([-\varepsilon_1,\varepsilon_1])$。因为 $\eta$ 是从 $p$ 出发的单位速径向测地线，由 §9.3 的径向最短性知对一切 $a\in[-\varepsilon_1,\varepsilon_1]$ 均有精确距离 $d_\Sigma(p,\eta(a))=|a|$。最近点有可能落在闭弧的端点，那时就只能作单侧变分。为排除这一点，下面要把最近点到 $p$ 的距离估到 $\varepsilon_1$ 以下。再取更小的邻域参数 $\varepsilon_2:=\varepsilon_1/5$，考察小矩形 $Q_0=(-\varepsilon_2,\varepsilon_2)^2$ 内的点 $q=r(u,v)$。
+
+\textbf{第二步：确定最近点。} 因为基线与法测地线都是单位速的，三角不等式给出
+\[
+  d_\Sigma(p,q)\le d_\Sigma(p,\eta(u))+d_\Sigma(\eta(u),q)\le |u|+|v|<2\varepsilon_2.
+\]
+连续函数 $z\mapsto d_\Sigma(q,z)$ 在紧弧 $J$ 上必取到最小值，记某个极小点为 $z_*=\eta(a)\in J$（$a\in[-\varepsilon_1,\varepsilon_1]$）。因 $p\in J$，有 $d_\Sigma(q,z_*)\le d_\Sigma(q,p)<2\varepsilon_2$，故由三角不等式
+\[
+  |a|=d_\Sigma(p,z_*)\le d_\Sigma(p,q)+d_\Sigma(q,z_*)\le 2d_\Sigma(p,q)<4\varepsilon_2<\varepsilon_1 .
+\]
+所以最近点 $z_*=\eta(a)$ 在 $J$ 的内部，可以向两侧移动。
+
+若 $q\in J$，它自己就是唯一的最近点，且 $v=0$。以下设 $q\notin J$，记 $\ell=d_\Sigma(z_*,q)<2\varepsilon_2$。因为 $z_*,q\in W$，存在从 $z_*$ 到 $q$ 的唯一单位速最短测地线 $\gamma:[0,\ell]\to\Sigma$。让起点沿基线滑动，终点不动。具体地，利用第一步中 $\Psi$ 的光滑逆映射，令
+\[
+ w(t)=\exp_{\eta(a+t)}^{-1}(q),\qquad
+ \Gamma(s,t)=\exp_{\eta(a+t)}\bigl((s/\ell)w(t)\bigr).
+\]
+这里用 $s/\ell$ 是为了让所有变动的曲线都在 $s=\ell$ 时到达 $q$。它们的速率为 $|w(t)|/\ell$，只有中心曲线必须是单位速的。当 $|t|$ 很小时，起点仍在 $J$ 内，且 $\Gamma(s,0)=\gamma(s)$。因为 $\ell$ 是从整段 $J$ 到 $q$ 的最短距离，$L(t)\ge L(0)$。动端点第一变分公式 \eqref{eq:first-variation} 的内部项和终点项都为零，故
+\[
+ 0=L'(0)=-\langle\gamma'(0),\eta'(a)\rangle .
+\]
+所以 $\gamma'(0)=\pm X(a)$。记相应的有向长度为 $b=\pm\ell$，则 $q=r(a,b)=r(u,v)$。由 $|a|<\varepsilon_1$ 和 $|b|<2\varepsilon_2<\varepsilon_1$，两组参数都落在 $r$ 为单射的矩形内，于是 $(a,b)=(u,v)$。这就同时得到垂足的唯一性和 $d_\Sigma(q,J)=|v|$。
+
+\textbf{第三步：用距离函数的梯度推出半测地度量。} 到集合 $J$ 的内蕴距离满足 $1$-Lipschitz 不等式 $|d_\Sigma(q,J)-d_\Sigma(q',J)|\le d_\Sigma(q,q')$。事实上，对每个 $z\in J$ 都有 $d_\Sigma(q,J)\le d_\Sigma(q,q')+d_\Sigma(q',z)$。先对 $z$ 取下确界，再交换 $q,q'$ 就得到上述估计。在 $v>0$ 与 $v<0$ 两侧，光滑函数 $v$ 分别等于 $d_\Sigma(\cdot,J)$ 与 $-d_\Sigma(\cdot,J)$，故对任一过点 $q$、单位初速为 $w\in T_q\Sigma$ 的光滑曲线 $c(t)$，记 $I_t$ 为以 $0,t$ 为端点的闭区间，便有
+\[
+ \begin{aligned}
+  \bigl|\langle\nabla_\Sigma v(q),w\rangle\bigr| &
+  =\left|\lim_{t\to 0}\frac{v(c(t))-v(c(0))}{t}\right|
+  \\
+  &\le \limsup_{t\to 0}\frac{d_\Sigma(c(t),c(0))}{|t|}
+  \le \limsup_{t\to 0}\frac{L(c|_{I_t})}{|t|}=1 .
+ \end{aligned}
+\]
+对单位向量 $w$ 取上确界，得 $|\nabla_\Sigma v|\le1$。沿法测地线又有 $|r_v|=1$ 和 $\langle\nabla_\Sigma v,r_v\rangle=1$。由 Cauchy--Schwarz 等号条件，$\nabla_\Sigma v=r_v$。连续性将这等式延至基线。
+
+固定 $v$ 便沿着等距线走，故
+\[
+  \langle r_v,r_u\rangle=\langle\nabla_\Sigma v,r_u\rangle=\partial_u v=0 .
+\]
+所以 $\I=E\,du^2+dv^2$，其中 $E=|r_u|^2>0$。等距线未必是测地线，例如球面上除赤道外的纬圈。
+\end{proof}
+
+\ReadFurther{9-1}{1}{沿线坐标的另一种证明}
+
+\Needspace{13\baselineskip}回到赤道上的两条弧。固定端点作一阶变分，两条弧的长度变化率都为零，分不出长短。可是只走足够短的一段，沿途任意绕行都不能省掉径向的路程。这里用到了指数映射给出的坐标和 Gauss 引理保证的正交性。
+
+从一点出发，得到测地极坐标，径向弧长给出到中心的距离。从基线垂直出发，得到 Fermi 坐标，短垂线的长度给出到基线的距离。两种坐标里的 $h$ 与 $q=|r_u|$ 都记录相邻测地线怎样分开。出发方式不同，这两个函数的初值有什么区别？
+
+\Needspace{9\baselineskip}\section*{本回拓展与选读}
+\noindent\hyperref[recap:9]{\textcolor{CourseRecall}{\small 暂时跳过选读，直接读本回复习}}\par
+
+\StudyFurther{9-1}{1}{9.4}{沿线坐标的另一种证明}
+取单位速基线 $\eta(u)=r(u,0)$ 的一小段 $J$，沿它在曲面切平面内取垂直于基线的单位场 $X(u)$，令 $r(u,v)=\exp_{\eta(u)}(vX(u))$，记 $E=|r_u|^2$。限制到给出坐标图的邻域，先证两族坐标线正交，再求到基线的距离。每条 $v$-曲线都是单位速测地线，故 $|r_v|^2=1$，而 $r_{vv}$ 垂直于切平面。交换混合偏导便得
+\[
+   \partial_v\langle r_u,r_v\rangle
+   =\langle r_{uv},r_v\rangle+\langle r_u,r_{vv}\rangle
+   =\tfrac12\partial_u|r_v|^2+\langle r_u,r_{vv}\rangle=0 .
+\]
+基线上 $\langle r_u,r_v\rangle=\langle\eta'(u),X(u)\rangle=0$，故整个坐标矩形上 $r_u\perp r_v$。
+
+由 $E(0,0)=1$，可缩小 $\varepsilon_1$ 使闭矩形 $[-\varepsilon_1,\varepsilon_1]^2$ 上 $E\ge1/4$。从 $q=r(u,v)$ 到 $J$ 的路若留在矩形内，则$|c'|\ge|v'|$ 给出 $L(c)\ge|v|$，仅当 $u$ 恒定且 $v$ 单调时取等号。
+
+还须排除绕到矩形外的捷径。只要走到边界的路程已经比垂线段长，出了矩形以后怎样走就无关紧要了。为此仍取 $\varepsilon_2=\varepsilon_1/5$，只考虑 $|u|,|v|<\varepsilon_2$ 的出发点。若路径先到达大矩形边界，至少有一个坐标的改变量不小于 $\varepsilon_1-\varepsilon_2$。由 $|c'|\ge |u'|/2$ 和 $|c'|\ge |v'|$，已走的路至少长 $(\varepsilon_1-\varepsilon_2)/2=2\varepsilon_2>|v|$。故长为 $|v|$ 的法测地段确实最短。
+
+\begin{chapterreview}
+\label{recap:9}
+\ReviewSection{弧长一阶变分与局部最短性}
+把单位速曲线 $\gamma:[0,\ell]\to\Sigma$ 略微推向一侧，写成光滑变分 $\Gamma(s,t)$，其中 $\Gamma(s,0)=\gamma(s)$。记变分场 $X=\partial_t\Gamma|_{t=0}$，切向加速度 $A=(\gamma'')^\top$。对弧长求导再分部积分，利用 $X$ 与法向垂直，得到
+\[
+ L'(0)=[\langle\gamma',X\rangle]_0^\ell-\int_0^\ell\langle A,X\rangle\,ds .
+\]
+固定端点时边界项自动消失。若 $A$ 在某段上非零，可将该段收入单张坐标图内，取支撑于该段的非负光滑截断函数 $\eta\not\equiv0$ 并令 $X=\eta A$，写作 $\gamma=r(x)$、$X=dr_x w$ 后以 $r(x+tw)$ 构造变分——因支撑落在段内，变分与段外不动的曲线光滑衔接，且给出 $L'(0)=-\int\eta|A|^2\,ds<0$，故弧长驻定等价于 $A=0$。不过，测地弧延长之后未必继续最短：平面直线段任意延长仍最短，但在半径 $R$ 的球面上，大圆弧长达到 $\pi R$ 时虽仍最短却不再唯一，超过 $\pi R$（如优弧或整圈赤道）则彻底失去最短性。至于最短路的存在性也须另行判定：连通完备曲面由 Hopf--Rinow 定理保证任意两点间存在最短路；开圆盘内两点仍能由直线段相连，说明完备性只是充分条件，而挖去原点的平面上，连接 $(-1,0)$ 与 $(1,0)$ 的曲线长度虽可无限逼近 $2$，却永远取不到这一精确下确界。
+
+\ReviewSection{指数映射、法坐标与 Gauss 引理}
+
+\par\smallskip\noindent \textbf{从初速度找到终点，再比较路长：}从 $p$ 以初速度 $v$ 沿测地线走一个单位时间，记终点为 $\exp_p(v)=\gamma_v(1)$，这里 $v\in B_\delta(0)\subset T_p\Sigma$。测地线方程的解光滑依赖初值。时间乘常数时，方程两项同乘该常数的平方，由唯一性得到缩放律 $\exp_p(tv)=\gamma_v(t)$，在 $t=0$ 处求导得 $(d\exp_p)_0v=v$。由逆函数定理，缩小 $\delta$ 即得法邻域 $U=\exp_p(B_\delta(0))$。
+\begin{enumerate}[topsep=0.15em,itemsep=0.1em]
+  \item \textbf{法坐标：}选标准正交基，令 $X(x)=\exp_p(x^ie_i)$。将径线 $tv$ 代入测地线方程，因坐标加速度为零，得 $\Gamma^k_{ij}(0)v^iv^j=0$。对所有 $v$ 成立，且下标对称，分别代入基向量及两者之和得 $\Gamma^k_{ij}(0)=0$，度量相容性给出 $\partial_k g_{ij}(0)=0$，故 $g_{ij}(x)=\delta_{ij}+O(|x|^2)$。
+  \item \textbf{Gauss 引理：}令 $X(s,\theta)=\exp_p(s(\cos\theta\,e_1+\sin\theta\,e_2))$。半径 $0<\ell<\delta$ 固定，径线长恒为 $\ell$。对 $\theta$ 作动端变分，内项和起点项为零，故 $\langle X_s,X_\theta\rangle=0$。在去心邻域有 $\I=ds^2+h^2d\theta^2$，$h=|X_\theta|>0$。直角法坐标下 $g_{11}+g_{22}=1+h^2/s^2=2+O(s^2)$，故 $h^2=s^2+O(s^4)$，对方向一致。
+  \item \textbf{最短性：}从 $p$ 到 $q=X(\ell,\theta_0)$ 的曲线上，即使途中走出法邻域，也必先到达半径 $\ell$。取首次到达这个半径之前、最后一次离开半径 $\varepsilon$ 之后的路段，以避开极坐标的原点。沿这段路有 $|c'|\ge |s'|$，积分得到 $L(c)\ge\ell-\varepsilon$。令 $\varepsilon\downarrow 0$ 即证 $L(c)\ge\ell$（等号对应径线的单调重参数化），故 $d_\Sigma(p,q)=\ell$。将 $E=1,G=h^2$ 代入第七回正交坐标曲率公式得 $h_{ss}+Kh=0$。把 $X_\theta$ 写成指数映射的微分作用在 $s(-\sin\theta,\cos\theta)$ 上，可知 $h/s$ 在中心光滑延拓；又 $h/s=1+O(s^2)$，故 $h(0)=0,h_s(0)=1,h_{ss}(0)=0$。将方程除以 $s$ 取极限，得 $h_{sss}(0)=-K(p)$，所以 $h(s,\theta)=s-\frac{K(p)}{6}s^3+O(s^4)$。先把 $h(\ell,\theta)$ 对角度积分得周长，再把周长从半径 $0$ 积到 $\ell$ 就得面积。这样算出 $L(C_\ell)=2\pi\ell(1-\frac{K(p)}{6}\ell^2+O(\ell^3))$ 与面积 $\Area(U_\ell)=\pi\ell^2(1-\frac{K(p)}{12}\ell^2+O(\ell^3))$。
+\end{enumerate}
+
+\Needspace{8\baselineskip}
+\textbf{从固定端点到自由端点：}设起点允许沿一条曲线 $\eta$ 滑动，终点固定。把驻定弧按弧长参数化，先取固定两端的变分，便知它是测地线。再让起点以速度 $\eta'(0)$ 滑动，积分项已经消失，第一变分公式就只剩边界项
+\[
+ 0=L'(0)=-\langle\gamma'(0),\eta'(0)\rangle.
+\]
+这说明驻定弧必与起点所在的曲线正交。若两端分别在两条曲线上自由滑动，逐次固定一端即可得到两端的正交条件。异面直线的公垂线就是一个例子。最小二乘法中残差的正交性和 Riesz 表示定理，也都可以从相应的二次泛函取极小来理解。
+
+\Needspace{18\baselineskip}
+\ReviewSection{沿线 Fermi 坐标与点到基线的距离}
+
+\par\smallskip\noindent \textbf{沿线 Fermi 坐标与半测地度量：}沿单位速测地线 $\eta(u)$ 取面内单位法向 $X(u)$，令 $r(u,v)=\exp_{\eta(u)}(vX(u))$。在基线上 $(r_u,r_v)$ 为标准正交基，故逆函数定理给出局部坐标。要证明 $|v|$ 就是到基线的距离，还得允许最短段的起点在基线上移动。
+
+取 $p=\eta(0)$。映射 $(z,w)\mapsto(z,\exp_z w)$ 在 $(p,0)$ 处的微分是 $(\xi,\zeta)\mapsto(\xi,\xi+\zeta)$，可逆。由逆函数定理，附近各点可共用一个法球半径。再缩小邻域，使其中任意两点都落在彼此的法球内。由 §9.3 的径向最短性，两点间有唯一短测地段实现距离，且由上述光滑逆映射知它随端点光滑变化。
+
+在此邻域取短闭弧 $J=\eta([-\varepsilon,\varepsilon])$，考察充分靠近 $p$ 的 $P=r(u,v)\notin J$。紧性给出最近点 $z\in J$。因为 $d_\Sigma(p,z)\le2d_\Sigma(p,P)<\varepsilon$，而两端点到 $p$ 的距离均为 $\varepsilon$，故 $z$ 是内点。让 $z$ 沿 $J$ 滑动，§9.1 第一变分公式说明最短段在 $z$ 处垂直于 $J$。于是它也是短法测地段，由坐标单射性知 $z=\eta(u)$，$d_\Sigma(P,J)=|v|$。当 $P\in J$ 时两边都是零。
+
+在基线两侧，距离函数的 $1$-Lipschitz 性给出 $|\nabla_\Sigma v|\le1$。又因 $\langle\nabla_\Sigma v,r_v\rangle=1$ 且 $|r_v|=1$，必有 $\nabla_\Sigma v=r_v$。由连续性，此式在基线上也成立。因此 $\langle r_v,r_u\rangle=\partial_u v=0$，即 $\I=q^2du^2+dv^2$，其中 $q=|r_u|>0$。若只需证明正交，也可直接计算
+\[
+ \partial_v\langle r_u,r_v\rangle
+ =\tfrac12\partial_u|r_v|^2+\langle r_u,r_{vv}\rangle=0.
+\]
+第一项因 $|r_v|=1$ 而消失，第二项因法测地线的加速度垂直于切平面而消失。因此这个内积保持基线上的零值。
+\end{chapterreview}
+
+\Needspace{.44\textheight}
+\begin{furtherreading}
+陈维桓 §6.2（第 233--238 页）给出变分场的实现与弧长第一变分公式（第 236 页式 (2.26)、(2.27) 可分别对照动端点与定端点）。do Carmo，§5-4（第 349--351 页）的命题 2、注 2 与命题 3 可作对照阅读。
+
+陈维桓 §6.3（第 244--248 页）由测地线初值构造法坐标，第 248 页定理 3.4 给出中心处的一阶性质。do Carmo，§4-6（第 287--290 页）从缩放律与解对初值的光滑依赖出发证明指数映射在原点附近为微分同胚。
+
+陈维桓 §6.3（第 249--252 页）以活动端点变分证明 Gauss 引理并由定理 3.5 建立测地极坐标，第 253 页习题 3 列出由周长与面积求 $K(p)$ 的公式。do Carmo，§4-6（第 290--299 页）依次讨论 Gauss 引理、测地极坐标对 $K$ 的几何解释（第 294--295 页及第 299 页习题 3）与短测地弧的局部极小性（命题 4）。
+
+陈维桓 §6.3 第 240--244 页，测地平行坐标和正交性的直接证明。
+\end{furtherreading}

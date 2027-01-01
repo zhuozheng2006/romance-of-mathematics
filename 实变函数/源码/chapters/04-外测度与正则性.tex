@@ -1,0 +1,733 @@
+\chapter{切集试衡分可测\quad 闭开合围见正则}\label{ch:04}
+
+从 $[0,1]$ 中反复挖去开中段，可以得到两类截然不同的闭集（§3.2）：构造标准 Cantor 集时，挖去的区间总长是 $1$；而构造胖 Cantor 集时，每次只挖去原定长度的一半，总共只挖去 $1/2$。两种构造留下的集合都不含一段正长度的区间。只在集合里找区间，怎么量得出它们的长度有区别？
+
+从外面用区间覆盖集合，对总长取下确界，就得到外测度。1905 年，Vitali 借助刚刚被 Zermelo 明确提出的选择公理构造出首个不可测集，一举说明“区间长度不变、平移不变与可数可加”这三条看似天经地义的要求无法对实轴的所有子集同时成立——这正是测度论必须先圈定“可测集”的根本原因。我们会用切割等式选出可测集，并证明它们恰是能用开集从外、闭集从内任意逼近的集合，这里的误差用两者之差的测度来量。
+
+\section{体积公理与不可测集的由来}
+
+不妨先从最朴素的直觉试起：倘若每个单点都有正长度 $c>0$，从单位区间 $[0,1]$ 里任取 $n$ 个不同的点便会得出 $nc\le1$，这显然矛盾，因此单点只能长度为零。可数可加性随之保证有理点集长度为零，却绝不允许对组成 $[0,1]$ 的不可数多个单点直接求和。
+
+区间 $(a,b)$ 的长度是 $b-a$，长方形的面积是长乘宽。到了 $\R^n$，同样用各边长度的乘积来量盒子的体积。若要给 $\R^n$ 的\textbf{每个子集}都规定体积，就要找一个满足下面三条要求的集合函数 $m:\mathcal{P}(\R^n)\to[0,+\infty]$。
+\begin{enumerate}
+  \item \textbf{开盒的体积：}设 $Q=\prod_{i=1}^n(a_i,b_i)$，其中每个 $a_i<b_i$。这个盒子的各边都平行于坐标轴，要求 $m(Q)=|Q|:=\prod_{i=1}^n(b_i-a_i)$。
+  \item \textbf{刚体运动不改变体积：}对任意刚体运动 $\varphi$，要求 $m(\varphi(E))=m(E)$。特别地，平移一个向量 $t$ 后，应有 $m(E+t)=m(E)$。
+  \item \textbf{可数可加性：}对任意两两不相交的集合列 $\{E_j\}_{j=1}^{\infty}$，有
+  \[
+   m\!\left(\bigsqcup_{j=1}^{\infty}E_j\right)=\sum_{j=1}^{\infty}m(E_j).
+  \]
+\end{enumerate}
+由这三条还可以推出，较小集合的体积不会超过包含它的集合的体积。先把单位开盒写成它自身与无穷多个空集的不交并。由可数可加性，$1=1+\sum_{j\ge1}m(\varnothing)$，所以 $m(\varnothing)=0$。这样，遇到有限个两两不交的集合，只要在后面补上空集，就能用第三条把它们的体积相加。
+
+现在若 $A\subseteq B$，把 $B$ 分成 $A$ 和 $B\setminus A$ 两块，就得到 $m(B)=m(A)+m(B\setminus A)\ge m(A)$。这就是下文要用的单调性。
+
+即使只量直线上的集合，只要求平移不改变长度，三条要求也不能同时满足。
+
+\begin{courseboard}
+\begin{theorem}[Vitali 不可测构造]\label{thm:vitali-intro}
+在选择公理下，不存在定义在 $\mathcal{P}(\R)$ 上且同时满足上述（1）（2）（3）三条性质的集合函数 $m$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}找出一个集合 $V$，使它的可数无穷个平移两两不交，并集既有界又盖住一个区间。这样就要求无穷个相同的非负数 $m(V)$ 之和既有限又为正。
+
+怎样保证平移后不相交？若平移量都是有理数，两个不同的点平移后重合，原来两点之差就一定是有理数。为避免这种情况，在 $\R$ 上按“相差一个有理数”分组，定义等价关系
+\[
+ x\sim y \quad\Longleftrightarrow\quad x-y\in\Q.
+\]
+包含 $x$ 的这一组就是等价类 $[x]=x+\Q=\{x+q:q\in\Q\}$。把有理数集平移 $x$ 后仍然可数且稠密，所以每一组都在 $(0,1)$ 中有点。用选择公理，从每个等价类中各选一个落在 $(0,1)$ 内的点作为代表。所有这些点组成的集合 $V\subseteq(0,1)$ 称为 \textbf{Vitali 集}。
+
+先验证 $V$ 的不同有理平移两两不相交：若 $q,q'\in\Q$ 满足 $(V+q)\cap(V+q')\ne\varnothing$，则存在 $v,v'\in V$ 使 $v+q=v'+q'$，于是 $v-v'=q'-q\in\Q$，说明 $v$ 与 $v'$ 属同一等价类；而每类只取了一个代表，故 $v=v'$，继而 $q=q'$。
+
+若把 $V$ 作全部有理平移，并集就是整条实轴。这样的并集没有有限的长度上界，无法排除 $m(V)>0$。因此只取 $D:=\Q\cap[-1,1]$ 中的平移量。它们还够用吗？任取 $x\in[0,1]$，它的代表 $v$ 落在 $(0,1)$，故 $q=x-v\in\Q$ 且 $|q|<1$，于是 $x\in V+q$。另一方面，每个 $V+q$ 都落在 $(-1,2)$ 中。即使把上界放宽到 $(-3,3)$，也已有
+\[
+ (0,1)\subseteq[0,1]\subseteq\bigsqcup_{q\in D}(V+q)\subseteq(-3,3).
+\]
+假设满足公理（1）--（3）的 $m$ 定义在 $\mathcal{P}(\R)$ 上，依次用单调性、区间长度、可数可加性与平移不变性：
+\[
+ 1=m((0,1))\le m\!\left(\bigsqcup_{q\in D}(V+q)\right)
+  =\sum_{q\in D}m(V+q)=\sum_{q\in D}m(V)\le m((-3,3))=6.
+\]
+由于 $D$ 是可数无穷集，若 $m(V)=0$，则无穷个 $0$ 相加得 $0$，与 $\ge 1$ 矛盾；若 $m(V)>0$（包括 $+\infty$），则无穷个相同正数相加为 $+\infty$，与 $\le 6$ 矛盾。两种情形都不可能。
+\end{proof}
+
+\textbf{高维情形：}对 $n>1$，取 $W:=V\times(0,1)^{n-1}\subseteq\R^n$。将 $W$ 沿第一坐标轴作有理平移 $W+(q,0,\dots,0)$（$q\in D$），它们依然两两不交，并集夹在 $(0,1)^n$ 与 $(-3,3)\times(0,1)^{n-1}$ 之间，体积夹在 $1$ 与 $6$ 之间，同样导出矛盾。
+
+若要保留开盒的通常体积和刚体运动不变性，有两种调整办法。
+\begin{enumerate}
+  \item \textbf{对所有集合赋值：}先只要求 $m^*(\bigcup_j A_j)\le\sum_j m^*(A_j)$。在 Vitali 的例子中，即便左边有限，右边也可以是无穷。这正是外测度允许的情形。
+  \item \textbf{对不交的集合保留等式：}为此只在适当的 $\sigma$-代数上定义测度，成员称为可测集。
+\end{enumerate}
+下面按 Lebesgue 与 Carathéodory 的思路先后做这两件事。借助第一步定义的外测度，第二步便能给出选取可测集的准则。
+
+\section{Lebesgue 外测度及其基本性质}
+
+要从外面量一个点集，先找一些盒子把它盖住，把盒子的体积相加。即使盒子互有重叠，这个和也容易算。不同的盖法给出的总数可能相差很大，所以我们要找的是这些总数的下确界。例如只盖住 $0$ 一个点。任何一个盖住它的开区间都有正长度，长度的下确界却是零。说一个集合的外测度是零，千万别去找总长恰好为零的开区间覆盖。
+
+在 $\R^n$ 中，\textbf{开盒}（亦称轴平行开矩体）指各边平行于坐标轴的有界开长方体
+\[
+ Q=(a_1,b_1)\times\cdots\times(a_n,b_n)\quad(a_\nu<b_\nu),
+ \qquad
+ |Q|:=\prod_{\nu=1}^n (b_\nu-a_\nu),
+\]
+并约定空集 $\varnothing$ 亦可视为退化开盒，其体积 $|\varnothing|:=0$。
+
+\begin{courseconcept}
+\begin{definition}[Lebesgue 外测度]
+对任意子集 $A\subseteq\R^n$，定义其 \textbf{Lebesgue 外测度} $m^*(A)\in[0,+\infty]$ 为所有盖住 $A$ 的可数开盒覆盖之总体积的下确界：
+\[
+ m^*(A):=\inf\left\{\sum_{j=1}^{\infty}|Q_j|:A\subseteq\bigcup_{j=1}^{\infty}Q_j,\ Q_j\text{ 为开盒或空集}\right\}.
+\]
+\end{definition}
+\end{courseconcept}
+
+为什么允许可数个盒子？§1.1 中，为了把有理数全部盖住又使总长任意小，我们给每个有理数分了一个区间。若只许用有限个区间覆盖 $[0,1]$ 中的有理数，它们的闭包之并是闭集，因而还得包含整个 $[0,1]$，总长至少为 $1$。另一方面，有限个盒子已经够用时，可以在后面补上空盒。特别地，全取空盒就得到 $m^*(\varnothing)=0$。即便 $A$ 无界，也能用 $(-k,k)^n$（$k=1,2,\dots$）把整个空间盖住，所以定义中总有覆盖可选。
+
+若 $m^*(A)<\infty$，不必找到总体积恰为 $m^*(A)$ 的覆盖。我们需要的是，给定任意误差 $\varepsilon>0$，都能找到一组覆盖 $A$ 的开盒，使 $\sum_j|Q_j|<m^*(A)+\varepsilon$。这正是取下确界的意思。
+
+下面先看外测度怎样随集合的包含、合并而变化，再检验它是否保留了通常的体积和刚体运动不变性。
+
+\subsection{性质一至四：零集、单调性、可数次可加性与开集包络}
+
+我们先来核验外测度最基本的四条集合运算性质，其中最后一条表明任意集合的外测度都可以用包含它的开集任意逼近。
+
+\begin{courseboard}
+\begin{proposition}[外测度的前四条性质]
+对 $\R^n$ 中的任意子集，Lebesgue 外测度 $m^*$ 满足：
+\begin{enumerate}
+  \item \textbf{可数集外测度为零：}若 $A$ 可数，则 $m^*(A)=0$；特别地单点集与有限集外测度为零。
+  \item \textbf{单调性：}若 $A\subseteq B$，则 $m^*(A)\le m^*(B)$。
+  \item \textbf{可数次可加性：}对任意集合列 $\{A_i\}_{i=1}^{\infty}$，有 $m^*\!\left(\bigcup_{i=1}^{\infty}A_i\right)\le\sum_{i=1}^{\infty}m^*(A_i)$。
+  \item \textbf{开集外包络：}对任意 $A\subseteq\R^n$，有
+  \[
+   m^*(A)=\inf\bigl\{m^*(G):G\supseteq A,\ G\text{ 为开集}\bigr\}.
+  \]
+\end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}用体积小于 $\varepsilon 2^{-j}$ 的开盒盖住第 $j$ 个点，即知可数集外测度为零。大集合的覆盖也能盖住小集合，给出单调性。合并各集合的近优覆盖就得到次可加性，把一个近优覆盖中的开盒取并就得到所需的开集。
+
+（1）空集的外测度已知为零。若 $A$ 非空且可数，把它写成 $A=\{x_1,x_2,\dots\}$，有限集可重复列举。任给 $\varepsilon>0$，对每个 $j$ 取含 $x_j$ 的小开盒 $Q_j$ 使 $|Q_j|<\varepsilon 2^{-j}$。这些开盒覆盖 $A$，故 $m^*(A)\le\sum_{j=1}^{\infty}|Q_j|<\varepsilon$。令 $\varepsilon\downarrow 0$ 即得 $m^*(A)=0$。
+
+（2）$B$ 的任意开盒覆盖同时也是 $A$ 的覆盖，对 $A$ 取下确界时，可供选择的覆盖更多，故 $m^*(A)\le m^*(B)$。
+
+（3）若右端级数 $\sum_{i=1}^{\infty}m^*(A_i)=+\infty$，不等式平凡成立。下设右端有限（特别地每个 $m^*(A_i)<\infty$）。任给 $\varepsilon>0$，对每个 $i$ 选 $A_i$ 的开盒覆盖 $\{Q_{ij}\}_{j=1}^{\infty}$ 使得 $\sum_{j=1}^{\infty}|Q_{ij}|<m^*(A_i)+\varepsilon 2^{-i}$。全体二重指标 $(i,j)$ 构成可数集，所有 $Q_{ij}$ 合起来覆盖 $\bigcup_{i=1}^{\infty}A_i$，于是
+\[
+ m^*\!\left(\bigcup_{i=1}^{\infty}A_i\right)
+ \le \sum_{i=1}^{\infty}\sum_{j=1}^{\infty}|Q_{ij}|
+ \le \sum_{i=1}^{\infty}\bigl(m^*(A_i)+\varepsilon 2^{-i}\bigr)
+ =\sum_{i=1}^{\infty}m^*(A_i)+\varepsilon.
+\]
+令 $\varepsilon\downarrow0$ 即得所求。这里把第 $i$ 个集合的误差限为 $\varepsilon 2^{-i}$，总误差就不超过 $\varepsilon$。若每项都允许多出 $\varepsilon$，就无法控制相加后的误差。
+
+（4）每个包含 $A$ 的开集都至少有 $A$ 那么大的外测度，所以 $m^*(A)\le\inf_{G\supseteq A\text{ 开}}m^*(G)$；若 $m^*(A)=+\infty$ 则已相等。设 $m^*(A)<\infty$，任给 $\varepsilon>0$，先按定义取 $A$ 的开盒覆盖 $\{Q_j\}$ 使 $\sum_j|Q_j|<m^*(A)+\varepsilon$，再令 $G:=\bigcup_{j=1}^{\infty}Q_j$。开盒的任意并仍是开集，且 $\{Q_j\}$ 同时是 $G$ 的一个覆盖，于是
+\[
+ m^*(A)\le m^*(G)\le\sum_{j=1}^{\infty}|Q_j|<m^*(A)+\varepsilon.
+\]
+令 $\varepsilon\downarrow 0$ 即得等号。
+\end{proof}
+
+\subsection{性质五：正距离下的分离可加性}
+
+仅有 $E_1\cap E_2=\varnothing$，能否保证 $m^*(E_1\cup E_2)=m^*(E_1)+m^*(E_2)$？后面会用 Vitali 集和它的一个可测外包络给出反例。若两集之间隔着一段正距离，情况便不同。只要让覆盖盒足够小，盖住一边的盒子就不会同时碰到另一边。这一观察也是稍后证明闭集可测的起点。
+
+\begin{courseboard}
+\begin{proposition}[分离可加性]\label{prop:sep-add}
+设非空集合 $E_1,E_2\subseteq\R^n$ 之间的欧氏距离严格为正：
+\[
+ \rho:=d(E_1,E_2):=\inf_{x\in E_1,\ y\in E_2}|x-y|>0.
+\]
+则 $m^*(E_1\cup E_2)=m^*(E_1)+m^*(E_2)$。
+\end{proposition}
+\end{courseboard}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82,font=\small,>=Stealth]
+  \draw[thick] plot[smooth cycle,tension=0.75] coordinates {(-3.5,-0.7) (-3.6,0.3) (-2.7,0.95) (-1.8,0.65) (-1.5,-0.1) (-2.45,-0.9)};
+  \draw[thick] plot[smooth cycle,tension=0.8] coordinates {(1.18,-0.85) (1.12,0.15) (1.8,0.83) (2.95,0.6) (3.18,-0.15) (2.5,-0.9)};
+  \node at (-2.58,-0.04) {$E_1$};
+  \node at (2.18,-0.06) {$E_2$};
+  \draw[<->,accentblue] (-1.48,-0.13)--(1.07,-0.13) node[midway,above]{$\rho$};
+  \foreach \x/\y in {-3.64/0.06,-3.11/0.65,-2.03/0.47,-1.64/-0.43,1.05/0.08,1.54/0.59,2.64/0.41,2.57/-0.95}{
+    \draw[accentblue!70,dashed] (\x,\y) rectangle ++(0.45,0.43);
+  }
+\end{tikzpicture}
+
+{\small 一旦限制覆盖盒的直径小于 $\rho=d(E_1,E_2)$，每个小盒最多只能触碰 $E_1$ 与 $E_2$ 之一。}
+\end{center}
+
+\begin{proof}
+\textbf{思路：}次可加性已给出一个方向。反过来，若每个覆盖盒的直径都小于两集合间的距离 $\rho$，它就至多碰到其中一个集合，覆盖也就能按两集合分开。
+
+为使这个想法成立，需要先证一件事：给定 $\delta>0$，若只准用直径小于 $\delta$ 的开盒覆盖 $A$，所得下确界 $m_\delta^*(A)$ 仍等于 $m^*(A)$。
+
+怎样用边长控制直径？若各边长为 $\ell_1,\ldots,\ell_n$，直径就是 $\bigl(\sum_{\nu=1}^n\ell_\nu^2\bigr)^{1/2}$。所以令每条边都短于 $\delta/\sqrt n$ 是充分条件。若只要求各边短于 $\delta/3$，在 $n=9$ 时直径仍严格小于 $\delta$，但在 $n\ge10$ 时，边长都很接近 $\delta/3$ 的立方体就可能超过这个直径上界。
+
+限制直径后能选的覆盖少了，所以 $m^*(A)\le m_\delta^*(A)$。若左边是无穷大，两边就已相等。设 $m^*(A)<\infty$，任给 $\varepsilon>0$，取总体积小于 $m^*(A)+\varepsilon$ 的开盒覆盖 $\{Q_i\}_{i=1}^{\infty}$。略去空盒，对第 $i$ 个开盒 $Q_i=\prod_{\nu=1}^n(a_\nu,b_\nu)$，沿每条坐标轴将它的闭包等分为 $N_i$ 段，取充分大的正整数 $N_i$ 使每个闭小格的对角线严格小于 $\delta/2$；这得到 $N_i^n$ 个闭小格，体积之和精确等于 $|Q_i|$。由于闭小格改取内部会漏掉格线上的点，我们将每个闭小格各边向两端同心略微放大成开盒 $Q_{ij}$。因只有有限个（$N_i^n$ 个）小格，且体积随边长连续变化，可选放大倍数充分接近 $1$，同时保证
+\[
+ Q_i\subseteq\bigcup_{j=1}^{N_i^n}Q_{ij},\qquad
+ \diam(Q_{ij})<\delta,\qquad
+ \sum_{j=1}^{N_i^n}|Q_{ij}|<|Q_i|+\varepsilon 2^{-i}.
+\]
+
+\begin{center}
+\begin{tikzpicture}[x=0.84cm,y=0.64cm,font=\small,>=Stealth]
+  \draw[thick] (0,0) rectangle (5,3);
+  \foreach \x in {1,2,3,4}{\draw[black!40] (\x,0)--(\x,3);}
+  \foreach \y in {1,2}{\draw[black!40] (0,\y)--(5,\y);}
+  \draw[thick,dashed,accentblue] (1.90,0.90) rectangle (3.10,2.10);
+  \draw[->,accentblue] (5.45,1.65)--(3.12,1.65);
+  \node[right,align=left] at (5.45,1.65) {将每个小格略微放大为开盒\\以覆盖内部格线上的点};
+  \node at (0.5,2.5) {$Q_i$};
+\end{tikzpicture}
+\end{center}
+
+合并全部小盒得到 $A$ 的可数小直径覆盖，总体积小于 $\sum_i|Q_i|+\varepsilon<m^*(A)+2\varepsilon$。令 $\varepsilon\downarrow 0$ 即证 $m_\delta^*(A)=m^*(A)$。
+
+回到分离可加性：取 $0<\delta<\rho$，设 $\{Q_j\}$ 是 $E_1\cup E_2$ 的任意直径小于 $\delta$ 的开盒覆盖。若某 $Q_j$ 同时交 $E_1$ 与 $E_2$，则有 $x\in Q_j\cap E_1$ 与 $y\in Q_j\cap E_2$，导致 $\rho\le|x-y|\le\diam(Q_j)<\delta$，矛盾。记 $J_1=\{j:Q_j\cap E_1\ne\varnothing\}$、$J_2=\{j:Q_j\cap E_2\ne\varnothing\}$，则 $J_1\cap J_2=\varnothing$，且 $\{Q_j\}_{j\in J_1}$、$\{Q_j\}_{j\in J_2}$ 分别覆盖 $E_1,E_2$，于是
+\[
+ \sum_j|Q_j|\ge\sum_{j\in J_1}|Q_j|+\sum_{j\in J_2}|Q_j|\ge m^*(E_1)+m^*(E_2).
+\]
+对一切直径小于 $\delta$ 的覆盖取下确界，并借助 $m_\delta^*(E_1\cup E_2)=m^*(E_1\cup E_2)$，可得 $m^*(E_1\cup E_2)\ge m^*(E_1)+m^*(E_2)$。归纳可知，任意有限个两两距离为正的集合同样满足外测度可加性。
+\end{proof}
+
+\textbf{开盒覆盖与开立方体覆盖等价：}在定义外测度时，也可以只允许使用\textbf{坐标开立方体}来覆盖，所得下确界与 $m^*(A)$ 完全相同。只用立方体会减少可选的覆盖，所以下确界不会变小。要说明它也不会变大，对任意有界开盒 $Q_i=\prod_{\nu=1}^n(a_\nu,b_\nu)$，取边长为 $h$ 的标准立方网格，凡与 $\overline{Q}_i$ 相交的网格闭立方体全部落在 $\prod_{\nu=1}^n[a_\nu-h,b_\nu+h]$ 内。每个坐标方向上，相邻网格段仅端点重合，因此各段总长至多为相应的边长。把各方向的总长相乘，得这些闭立方体的总体积至多为 $\prod_{\nu=1}^n(b_\nu-a_\nu+2h)\to|Q_i|$（$h\downarrow 0$）。选充分小的 $h$ 再把每个闭立方体同心微放成开立方体，使超额体积小于 $\varepsilon 2^{-i}$，逐盒替换即可。这一等价性将在§5.6 证明 Lipschitz 映射的 Lusin $N$ 性质时用到。
+
+\subsection{性质六：刚体运动不变性与开盒的外测度}
+
+外测度是用覆盖的总体积来定义的。可以用许多小盒盖住一个大盒，这样会不会算出更小的值？坐标轴的方向若变了，可选的覆盖也跟着变，外测度会不会依赖这一选择？
+
+\begin{courseboard}
+\begin{proposition}[开盒的外测度与刚体运动不变性]
+对任意有界开盒 $Q=\prod_{\nu=1}^n(a_\nu,b_\nu)$，恒有 $m^*(Q)=|Q|$。进一步，对 $\R^n$ 中任意刚体运动 $\varphi$（平移、旋转、反射的复合）与任意子集 $A\subseteq\R^n$，有 $m^*(\varphi(A))=m^*(A)$。
+\end{proposition}
+\end{courseboard}
+
+对平移 $\varphi(x)=x+t$，不变性可以直接看出：把 $A$ 的任一开盒覆盖 $\{Q_j\}$ 整体平移为 $\{Q_j+t\}$，每个开盒边长与体积不变，覆盖一一对应，故外测度相等。一般刚体运动包含旋转，旋转后的开盒 $\varphi(Q_j)$ 不再与坐标轴平行，不能直接当作坐标开盒放入覆盖中；因此我们先通过坐标网格切分法严格证明 $m^*(Q)=|Q|$，再顺势导出旋转不变性。
+
+\begin{proof}[开盒外测度 $m^*(Q)=|Q|$ 与旋转不变性的证明]
+\textbf{思路：}先在开盒中放入紧闭盒，把可数覆盖化成有限覆盖，用同一张网格比较体积。旋转后盒子可能倾斜，再把网格加细，只须估计碰到边界的那一层小格。
+
+设 $Q=\prod_{\nu=1}^n(a_\nu,b_\nu)$。用 $Q$ 自身作覆盖得 $m^*(Q)\le|Q|$。要证反向不等式，就要对每个可数开盒覆盖证明总体积至少为 $|Q|$。为把这个问题转化为有限次比较，先在 $Q$ 里面取一个闭盒。
+
+任取紧闭盒 $K=\prod_{\nu=1}^n[\alpha_\nu,\beta_\nu]\subset Q$（$a_\nu<\alpha_\nu<\beta_\nu<b_\nu$），并任取 $Q$ 的一个可数开盒覆盖 $\{Q_j\}_{j=1}^{\infty}$。因 $K$ 紧致，由 Heine--Borel 定理只需有限个开盒 $Q_1,\dots,Q_N$ 即可覆盖 $K$。这里取内闭盒的用意正在于此。若让网格同时经过无穷多个盒子的边界，分点可能稠密，便无从逐格计数。现在只须证明\textbf{有限覆盖体积不等式}：$|K|\le\sum_{j=1}^N |Q_j|$。
+
+如何不依赖尚未建立的测度可加性来证这个有限覆盖不等式？将 $K$ 以及 $Q_1,\dots,Q_N$ 的所有端点坐标收集起来：对每个坐标方向 $\nu\in\{1,\dots,n\}$，把 $K$ 与各 $Q_j$ 在第 $\nu$ 轴上的全部左右端点按从小到大排成有限序列 $t_{\nu,0}<t_{\nu,1}<\dots<t_{\nu,M_\nu}$。这些坐标超平面把整个区域划成了有限个内部两两不相交的初等闭小格 $R_\lambda=\prod_{\nu=1}^n[t_{\nu,r_\nu-1},t_{\nu,r_\nu}]$。此时：
+\begin{itemize}
+  \item $K$ 恰好是若干个初等小格之并，且由乘法的分配律（逐坐标求和的乘积等于乘积的求和），$|K|=\sum_{R_\lambda\subseteq K}|R_\lambda|$；
+  \item 同样每个 $\overline{Q}_j$ 恰好是若干初等小格之并，且 $|Q_j|=\sum_{R_\lambda\subseteq\overline{Q}_j}|R_\lambda|$；
+  \item 因为 $K\subseteq\bigcup_{j=1}^N Q_j$，每个落在 $K$ 内的初等小格 $R_\lambda$ 必被至少一个 $\overline{Q}_j$ 包含：取 $R_\lambda$ 的中心点，它落在某个 $Q_j$ 内，而 $Q_j$ 的边界不在 $R_\lambda$ 内部，故整个 $R_\lambda\subseteq\overline{Q}_j$。
+\end{itemize}
+因此每个构成 $K$ 的小格 $R_\lambda$ 在 $\sum_{j=1}^N|Q_j|$ 中至少被计入一次，从而 $|K|\le\sum_{j=1}^N|Q_j|\le\sum_{j=1}^{\infty}|Q_j|$。对所有覆盖取下确界得 $|K|\le m^*(Q)$；最后让内闭盒 $K$ 的各面趋近 $Q$ 的各面（$\alpha_\nu\downarrow a_\nu,\beta_\nu\uparrow b_\nu$），即得 $|Q|\le m^*(Q)$，从而 $m^*(Q)=|Q|$。
+
+再看\textbf{旋转与反射}。这里先用多元微积分中平行多面体的 Jordan 体积公式。刚体运动的线性部分是正交矩阵，行列式的绝对值为 $1$，所以 $\varphi(Q)$ 的 Jordan 体积仍为 $|Q|$。取边长 $h$ 的坐标网格。完全落在 $\varphi(Q)$ 内的各个闭小格内部两两不交，体积和至多为 $|Q|$。其余与 $\varphi(Q)$ 相交的格子都碰到边界，下面说明它们的总体积趋于零。
+
+看其中一个面。它所在的超平面有一个非零的法向量，选法向量中一个非零的分量，例如第 $n$ 个，就能从平面方程中解出 $x_n=c+\sum_{i=1}^{n-1}a_i x_i$。把这个面投到前 $n-1$ 个坐标上。投影有界，所以每个方向至多跨过常数乘 $1/h$ 个格子，总共至多遇到 $C h^{-(n-1)}$ 个底格（$0<h<1$）。
+
+固定一个底格，其中各坐标的变化都不超过 $h$，故高度 $x_n$ 的变化不超过 $h\sum_i|a_i|$。把这个高度差除以格子的边长 $h$，再为上下端点各多算一格，就得到这一列中与该面相交的格子数的上界。它与 $h$ 无关。所有面只有有限个，所以边界格的总体积至多为 $C'h^{-(n-1)}h^n=C'h$。一维时只需考虑两个端点。
+
+因此，对覆盖中的每个 $Q_j$，先取足够细的网格，再把入选的有限个闭格略放大为开盒，便能用总体积小于 $|Q_j|+\varepsilon 2^{-j}$ 的坐标开盒覆盖 $\varphi(Q_j)$。合并覆盖、取下确界并令 $\varepsilon\downarrow0$，得 $m^*(\varphi(A))\le m^*(A)$。对逆运动施用同一不等式便得等号。若不预先使用 Jordan 体积公式，§5.6 还会从球覆盖直接得出这一结论，并证明一般的行列式伸缩律。
+\end{proof}
+
+\section{\texorpdfstring{Carathéodory 可测条件与 $\sigma$-代数}{Carathéodory 可测条件与 σ-代数}}
+
+相隔正距离时，两个集合的外测度之和等于并集的外测度。现在要找出这样的集合 $A$，用它切割任何测试集 $T$，即使两块间的距离为零，外测度仍能相加。
+
+
+
+\Needspace{8\baselineskip}
+\begin{courseconcept}
+\begin{definition}[Carathéodory 可测性 / Lebesgue 可测集]
+称子集 $A\subseteq\R^n$ 是 \textbf{Lebesgue 可测集}，若它对任意测试集 $T\subseteq\R^n$ 都满足 \textbf{Carathéodory 条件}：
+\[
+ m^*(T)=m^*(T\cap A)+m^*(T\cap A^c), \tag{C}
+\]
+其中 $A^c=\R^n\setminus A$。将 $\R^n$ 中全体 Lebesgue 可测集记为 $\mathcal{L}(\R^n)$（本节亦简记为 $\mathcal{A}$）。
+\end{definition}
+\end{courseconcept}
+
+次可加性总给出 (C) 中的“$\le$”，验证可测性只需证明“$\ge$”。若 $m^*(T)=+\infty$，次可加性迫使右边也是 $+\infty$，因而只需检验外测度有限的 $T$。这里没有要求 $T$ 可测。下一步要先按一个可测集把 $T$ 分开，再拿每一块作新的测试集，届时并不知道这些块是否可测。
+
+几何上也不要把 (C) 理解成要求两部分彼此分开。例如 $\Q$ 和 $\R\setminus\Q$ 在每个非空开区间里都有点，但 $m^*(T\cap\Q)=0$，由单调性与次可加性便有 $m^*(T\setminus\Q)=m^*(T)$。决定可测性的是分开覆盖时的总体积能否任意逼近原来的下确界。
+
+周民强等教材也用开集逼近来定义可测性，即对每个 $\varepsilon>0$ 都能找到开集 $G\supseteq A$ 使 $m^*(G\setminus A)<\varepsilon$。这里先用 (C) 推出可测集族对集合运算的封闭性，第~\ref{sec:regularity} 节再证明两种定义等价。
+
+\subsection{\texorpdfstring{从有限并到可数并：$\mathcal{L}(\R^n)$ 构成完备的 $\sigma$-代数}{从有限并到可数并：欧氏空间上的 Lebesgue 可测集构成完备的 σ-代数}}
+
+要在可测集上定义测度，先得保证两件事。把可测集列取并，所得的集合也应当可测。如果它们又两两不交，还要能把各自的测度相加。第一个要求关系到等式左边有没有定义，第二个才是数值上的等式。
+
+\begin{courseboard}
+\begin{theorem}[Lebesgue 可测集与 Lebesgue 测度]\label{thm:lebesgue-sigma}
+全体 Lebesgue 可测集 $\mathcal{A}=\mathcal{L}(\R^n)$ 构成 $\R^n$ 上的一个 $\sigma$-代数，包含一切零外测度集（及其所有子集）；将外测度限制到 $\mathcal{A}$ 上记为 $m:=m^*|_{\mathcal{A}}$，则 $m$ 满足可数可加性，称为 $\R^n$ 上的 \textbf{Lebesgue 测度}。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}每用一次可测条件，就能把测试集分成两部分。反复分割先处理有限并，再让互不相交的各块逐一加入，借外测度的次可加性处理可数并。最后单独检验零外测度集。
+
+\textbf{第一步：空集、全空间与补集封闭。}用空集或全空间切分 $T$，得到的都是 $T$ 和空集，故 $\varnothing,\R^n\in\mathcal{A}$。条件 (C) 对 $A$ 与 $A^c$ 完全对称，故 $A\in\mathcal{A}\Rightarrow A^c\in\mathcal{A}$。
+
+\textbf{第二步：有限并封闭与有限可加性。}设 $E,F\in\mathcal{A}$，任取测试集 $T\subseteq\R^n$。先用 $E$ 切开 $T$，再以 $T\cap E$ 与 $T\cap E^c$ 为测试集，分别对 $F$ 使用 (C)，得到
+\begin{align*}
+ m^*(T)
+ &=m^*(T\cap E)+m^*(T\cap E^c)\\
+ &=m^*(T\cap E\cap F)+m^*(T\cap E\cap F^c)
+   +m^*(T\cap E^c\cap F)+m^*(T\cap E^c\cap F^c)\\
+ &\ge m^*\bigl(T\cap(E\cup F)\bigr)+m^*\bigl(T\cap(E\cup F)^c\bigr).
+\end{align*}
+最后一步把前三块并成 $T\cap(E\cup F)$ 用了次可加性，而第四块恰为 $T\cap(E\cup F)^c$。反向不等式由次可加性自动成立，故 $E\cup F\in\mathcal{A}$。由 De Morgan 律和补集封闭，有限交、差集也均在 $\mathcal{A}$ 中。特别地，若 $E,F\in\mathcal{A}$ 且 $E\cap F=\varnothing$，在 $E$ 的条件 (C) 中取测试集 $T=E\cup F$，可得有限可加性 $m^*(E\cup F)=m^*(E)+m^*(F)$。
+
+\textbf{第三步：可数并封闭与可数可加性。}设 $A_1,A_2,\dots\in\mathcal{A}$。同一个点可能属于多个 $A_j$。为使它只被计入一次，把它分给最先含有它的那个集合。于是令
+\[
+ E_1:=A_1,\qquad E_j:=A_j\setminus\bigcup_{i=1}^{j-1}A_i\quad(j\ge 2),
+ \qquad S_k:=\bigsqcup_{j=1}^{k}E_j,\qquad S:=\bigcup_{j=1}^{\infty}A_j=\bigsqcup_{j=1}^{\infty}E_j.
+\]
+由第二步，每个 $E_j$ 与每个有限并 $S_k$ 皆属于 $\mathcal{A}$。给定任意测试集 $T$，还不能对 $T\cap E_j$ 直接用有限可加性，因为 $T$ 未必可测。好在 $E_j$ 本身可测，能用它切开任意测试集。对 $k$ 归纳，可得
+\[
+ m^*(T\cap S_k)=\sum_{j=1}^{k}m^*(T\cap E_j).
+\]
+$k=1$ 时两端相同。若 $k\ge2$，以 $T\cap S_k$ 为测试集、用 $E_k\in\mathcal{A}$ 作分割，因 $(T\cap S_k)\cap E_k=T\cap E_k$ 且 $(T\cap S_k)\cap E_k^c=T\cap S_{k-1}$，故 $m^*(T\cap S_k)=m^*(T\cap E_k)+m^*(T\cap S_{k-1})$。
+
+现在用 $S_k$ 分割 $T$。虽然 $T\setminus S_k$ 递减，但还没有证明它的外测度会趋于 $m^*(T\setminus S)$。所需的只是一个下界，可以直接用 $T\setminus S_k\supseteq T\setminus S$ 把余项换成与 $k$ 无关的量：
+\[
+ m^*(T)=m^*(T\cap S_k)+m^*(T\setminus S_k)
+       \ge \sum_{j=1}^{k}m^*(T\cap E_j)+m^*(T\setminus S).
+\]
+左边与最后一项均不依赖 $k$。令 $k\to\infty$，对非负部分和取极限，再由可数次可加性得
+\[
+ m^*(T)\ge \sum_{j=1}^{\infty}m^*(T\cap E_j)+m^*(T\setminus S)
+       \ge m^*(T\cap S)+m^*(T\setminus S). \tag{$*$}
+\]
+这就证明了 $S\in\mathcal{A}$，故 $\mathcal{A}$ 是 $\sigma$-代数。同一个估计也给出可数可加性。对任意两两不交的可测集列 $\{E_j\}_{j=1}^{\infty}$，在不等式 $(*)$ 中直接取测试集 $T=S=\bigsqcup_{j=1}^{\infty}E_j$，得 $m^*(S)\ge\sum_{j=1}^{\infty}m^*(E_j)+0$；再与外测度的可数次可加性 $m^*(S)\le\sum_{j=1}^{\infty}m^*(E_j)$ 合并，可得可数可加性 $m(\bigsqcup_{j=1}^{\infty}E_j)=\sum_{j=1}^{\infty}m(E_j)$。
+
+\textbf{第四步：零外测度集自动可测（完备性）。}若 $m^*(N)=0$，对任意测试集 $T$ 由单调性有
+\[
+ m^*(T\cap N)+m^*(T\cap N^c)\le m^*(N)+m^*(T)=0+m^*(T)=m^*(T),
+\]
+故 $N\in\mathcal{A}$。由单调性，零测集 $N$ 的任意子集也有外测度零，从而同样可测。这一性质称为 Lebesgue 测度的\textbf{完备性}。
+\end{proof}
+
+外测度在刚体运动下不变，因而可测性也保持。若 $A$ 可测、$\varphi$ 是刚体运动，对任意 $T$ 将 (C) 用于测试集 $\varphi^{-1}(T)$。因 $\varphi$ 是双射，再对各部分施以 $\varphi$ 就得到 $\varphi(A)$ 满足 (C)，故 $m(\varphi(A))=m(A)$。
+
+\section{从外测度证明闭集与 Borel 集可测}
+
+给定一个闭集 $F$，如何检查它满足刚才的判据？这个问题一旦解决，开集作为闭集的补集也就可测了。又因为可测集对取补和可数并封闭，所有 Borel 集，包括常用的矩体，也都可测。先画一条直线，取 $F=(-\infty,0]$。右边的点没有一个碰到 $F$，右半轴到 $F$ 的距离却是零。把 $(0,1/k)$ 暂时拿走，余下的右半轴就有了足够的间隔。一般的闭集怎样照做？
+
+空集与全空间已经可测。对其余闭集 $F$，我们要证明，对任意测试集 $T$ 都有 $m^*(T)\ge m^*(T\cap F)+m^*(T\cap F^c)$。若想用分离可加性（§4.2 命题~\ref{prop:sep-add}），困难在于 $T\cap F$ 与 $T\cap F^c$ 之间的距离可能是零。
+
+先暂时去掉 $F$ 外面紧靠边界的部分，只保留 $D_k=\{x\in F^c:d(x,F)\ge 1/k\}$。现在 $T\cap F$ 与 $T\cap D_k$ 至少相距 $1/k$。它们的并包含在 $T$ 中，由单调性和分离可加性便有
+\[
+ m^*(T)\ge m^*(T\cap F)+m^*(T\cap D_k).
+\]
+现在只需回答一个问题。当 $k\to\infty$ 时，递增集列 $T\cap D_k\uparrow T\cap F^c$ 的\textbf{外测度}是否确实收敛到 $m^*(T\cap F^c)$？这里用到了 $F$ 闭，每个 $x\notin F$ 都与 $F$ 相距一个正数，故总能取到 $1/k\le d(x,F)$。但由于 $T$ 任意，$T\cap D_k$ 未必可测，不能直接使用测度的连续性。以下两个关于外测度的引理解决这一问题。
+
+\subsection{两个关于外测度的可加性事实}
+
+在没有可测性护航时，外测度要怎样才能把有限可加推进到可数可加，又怎样利用正距离把集合切开？下面先准备两条只依赖外测度定义的工具引理。
+
+\begin{courseboard}
+\begin{lemma}[事实一：指定列上的有限可加推出可数可加]
+设 $\{A_j\}_{j=1}^{\infty}$ 是一列两两不相交的集合（不必可测）。如果 $m^*$ 对这列集合的任意有限子族均可加，则它对整列也可数可加：$m^*(\bigsqcup_{j=1}^{\infty}A_j)=\sum_{j=1}^{\infty}m^*(A_j)$。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+由单调性与有限可加性，对每个 $N\ge 1$ 有 $m^*(\bigcup_{j=1}^{\infty}A_j)\ge m^*(\bigcup_{j=1}^{N}A_j)=\sum_{j=1}^{N}m^*(A_j)$。令 $N\to\infty$ 得 $m^*(\bigcup_{j=1}^{\infty}A_j)\ge\sum_{j=1}^{\infty}m^*(A_j)$；反向不等式恒由可数次可加性保证，故取等。（无论级数有限或 $+\infty$ 均成立。）
+\end{proof}
+
+回到递增的集合列。要知道 $E_k$ 是否已经覆盖了 $E$ 的绝大部分，可以把还没有覆盖的点按“在哪一步首次出现”分层。如果所有层的外测度之和有限，后面剩下的各层加起来就会越来越小。困难是相邻两层可能紧贴，不能直接把它们的外测度相加来估计这个和。下面允许把层分组，只在每组内部用可加性。
+
+\begin{courseboard}
+\begin{lemma}[事实二：有限分组可加时的外测度下连续]\label{lem:fact2}
+设任意集合列 $E_1\subseteq E_2\subseteq\cdots$ 递增至 $E=\bigcup_{k=1}^{\infty}E_k$，记差层 $A_k:=E_{k+1}\setminus E_k$（$k\ge 1$）。若所有差层 $\{A_k\}_{k=1}^{\infty}$ 可划分为\textbf{有限}多个组 $P_1,\dots,P_q$，使 $m^*$ 在每一组内对任意有限个差层均可加，则
+\[
+ \lim_{k\to\infty}m^*(E_k)=m^*(E).
+\]
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}记 $c=\lim_k m^*(E_k)$。若 $c$ 无穷大，结论由单调性得到。若 $c$ 有限，由组内有限可加性，每组差层的外测度部分和至多为 $c$。组数有限，各组尾和之和趋于零，故 $m^*(E\setminus E_k)\to0$。再用次可加性夹出所求极限。
+
+数列 $m^*(E_k)$ 单调递增，记其极限为 $c=\lim_{k\to\infty}m^*(E_k)\le m^*(E)$。若 $c=+\infty$，等号已成立。下设 $c<\infty$。
+
+先固定某一组 $P_r$（$1\le r\le q$）与任意有限截断指标 $N$。因为所有 $j<N$ 的差层 $A_j=E_{j+1}\setminus E_j$ 都包含于 $E_N$，对落入 $P_r$ 组的那些 $A_j$ 应用组内有限可加性，得
+\[
+ \sum_{\substack{1\le j<N\\A_j\in P_r}}m^*(A_j)
+ =m^*\!\left(\bigcup_{\substack{1\le j<N\\A_j\in P_r}}A_j\right)
+ \le m^*(E_N)\le c.
+\]
+令 $N\to\infty$，可知每一组内的非负级数 $\sum_{A_j\in P_r}m^*(A_j)\le c<\infty$ 皆收敛，因而其尾和趋于零。因为只有\textbf{有限}个组，把全部 $q$ 个组的尾和加起来依然趋于零。于是由 $E\setminus E_k=\bigcup_{j\ge k}A_j$ 及可数次可加性：
+\[
+ 0\le m^*(E\setminus E_k)
+ \le \sum_{r=1}^{q}\ \sum_{\substack{j\ge k\\A_j\in P_r}}m^*(A_j)
+ \longrightarrow 0\qquad(k\to\infty).
+\]
+最后由 $m^*(E_k)\le m^*(E)\le m^*(E_k)+m^*(E\setminus E_k)$（用加法避开未验证的减法）令 $k\to\infty$，即得 $\lim_{k\to\infty}m^*(E_k)=m^*(E)$。
+\end{proof}
+
+\subsection{Carathéodory 引理与闭集、Borel 集的可测性}
+
+有了上面两条可加性事实，把距离边界 $1/k$ 的区域按奇偶环层拆开，就能证明外测度沿递增内缩列确实连续，从而一举确立所有闭集与 Borel 集的可测性。
+
+\begin{courseboard}
+\begin{lemma}[Carathéodory 引理：逐环逼近开集边界]\label{lem:caratheodory}
+设 $G\subseteq\R^n$ 为开集，$E\subseteq G$ 为任意子集。令
+\[
+ E_k:=\{x\in E:d(x,G^c)\ge 1/k\}\qquad(k=1,2,\dots),
+\]
+其中若 $G=\R^n$ 则约定 $d(x,\varnothing)=+\infty$（此时 $E_k=E$ 结论平凡）。则 $E_k\uparrow E$ 且 $\lim_{k\to\infty}m^*(E_k)=m^*(E)$。
+\end{lemma}
+\end{courseboard}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.84,font=\small,>=Stealth]
+  \draw[thick] (0,0) ellipse (2.75 and 1.18);
+  \draw[black!70] (0,0) ellipse (2.44 and 1.01);
+  \draw[black!70] (0,0) ellipse (2.06 and 0.82);
+  \draw[fill=accentblue!12] (0,0) ellipse (1.52 and 0.56);
+  \node at (0,0) {$E_1$};
+  \draw[<-,accentblue] (1.76,0.02)--(3.1,0.92) node[right]{$A_1=E_2\setminus E_1$};
+  \draw[<-,black!75] (2.22,-0.08)--(3.1,0.22) node[right]{$A_2=E_3\setminus E_2$};
+  \draw[<-,accentblue] (2.56,-0.14)--(3.1,-0.48) node[right]{$A_3=E_4\setminus E_3$};
+  \node at (-3.35,0.75) {$G=E$};
+\end{tikzpicture}
+
+{\small 按到 $G^c$ 的距离分层。差层 $A_k=E_{k+1}\setminus E_k$ 中，编号同奇偶的两层至少隔着一层。}
+\end{center}
+
+\begin{proof}
+\textbf{思路：}要对差层用上一条引理，就得让同一组中的层能够分别计量。相邻的层可能紧贴着，把它们分进不同的组，便能用两层之间空出的距离来保证可加性。
+
+设 $G\ne\R^n$，故 $G^c$ 非空闭。对任意 $x\in E\subseteq G$，因 $G$ 开，存在小球落于 $G$ 内，故 $d(x,G^c)>0$，从而对充分大的 $k$ 有 $x\in E_k$，即 $E_k\uparrow E$。
+
+考察差层（“环”）$A_k:=E_{k+1}\setminus E_k$：对任意 $x\in A_k$，恰有 $\frac{1}{k+1}\le d(x,G^c)<\frac{1}{k}$。相邻两环 $A_k$ 与 $A_{k+1}$ 可能紧贴，但只要隔开一层（$j\ge k+2$），任取非空层中的 $x\in A_k$ 与 $y\in A_j$，由§3.5 距离函数的 $1$-Lipschitz 性，两点到闭集的距离之差不超过两点间距，故
+\[
+ |x-y|\ge d(x,G^c)-d(y,G^c)>\frac{1}{k+1}-\frac{1}{k+2}>0.
+\]
+于是把全部差层分成\textbf{奇数环} $\{A_1,A_3,A_5,\dots\}$ 与\textbf{偶数环} $\{A_2,A_4,A_6,\dots\}$ 两组（共 $q=2$ 组）：每组内任意两个不同的非空环距离皆严格为正（空环外测度为 $0$，不影响可加性）。在同一组中选出有限个非空环（至少两个）时，任一环与其余各环的并之间的距离就是有限个正数的最小值，仍为正。因此可以逐个分出这些环，反复用分离可加性（§4.2 命题~\ref{prop:sep-add}）。不同组之间无须相隔正距离。应用引理~\ref{lem:fact2}（事实二），即得 $\lim_{k\to\infty}m^*(E_k)=m^*(E)$。
+\end{proof}
+
+有了这条向边界逐层逼近的 Carathéodory 引理，检验任意闭集的可测性便水到渠成，整个 Borel 集族也随之落入 Lebesgue 可测集之中。
+
+\begin{courseboard}
+\begin{theorem}[闭集、开集与 Borel 集皆 Lebesgue 可测]\label{thm:borel-meas}
+$\R^n$ 中每个闭集、每个开集、乃至每个 Borel 集都是 Lebesgue 可测集，即 $\mathcal{B}(\R^n)\subseteq\mathcal{L}(\R^n)$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}闭集与它的补集往往紧挨在一起，无法直接用§4.2 的分离可加性。先从补集中去掉贴近闭集的一层，再用本节的 Carathéodory 引理让这一层逐渐变薄。
+
+设 $F\subseteq\R^n$ 为闭集（$F=\varnothing$ 或 $\R^n$ 平凡），任取测试集 $T\subseteq\R^n$。令 $G:=F^c$（开集），并令 $D_k:=\{x\in F^c:d(x,F)\ge 1/k\}$。那么 $T\cap F$ 与 $T\cap D_k$ 之间的距离至少为 $1/k>0$（有一者为空则平凡）。由单调性与分离可加性，
+\[
+ m^*(T)\ge m^*\bigl((T\cap F)\cup(T\cap D_k)\bigr)=m^*(T\cap F)+m^*(T\cap D_k).
+\]
+在§4.4 Carathéodory 引理~\ref{lem:caratheodory} 中取 $G=F^c$、$E=T\cap F^c$，引理中按距离截出的集合恰好是 $E_k=T\cap D_k$。令 $k\to\infty$，可得 $m^*(T)\ge m^*(T\cap F)+m^*(T\cap F^c)$，故 $F\in\mathcal{L}(\R^n)$。
+
+因 $\mathcal{L}(\R^n)$ 对补封闭，一切开集皆可测；又 $\mathcal{B}(\R^n)$ 是包含全体开集的最小 $\sigma$-代数，故 $\mathcal{B}(\R^n)\subseteq\mathcal{L}(\R^n)$。
+\end{proof}
+
+\begin{remark}
+从分离可加性推到 Borel 集可测，除外测度的基本性质外，只用到了正距离可加性和距离函数的 $1$-Lipschitz 性。满足正距离可加性的外测度称为\textbf{度量外测度}（metric outer measure）。因此同一论证在一般度量空间也成立，例如可用它证明 Borel 集对 Hausdorff 外测度可测。
+\end{remark}
+
+\section{Lebesgue 测度的正则性}\label{sec:regularity}
+
+一个可测集可能没有内点，也未必是闭集。我们能否从外面用开集、从里面用闭集逼近它？要先分清两个要求。给定 $E\subseteq G$，说 $m(G)$ 与 $m^*(E)$ 相近，是在比较两个数。说 $m^*(G\setminus E)$ 很小，才是在估计多盖了多少。前一个要求对任意有限外测度集都能做到，后一个要求恰好能刻画可测性。用开集和闭集进行这样的逼近，称为测度的\textbf{正则性}（regularity）。尤其当 $E$ 和 $G$ 测度都无穷时，两个数相等几乎没有告诉我们什么。比如取 $E=[0,\infty)$、$G=\R$，多盖的负半轴也有无穷长。
+
+\subsection{\texorpdfstring{任意集合的等测 $G_\delta$ 包与差集的外测度}{任意集合的等测 Gδ 包与差集的外测度}}
+
+开集已经知道可测，所以外测度的开集包络公式可以写成 $m^*(E)=\inf\{m(U):U\supseteq E,\ U\text{ 开}\}$。开集 $U$ 的测度可以任意接近这个下确界。如果允许把可数个这样的开集取交，能不能恰好取到它？
+
+\begin{courseboard}
+\begin{proposition}[\texorpdfstring{任意集合的等测 $G_\delta$ 包}{任意集合的等测 Gδ 包}]
+对任意集合 $E\subseteq\R^n$（不必可测），存在 $G_\delta$ 集 $G\supseteq E$ 使得 $m(G)=m^*(E)$。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}一个开集的测度可以任意接近外测度，却未必恰好相等。取误差趋零的一列开集，再取交集，就能保留每一个上界。
+
+若 $m^*(E)=+\infty$，直接取 $G=\R^n$ 即可。若 $m^*(E)<\infty$，对每个 $k\ge 1$ 取开集 $U_k\supseteq E$ 使 $m(U_k)<m^*(E)+1/k$，令 $G:=\bigcap_{k=1}^{\infty}U_k$。则 $G$ 为 $G_\delta$ 集且 $E\subseteq G\subseteq U_k$，故对一切 $k$ 有 $m^*(E)\le m(G)\le m(U_k)<m^*(E)+1/k$。令 $k\to\infty$ 即得 $m(G)=m^*(E)$。
+\end{proof}
+
+\begin{remark}[等测包与原集合相差多少]
+仅凭外测度相等，不能断定多出的部分是零测集：
+\[
+ m(G)=m^*(E)\quad\nRightarrow\quad m^*(G\setminus E)=0.
+\]
+若 $E$ 可测且测度有限，便能在 $m(G)=m(E)+m(G\setminus E)$ 中相减。若两者同为无穷大，单凭数值相等仍不足够，例如 $E=[0,+\infty)$、$G=\R$。
+\end{remark}
+
+\textbf{不交集的外测度未必可加：}取前面构造的 Vitali 集 $V\subseteq(0,1)$。若 $V$ 可测，则各有理平移也可测，§4.1 的长度矛盾就会重现。因此 $V$ 不可测。取它的等测 $G_\delta$ 包 $G$，有 $m(G)=m^*(V)<\infty$。若 $m^*(G\setminus V)=0$，则 $G\setminus V$ 可测，$V=G\setminus(G\setminus V)$ 也可测，矛盾。由此得到前面所说的两个不交集合的反例：
+\[
+ m^*(V)+m^*(G\setminus V)>m(G)=m^*\bigl(V\cup(G\setminus V)\bigr).
+\]
+
+\subsection{可测集的等价刻画：开外逼近、闭内逼近与 Borel 夹逼}
+
+上面的例子提醒我们，想用开集判断 $E$ 是否可测，就要直接量出多盖的部分 $G\setminus E$。此时连 $E$ 是否可测都还不知道，所以要用外测度来量这部分。若再对 $E^c$ 也这样做一次，取补集就能从里面逼近 $E$。
+
+\Needspace{13\baselineskip}
+\begin{courseboard}
+\begin{theorem}[Lebesgue 可测集的正则性与结构刻画]\label{thm:regularity}
+设 $E\subseteq\R^n$，以下六个条件彼此等价：
+\begin{enumerate}
+  \item $E$ 是 Lebesgue 可测集；
+  \item \textbf{（开集外逼近）}对任意 $\varepsilon>0$，存在开集 $G\supseteq E$ 使 $m^*(G\setminus E)<\varepsilon$；
+  \item \textbf{（$G_\delta$ 减零集）}存在 $G_\delta$ 集 $G\supseteq E$ 使 $m^*(G\setminus E)=0$；
+  \item \textbf{（闭集内逼近）}对任意 $\varepsilon>0$，存在闭集 $F\subseteq E$ 使 $m^*(E\setminus F)<\varepsilon$；
+  \item \textbf{（$F_\sigma$ 并零集）}存在 $F_\sigma$ 集 $F\subseteq E$ 使 $m^*(E\setminus F)=0$；
+  \item \textbf{（Borel 对称差逼近）}存在 Borel 集 $B\subseteq\R^n$ 使 $m^*(E\symd B)=0$。
+\end{enumerate}
+特别地，若以 $\mathcal{N}$ 记全体零外测度集、$\mathcal{O}$ 记全体欧氏开集，则
+\[
+ \mathcal{L}(\R^n)=\sigma\bigl(\mathcal{B}(\R^n)\cup\mathcal{N}\bigr)=\sigma(\mathcal{O}\cup\mathcal{N}).
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}有限测度时，用开集外包络控制多盖的部分。测度无穷时，先对 $E\cap B_k(0)$ 分别作开集逼近，误差小于 $\varepsilon 2^{-k}$，再将这些开集取并。取补可转为闭集内逼近，取可数交或并可得到 $G_\delta$ 与 $F_\sigma$ 刻画。
+
+（1）$\Rightarrow$（2）。要从总测度中扣掉 $m(E)$，关键在于 $m(E)$ 是否有限。无界集也可能有有限测度，因此分以下两种情形。
+\begin{itemize}
+  \item 若 $m(E)<\infty$，由开集外包络取开集 $G\supseteq E$ 使 $m(G)<m(E)+\varepsilon$。因 $E,G$ 均可测，有 $m(G)=m(E)+m(G\setminus E)$，有限数相减即得 $m(G\setminus E)<\varepsilon$。
+  \item 若 $m(E)=\infty$，不能直接相减。先令 $E_k=E\cap B_k(0)$，其中 $k=1,2,\dots$。每个 $E_k$ 都可测，且包含在一个有界开盒中。对它用有限测度情形，选开集 $G_k\supseteq E_k$，使 $m(G_k\setminus E_k)<\varepsilon 2^{-k}$。
+
+  令 $G=\bigcup_kG_k$。由于每个 $x\in E$ 总会落在某个 $E_k$ 里，$G$ 是包含 $E$ 的开集。反过来，若 $x\in G\setminus E$，选一个含 $x$ 的 $G_k$。由 $x\notin E$ 得 $x\notin E_k$，所以 $x\in G_k\setminus E_k$。即使这些差集互有重叠，次可加性也给出
+  \[
+   m(G\setminus E)\le\sum_{k=1}^{\infty}m(G_k\setminus E_k)<\sum_{k=1}^{\infty}\frac{\varepsilon}{2^k}=\varepsilon.
+  \]
+\end{itemize}
+
+（2）$\Rightarrow$（3）：对每个 $k\ge 1$ 取开集 $U_k\supseteq E$ 使 $m^*(U_k\setminus E)<1/k$，令 $G:=\bigcap_{k=1}^{\infty}U_k$。则 $G$ 是 $G_\delta$ 集且对一切 $k$ 有 $m^*(G\setminus E)\le m^*(U_k\setminus E)<1/k$，故 $m^*(G\setminus E)=0$。
+
+注意取并、取交的区别。上一步要把分散在各个球里的点都盖住，所以取并，误差要能求和。这一步每个开集都已盖住整个 $E$，取交后仍盖住 $E$，而多盖的部分小于任意一个误差上界。因此 $1/k$ 趋于零就够了。
+
+（3）$\Rightarrow$（1）：因 $G$ 为 $G_\delta$ 集，且 $N:=G\setminus E$ 外测度为零，两者皆可测，故 $E=G\setminus N$ 必可测。
+
+（1）$\Rightarrow$（4）$\Rightarrow$（5）$\Rightarrow$（1）。若 $E$ 可测，对 $E^c$ 应用（2），取得开集 $U\supseteq E^c$。令 $F=U^c$，就有 $F$ 闭、$F\subseteq E$。原来多盖的部分现在恰好是漏掉的部分，即 $E\setminus F=U\setminus E^c$，其外测度小于 $\varepsilon$。这就得到（4）。
+
+由（4）取闭集 $F_k\subseteq E$ 满足 $m^*(E\setminus F_k)<1/k$。令 $F=\bigcup_k F_k$，则 $F$ 是 $F_\sigma$ 集，且 $E\setminus F$ 包含在每个 $E\setminus F_k$ 中，因而外测度为零。这就得到（5）。反过来，由（5）把 $E$ 写成 $F\cup(E\setminus F)$，前者是 Borel 集，后者是零测集，故 $E$ 可测。
+
+（1）$\Leftrightarrow$（6）。若 $E$ 可测，由（3）取 $B=G$，则 $E\symd B=G\setminus E$ 的外测度为零。反过来，设 $N=E\symd B$ 外测度为零。$N$ 记录了哪些点在 $E$ 与 $B$ 中的归属不同。从 $B$ 中去掉属于 $N$ 的点，再补进 $N$ 中原来不属于 $B$ 的点，就还原了 $E$。因此 $E=(B\setminus N)\cup(N\setminus B)$ 可测。
+
+把（3）与（5）放在一起还能看到，$F\subseteq E\subseteq G$，并且整个夹层 $G\setminus F=(G\setminus E)\cup(E\setminus F)$ 都是零测的。即使不预先知道 $E$ 可测，只要有这样的 Borel 集 $F,G$ 夹住它，也能从 $E\setminus F\subseteq G\setminus F$ 和完备性推出 $E$ 可测。
+
+最后，$\mathcal{L}(\R^n)$ 是包含所有 Borel 集和零测集的 $\sigma$-代数。反过来，（5）说明只需把一个 Borel 集与一个零测集取并，就能得到任意可测集。这就证明了第一个 $\sigma$-代数等式，第二个则由 $\mathcal B(\R^n)=\sigma(\mathcal O)$ 得到。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.78cm,font=\small]
+  \draw[rounded corners=6pt,thick] (0,-1.0) rectangle (6.05,1.0);
+  \draw[rounded corners=3pt,accentblue,thick] (0.28,-0.70) rectangle (4.15,0.70);
+  \draw[fill=accentblue!14] (0.56,-0.42) rectangle (2.68,0.42);
+  \node at (1.62,0) {$F$ ($F_\sigma$)};
+  \node[accentblue] at (3.41,0) {$E$};
+  \node at (5.10,0) {$G$ ($G_\delta$)};
+\end{tikzpicture}
+
+{\small 可测集 $E$ 可被夹在 $F_\sigma$ 集 $F$ 与 $G_\delta$ 集 $G$ 之间，且整个夹层 $G\setminus F$ 为零测集。}
+\end{center}
+
+\subsection{紧集的内逼近}
+
+把闭集与越来越大的闭盒相交，便得到一列递增的紧集。这样能用紧子集的测度从下逼近 $m(E)$。若 $m(E)=\infty$，每个紧集都只能量出有限的一部分，此时所能要求的是取到任意大的测度。下一回证明 Steinhaus 定理和 Brunn--Minkowski 不等式时，两种情形都会用到。
+
+\begin{courseboard}
+\begin{corollary}[紧内正则性与内外测度公式]\label{cor:compact-inner}
+对任意 Lebesgue 可测集 $E\subseteq\R^n$，有
+\begin{align*}
+ m(E)
+ &=\sup\bigl\{m(K):K\subseteq E,\ K\text{ 为紧集}\bigr\}
+  =\sup\bigl\{m(F):F\subseteq E,\ F\text{ 为闭集}\bigr\}\\
+ &=\inf\bigl\{m(U):U\supseteq E,\ U\text{ 为开集}\bigr\}.
+\end{align*}
+特别地，若 $m(E)<\infty$，对任意 $\varepsilon>0$ 存在紧集 $K\subseteq E$ 使 $m(E\setminus K)<\varepsilon$；若 $m(E)>0$（包括 $+\infty$），则 $E$ 内必包含一个有限正测度的紧集 $K$。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}有界闭集才能直接用作紧集。若正则性给出的闭集无界，用越来越大的闭盒截取它。只须证明这些截下来的部分合起来没有漏掉任何测度。
+
+由§4.5 定理~\ref{thm:regularity} 的（2）与（4），任给 $\varepsilon>0$，取闭集 $F$ 与开集 $U$ 使 $F\subseteq E\subseteq U$ 且
+\[
+ m(E)\le m(U)\le m(E)+\varepsilon,\qquad
+ m(F)\le m(E)\le m(F)+\varepsilon .
+\]
+这就得到了开集的下确界公式与闭集的上确界公式。即使 $m(E)=\infty$，第二个估计仍能推出所取的 $F$ 测度为无穷。
+
+为把闭集换成紧集，令 $K_j=F\cap[-j,j]^n$。每个 $K_j$ 闭且有界，故紧，且 $K_j\uparrow F$。把 $F$ 拆成 $K_1$ 与各个差集 $K_{i+1}\setminus K_i$ 的不交并，可数可加性给出
+\[
+ m(K_j)=m(K_1)+\sum_{i=1}^{j-1}m(K_{i+1}\setminus K_i)\longrightarrow m(F).
+\]
+因此紧子集测度的上确界与闭子集测度的上确界相同。当 $m(E)<\infty$ 时，取紧集 $K\subseteq E$ 使 $m(K)>m(E)-\varepsilon$，相减即得 $m(E\setminus K)<\varepsilon$。
+
+若 $m(E)>0$，先取有限实数 $0<c<m(E)$，再按刚证得的紧内逼近公式选 $K\subseteq E$ 紧且 $m(K)>c$。紧集有界，能装进一个有界开盒，所以 $m(K)<\infty$。
+\end{proof}
+
+\section{用有限个方体逼近可测集（Littlewood 第一原则）}
+
+在实轴上量一个可测集 $E$，能不能用有限个区间代替它？若 $E$ 是胖 Cantor 集，从它内部连一段正长度的区间也取不出来。于是允许有的地方漏掉一点，有的地方多盖一点，只要求两种误差加起来足够小。若用 $A$ 表示这些区间的并，总误差就是 $m^*(E\symd A)$。只要 $E$ 的测度有限，总能让总误差任意小（高维情形将区间换成方体即可），这便是著名的 Littlewood 第一原则。不妨拿两段等长区间感受一下这一误差：把 $[0,1]$ 向右平移 $h\in(0,1)$ 后，两段长度之差虽为零，但左边漏掉与右边多出的部分各长 $h$，对称差测度恰好为 $2h$。
+
+\Needspace{8\baselineskip}
+\begin{courseboard}
+\begin{theorem}[有限方体逼近判据]\label{thm:finite-boxes}
+任意集合 $E\subseteq\R^n$ 是 Lebesgue 可测集且 $m(E)<\infty$，当且仅当对任意 $\varepsilon>0$，存在有限个有界方体 $Q_1,\dots,Q_N$，使得
+\[
+ m^*\!\left(E\symd\bigcup_{i=1}^{N}Q_i\right)<\varepsilon.
+\]
+\end{theorem}
+\end{courseboard}
+
+这里可取各边平行于坐标轴的立方体，也可允许各边不等长的矩体。每个有界的坐标超平面片都能被一个底面固定、厚度任意小的开盒覆盖，因而测度为零。一整个坐标超平面是可数个这样的片之并，故也零测。方体的边界只有有限个面，改用开、闭或半开的方体都不改变上述误差。
+
+\begin{proof}
+\textbf{思路：}从一个无限覆盖里只保留前几项，会产生两种误差。原来多盖的部分要靠选覆盖来控制，后来漏掉的部分要靠把尾和取得足够小来控制。反过来，有了误差越来越小的有限近似，还要从中找出一个与原集只差零测集的可测集。
+
+（$\Rightarrow$）设 $E$ 可测且 $m(E)<\infty$。我们把误差分成两份，一份用于控制多盖的地方，另一份用于控制只取前几个方体时漏掉的地方。
+
+任给 $\varepsilon>0$，由§4.2 开盒与开立方体覆盖的等价性，取一列有界开方体 $\{Q_j\}_{j=1}^{\infty}$ 覆盖 $E$，使 $\sum_{j=1}^{\infty}|Q_j|<m(E)+\varepsilon/2$。记 $U=\bigcup_{j=1}^{\infty}Q_j$，则 $m(U\setminus E)=m(U)-m(E)\le\sum_j|Q_j|-m(E)<\varepsilon/2$。
+
+由于级数收敛，可选 $N$ 使尾和 $\sum_{j>N}|Q_j|<\varepsilon/2$。令 $A_N=\bigcup_{j=1}^{N}Q_j$。多盖的部分 $A_N\setminus E$ 包含在 $U\setminus E$ 中。漏掉的点属于 $E$，却没有落在前 $N$ 个方体中，因此 $E\setminus A_N\subseteq\bigcup_{j>N}Q_j$。合起来就有
+\[
+ m^*(E\symd A_N)\le m(U\setminus E)+\sum_{j=N+1}^{\infty}|Q_j|<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon.
+\]
+
+（$\Leftarrow$）反过来，对每个 $j\ge1$ 取有限方体并 $A_j$，使 $m^*(E\symd A_j)<2^{-j}$。只用第一次逼近就有
+\[
+ m^*(E)\le m(A_1)+m^*(E\symd A_1)<m(A_1)+1/2<\infty.
+\]
+接下来要证 $E$ 可测。两种证法分别考察每个点的归属如何变化，以及归属不同的点能否彼此隔开。
+
+\textbf{证法一，取集合下极限：}选 $2^{-j}$ 作误差上界，是为了让第 $k$ 项以后的总误差随 $k\to\infty$ 趋于零。令
+\[
+ A:=\liminf_{j\to\infty}A_j=\bigcup_{k=1}^{\infty}\bigcap_{j=k}^{\infty}A_j.
+\]
+每个 $A_j$ 是有限个方体的并（Borel 集），故 $A$ 可测。我们验证 $E\symd A$ 为零测集：
+\begin{itemize}
+  \item 若 $x\in E\setminus A$，则 $x\in E$ 且对任意 $k$ 总有某个 $j\ge k$ 使 $x\notin A_j$，故 $x\in E\setminus A_j\subseteq E\symd A_j$；
+  \item 若 $x\in A\setminus E$，则 $x\notin E$ 且从某项起恒有 $x\in A_j$，同样对任意 $k$ 都有 $j\ge k$ 使 $x\in A_j\setminus E\subseteq E\symd A_j$。
+\end{itemize}
+合起来，对\emph{每一个} $k\ge 1$ 都有 $E\symd A\subseteq\bigcup_{j=k}^{\infty}(E\symd A_j)$，从而
+\[
+ m^*(E\symd A)\le\sum_{j=k}^{\infty}m^*(E\symd A_j)<\sum_{j=k}^{\infty}2^{-j}=2^{1-k}.
+\]
+令 $k\to\infty$ 得 $m^*(E\symd A)=0$，由§4.5 定理~\ref{thm:regularity}（6）可知 $E$ 可测。
+
+\textbf{证法二，利用示性函数在大子集上的连续性：}把每个 $A_k$ 中的方体换成闭方体。此时 $A_k$ 是紧集，而边界零测，仍有 $m^*(E\symd A_k)<2^{-k}$。考察其 $r$-开邻域 $(A_k)_r:=\{x\in\R^n:d(x,A_k)<r\}$；它随 $r\downarrow0$ 递减至 $A_k$。若 $Q$ 是其中一个边长为 $s$ 的闭方体，则它的 $r$-邻域 $Q_r$ 包含在边长为 $s+2r$ 的同心方体中。因此 $m(Q_r\setminus Q)\le(s+2r)^n-s^n\to0$。外圈 $(A_k)_r\setminus A_k$ 包含在各方体外圈的并中，只有有限项，故其测度也趋于零。现把对称差以及 $A_k$ 周围宽为 $r$ 的薄带全部删去，留下集合
+\[
+ H_{k,r}:=(A_k\cap E)\;\dcup\;\bigl((A_k)_r^c\cap E^c\bigr).
+\]
+在 $H_{k,r}$ 上，示性函数 $\ind_E$ 在第一块恒取 $1$、在第二块恒取 $0$，而两块相距至少 $r>0$，故 $\ind_E|_{H_{k,r}}$ 连续。被删去部分的外测度满足
+\[
+ m^*(H_{k,r}^c)\le m^*(E\setminus A_k)+m^*((A_k)_r\setminus E)
+ \le 2\,m^*(E\symd A_k)+m\bigl((A_k)_r\setminus A_k\bigr).
+\]
+任给 $\eta>0$，先选 $k$ 使 $2\cdot 2^{-k}<\eta/2$，再针对选定的 $A_k$ 选充分小的 $r>0$ 使薄带测度小于 $\eta/2$，便得 $m^*(H_{k,r}^c)<\eta$。记 $H:=H_{k,r}$。因 $\ind_E|_H$ 连续，集合 $E\cap H=\{x\in H:\ind_E(x)>1/2\}$ 在 $H$ 中相对开（无须预先知道 $H$ 可测），故存在全空间开集 $O$ 使 $O\cap H=E\cap H$，从而 $E\symd O\subseteq H^c$。
+
+这里 $O$ 与 $E$ 在 $H$ 上完全一致，但 $O$ 仍可能漏掉 $H$ 外的某些点。要用正则性判据（2），还得补齐这些点。由 $m^*(E\setminus O)<\eta$，可对 $E\setminus O$ 取开集包络 $V$ 使 $m(V)<2\eta$，令开集 $G:=O\cup V\supseteq E$，则
+\[
+ m^*(G\setminus E)\le m^*(O\setminus E)+m(V)\le m^*(H^c)+m(V)<3\eta.
+\]
+由§4.5 定理~\ref{thm:regularity}（2）即知 $E$ 可测。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=0.88cm,y=0.85cm,>=Stealth,font=\small]
+  \draw[dashed,rounded corners=4.5mm,accentblue] (0,0) rectangle (4.2,2.2);
+  \draw[fill=accentblue!12] (0.55,0.55) rectangle (3.65,1.65);
+  \node at (2.1,1.1) {$A_k$};
+  \draw[<->,accentblue] (3.65,1.1)--(4.2,1.1) node[midway,above]{$r$};
+  \node[right] at (4.35,1.1) {$(A_k)_r^c$};
+  \node[below=3pt] at (2.1,0) {删去对称差 $E\symd A_k$ 与外圈宽 $r$ 的薄带，使取 $1$ 与取 $0$ 的两部分严格隔开};
+\end{tikzpicture}
+\end{center}
+
+\begin{remark}[与后文 Lusin 定理的联系]
+第一种逆证由 $\liminf A_k$ 直接构造一个可测代表；第二种逆证则表明有限方体并的逼近可直接转化为示性函数在大子集 $H_{k,r}$ 上的连续性。等学完§8.5 的 Lusin 逆定理（定理~\ref{thm:lusin-equiv}）后，只需由 $m^*(H_{k,r}^c)<\eta$ 与 $\ind_E|_{H_{k,r}}$ 连续便可直接判定 $\ind_E$ 可测，从而省去最后用开集覆盖 $E\setminus O$ 的步骤。
+\end{remark}
+
+\ReadFurther{4-1}{1}{十进制展开中数字 7 的出现次数}
+
+\textbf{回到两个 Cantor 集：}这两个集合都是闭集，因而都可测。每次删去的开区间与以前删去的都不相交，所以把它们的长度相加，就得到全部缺口的测度。从 $[0,1]$ 的长度中减去这个数，标准 Cantor 集的测度为 $1-1=0$，开头那个胖 Cantor 集的测度为 $1-1/2=1/2$。这里能做减法，是因为已经证明了可测性，又知道整个区间的测度有限。
+
+若只关心误差有多大，还可以用有限个区间的并近似这个胖 Cantor 集。§12.1 将用同样的办法，把一般可测集的示性函数换成方体的示性函数，进而用阶梯函数逼近 $L^1$ 函数。现在先看另一个问题。一个集合虽然没有内点，但只要可测且测度为正，把它平移一小段，就一定还能和原集合相交吗？
+
+\Needspace{9\baselineskip}\section*{本回拓展与选读}
+\noindent\hyperref[recap:4]{\textcolor{CourseRecall}{\small 暂时跳过选读，直接读本回复习}}\par
+
+\StudyFurther{4-1}{1}{4.6}{十进制展开中数字 7 的出现次数}
+\textbf{题目：}记 $[0,1]$ 中十进制小数展开（对有限小数约定不采用全 $9$ 循环）不含数字 $7$ 的实数全体为 $E$；记十进制展开中数字 $7$ 至多出现有限次的实数全体为 $F$。求 $m(E)$ 与 $m(F)$。
+
+\textbf{解：}先在 $[0,1)$ 上按前 $k$ 位数字分组。这些组恰是左闭右开、长度 $10^{-k}$ 的小区间。端点 $1$ 的小数部分全为零，最后单独补入即可。记 $E_k$ 为 $[0,1]$ 中前 $k$ 位小数都不含 $7$ 的点组成的集合。
+\begin{enumerate}
+  \item 第 $1$ 步把 $[0,1)$ 等分为 $10$ 段，剔除 $[0.7,0.8)$，余下 $9$ 段互不相交的区间，总长 $m(E_1)=\frac{9}{10}$；第 $2$ 步把每段再十等分并各剔除含 $7$ 的第 $8$ 小段，共余 $9^2$ 段、每段长 $10^{-2}$，故 $m(E_2)=\left(\frac{9}{10}\right)^2$。归纳得 $E_k$ 是 $9^k$ 个半开区间与单点 $1$ 的并，故 Borel 可测，且 $m(E_k)=\left(\frac{9}{10}\right)^k$。
+  \item 因 $E=\bigcap_{k\ge1}E_k$，故 $E$ 可测。对于每个 $k$ 都有 $0\le m(E)\le m(E_k)$，由夹逼可得
+  \[
+    m(E)=\lim_{k\to\infty}m(E_k)=\lim_{k\to\infty}\left(\frac{9}{10}\right)^k=0.
+  \]
+  \item 现在允许数字 $7$ 出现有限次。对每个这样的数，总能找到一个 $N\ge0$，使得从第 $N+1$ 位起再也没有 $7$。把从第 $N+1$ 位起不含 $7$ 的数组成的集合记作 $F_N$，则 $F=\bigcup_{N=0}^\infty F_N$。
+
+  固定 $N$，先在 $[0,1)$ 中指定前 $N$ 位为 $d_1\dots d_N$（$N=0$ 时不指定任何一位，平移量取零）。余下的小数部分只要不含 $7$ 即可。因此所有符合要求的数恰好是把 $E\cap[0,1)$ 缩小到原来的 $10^{-N}$ 倍，再平移 $0.d_1\dots d_N$ 得到的。对覆盖 $E$ 的开区间做同样的伸缩和平移，总长也只乘上 $10^{-N}$，所以所得集合仍是零测集。
+
+  前 $N$ 位一共只有 $10^N$ 种选法。把这些零测集合起来，再补上端点 $1$，便知 $m(F_N)=0$。最后对 $N$ 取可数并，由可数次可加性得 $m(F)=0$。
+\end{enumerate}
+对每个固定的 $N$，限制从第 $N+1$ 位才开始也无妨。即使允许 $N$ 随实数而变，也只多了一次可数并。由此可见，几乎每个实数的小数展开中，数字 $7$ 都会出现无穷多次。对其余九个数字重复这个论证，去掉有限个例外零测集，便知几乎每个实数的展开中每个数字都出现无穷多次。这里用平移把单位区间的结论推广到整条实轴，尚未涉及各个数字的出现频率。
+
+\begin{chapterreview}
+\label{recap:4}
+\ReviewSection{体积公理、Vitali 矛盾与外测度六性质}
+
+能给每个集合规定体积吗？希望开盒的体积等于边长之积，刚体运动不改变体积，并且体积可数可加。在选择公理下，这三条无法在 $\mathcal P(\R^n)$ 上同时成立。
+
+在实轴上，把相差有理数的点分在一组，每组在 $(0,1)$ 内选一个代表，得到 Vitali 集 $V$。令 $D=\Q\cap[-1,1]$。不同的 $V+q$ 互不相交，否则有两个代表相差有理数。每个 $x\in(0,1)$ 与本组代表的差既是有理数又落在 $[-1,1]$ 内，故这些平移足以盖住 $(0,1)$。由于 $(0,1)\subseteq\bigsqcup_{q\in D}(V+q)\subseteq(-3,3)$，三条要求给出 $1\le\sum_{q\in D}m(V)\le6$。但无穷个相同的非负数相加只能是 $0$ 或 $+\infty$。高维取 $V\times(0,1)^{n-1}$ 即可。因而先对所有集合定义外测度，再找出可数可加性成立的可测集族。
+
+对任意 $A\subseteq\R^n$，允许可数个有界轴平行开盒（含空盒），定义外测度 $m^*(A)=\inf\{\sum_j|Q_j|:A\subseteq\bigcup_j Q_j,\ Q_j\text{ 为开盒}\}$。六条性质与验证要点：
+\begin{enumerate}
+  \item \textbf{可数集零外测：}用体积 $<\varepsilon 2^{-j}$ 的开盒覆盖第 $j$ 个点。
+  \item \textbf{单调性：}$A\subseteq B\Rightarrow m^*(A)\le m^*(B)$。
+  \item \textbf{可数次可加性：}要证 $m^*(\bigcup_i A_i)\le\sum_i m^*(A_i)$，只需考虑右端有限的情形。覆盖第 $i$ 个集合时允许比它的外测度多出 $\varepsilon 2^{-i}$ 的体积，把覆盖合并，总共多出的体积就不超过 $\varepsilon$。
+  \item \textbf{开集包络：}$m^*(A)=\inf_{G\supseteq A\text{ 开}}m^*(G)$（取近似最优开盒覆盖之并 $G=\bigcup Q_j$）。
+  \item \textbf{分离可加性：}若 $\rho=d(E_1,E_2)>0$，取 $0<\delta<\rho$。记 $m_\delta^*(A)$ 为只用直径小于 $\delta$ 的开盒覆盖 $A$ 时，总体积的下确界。将原覆盖的第 $i$ 个盒细分成闭小格，再略放大为开盒，使直径仍小于 $\delta$，总体积增加不到 $\varepsilon 2^{-i}$。故 $m_\delta^*=m^*$。这样的小盒不能同时碰到两集，分开计数便得 $m^*(E_1\cup E_2)\ge m^*(E_1)+m^*(E_2)$。反向不等式由次可加性得到。
+  \item \textbf{刚体运动不变性：}将覆盖盒作相同的平移即可验证平移不变性。旋转或反射后用细网格从外逼近，每个面的边界格总体积为 $O(h)$，再用逆变换。要证 $m^*(Q)=|Q|$：取内紧盒 $K\subset Q$，用 $K$ 与有限子覆盖中所有盒子的各面所在的超平面切出同一张网格。$K$ 的每格至少计入一个覆盖盒的体积，故 $|K|\le\sum_{j=1}^N|Q_j|$。
+\end{enumerate}
+
+\ReviewSection{Carathéodory 可测性与闭集可测}
+
+\par\smallskip\noindent \textbf{Carathéodory 可测性判据：}$A\in\mathcal{L}(\R^n)$ 当且仅当对任意测试集 $T\subseteq\R^n$ 有 $m^*(T)=m^*(T\cap A)+m^*(T\cap A^c)$（次可加性给“$\le$”，只证“$\ge$”）。
+
+\begin{itemize}
+  \item \textbf{可测集为什么构成 $\sigma$-代数？}换成补集，只是把判据等号右边的两项交换。对于有限并，先用 $E$ 再用 $F$ 把 $T$ 切成四块，将落在 $E\cup F$ 里的三块用次可加性合并即可。
+
+  对可数并，先令 $E_j=A_j\setminus\bigcup_{i<j}A_i$，只留下每一步新添的点。记 $S=\bigcup_j E_j$，$S_k=\bigsqcup_{j=1}^k E_j$。把 $T$ 依次按前 $k$ 个集合切开，由 $T\setminus S_k\supseteq T\setminus S$ 得
+  \[
+  m^*(T)=\sum_{j=1}^k m^*(T\cap E_j)+m^*(T\setminus S_k)
+  \ge\sum_{j=1}^k m^*(T\cap E_j)+m^*(T\setminus S).
+  \]
+  右边最后一项与 $k$ 无关。令 $k\to\infty$，再用次可加性就得到 $S$ 可测。取 $T=S$ 还得到可数可加性。外测度为零的集合及其所有子集都满足判据，故测度完备。
+
+  \item \textbf{闭集与 Borel 集可测：}先用差层估计（$E_k\uparrow E$，若差层 $A_k=E_{k+1}\setminus E_k$ 可分有限组且每组内有限可加，则 $m^*(E_k)\to m^*(E)$）。事实上若 $m^*(E_k)$ 有界，每组的层测度部分和有同一上界，故所有组的尾和之和趋零，控制了 $m^*(E\setminus E_k)$。若无界则直接由单调性得到结论。
+
+  为什么要分组？要让靠近边界的部分越来越小，须把相邻两层分开计数。对开集 $G\ne\R^n$ 与 $E\subseteq G$，\textbf{Carathéodory 引理}取 $E_k=\{x\in E:d(x,G^c)\ge 1/k\}$，差层分奇、偶两组，同组非空环 $A_k,A_j$（$j\ge k+2$）的间距至少为 $\frac{1}{k+1}-\frac{1}{k+2}>0$，由分离可加与差层估计得 $m^*(E_k)\to m^*(E)$。对非空闭集 $F$ 与测试集 $T$，取 $G=F^c$、$E=T\cap G$、$D_k=\{x\in G:d(x,F)\ge 1/k\}$，则 $E_k=T\cap D_k$。由 $m^*(T)\ge m^*(T\cap F)+m^*(T\cap D_k)$ 令 $k\to\infty$ 即得 $F$ 可测，从而 $\mathcal{B}(\R^n)\subseteq\mathcal{L}(\R^n)$。
+\end{itemize}
+
+\Needspace{22\baselineskip}
+\ReviewSection{正则性与有限方体逼近}
+
+\textbf{等测包与差集：}任意集 $E$ 都有 $G_\delta$ 包 $G\supseteq E$ 满足 $m(G)=m^*(E)$。有限外测度时，取开集 $U_j\supseteq E$ 使 $m(U_j)<m^*(E)+1/j$，再取 $G=\bigcap_j U_j$。无限时可直接取 $G=\R^n$。若 $E$ 不可测，则 $m^*(G\setminus E)>0$，否则 $E$ 是可测集减去零测集。即使 $E$ 可测，也须先排除无穷减无穷才能从两者等测推出差集零测。
+
+$E$ 可测的六种等价刻画：（1）Carathéodory 可测；（2）开外逼近 $m^*(G\setminus E)<\varepsilon$（证明分 $m(E)<\infty$ 与 $m(E)=\infty$：无限情形截成 $E\cap B_k(0)$，逐块配 $\varepsilon 2^{-k}$）；（3）$G_\delta$ 减零集；（4）闭内逼近 $m^*(E\setminus F)<\varepsilon$（对 $E^c$ 用开外逼近再取补）；（5）$F_\sigma$ 并零集；（6）存在 Borel 集 $B$ 使 $m^*(E\symd B)=0$。以 $\mathcal O$ 记开集族、$\mathcal N$ 记零测集族，故 $\mathcal{L}(\R^n)=\sigma(\mathcal{B}(\R^n)\cup\mathcal{N})=\sigma(\mathcal{O}\cup\mathcal{N})$。将闭子集与 $[-j,j]^n$ 相交，将递增列写成首项和逐层新增部分的不交并，由可数可加性得\textbf{紧内逼近}：$m(E)=\sup_{K\subseteq E\text{ 紧}}m(K)=\inf_{U\supseteq E\text{ 开}}m(U)$。
+
+\textbf{有限方体逼近（Littlewood 第一原则）：}$E$ 可测且 $m(E)<\infty\iff\forall\varepsilon>0,\ \exists$ 有限有界方体并 $A$ 使 $m^*(E\symd A)<\varepsilon$。正向取覆盖总量 $<m(E)+\varepsilon/2$ 的方体列，再截去总体积 $<\varepsilon/2$ 的尾部，分别控制多盖与漏盖的测度。逆向先由一次有限方体逼近知 $m^*(E)<\infty$，再取 $m^*(E\symd A_j)<2^{-j}$，令 $A=\liminf A_j$，对一切 $k$ 有 $E\symd A\subseteq\bigcup_{j\ge k}(E\symd A_j)$。事实上，若从第 $k$ 项起 $A_j$ 与 $E$ 对某一点的归属判断都相同，$\liminf A_j$ 对这一点的判断也相同。令 $k$ 趋于无穷，便有 $m^*(E\symd A)=0$（亦可构造在删去对称差与 $r$-薄带后 $\ind_E$ 连续的几何逆证）。
+\end{chapterreview}
+
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+本章对应周民强 第二章 §§2.1--2.3 与 §2.5（印刷第 65--83、87--89 页），其中外测度定义与基本性质见 §2.1，Carathéodory 可测性与 $\sigma$-代数见 §2.2，正则性与 Borel 集关系见 §2.3，Vitali 不可测集见 §2.5。关于一般外测度与 Carathéodory 扩张定理（从集合代数上的预测度扩张到测度），可参阅 Folland §§1.4--1.5（Thm.~1.14, Thm.~1.18--1.21）与 Lieb \& Loss, \emph{Analysis}（2nd ed.）§1.15（印刷第 29--31 页）。另一路线是以紧支连续函数上的 Riemann 积分为正线性泛函，再用 Riesz 表示定理得到 Lebesgue 测度，可对照 Rudin Ch.~2（Thm.~2.14 印刷第 40 页，Thm.~2.20 印刷第 50 页）。
+\end{furtherreading}

@@ -1,0 +1,516 @@
+\CourseVolume{卷二}{第一基本形式（度量、正交坐标与等距铺平）}
+\chapter{凭第一基本形式量弧长\quad 借积分因子造正交坐标}
+
+把一张平整的纸卷成圆筒，纸面上的直线在三维空间里弯成了螺旋线，可只要贴着纸面丈量，任意曲线的弧长、两条相交线的夹角以及一块图形的面积都没有丝毫改变。支配这一切面内测量的，正是曲面切平面上的内积——第一基本形式。为了把这张内蕴尺子握在手里，我们先建立正则参数曲面与第一基本形式的统一算法，再借助特征线法重新编织局部正交坐标网，让度量公式中碍事的交叉项彻底消失。
+
+\section{正则参数曲面、切平面与五类标准模型}
+
+要描述曲面上两个独立的切方向，取开集 $D\subset\R^2$，用光滑映射 $r:D\to\R^3$ 表示曲面片。以下通常取 $C^\infty$，只用到三阶导数的计算取 $C^3$ 即可。写成分量便是
+\[
+  r(u,v)=\bigl(x(u,v),\,y(u,v),\,z(u,v)\bigr),\qquad p=r(u_0,v_0).
+\]
+固定 $v=v_0$，改变 $u$，所得 $u$-曲线的速度为 $r_u=\partial r/\partial u$。固定 $u=u_0$，改变 $v$，所得 $v$-曲线的速度为 $r_v=\partial r/\partial v$。要使两个参数在一阶近似下确实给出两个方向，就要求这两个速度线性无关。
+
+\begin{courseconcept}
+\begin{definition}[正则参数化与正则曲面]
+称光滑映射 $r:D\to\R^3$ 为\textbf{正则参数化}，如果在每一点 $(u,v)\in D$ 处均满足
+\[
+  r_u(u,v)\times r_v(u,v)\ne 0.
+\]
+称子集 $\Sigma\subset\R^3$ 为\textbf{正则曲面}，如果对每一点 $p\in\Sigma$，存在 $\Sigma$ 在 $p$ 处的一个相对开邻域 $V$、平面开集 $D\subset\R^2$ 以及正则参数化 $r:D\to V$，使得 $r$ 是从 $D$ 到 $V$ 的同胚（即单射、满射且逆映射 $r^{-1}:V\to D$ 连续）。
+\end{definition}
+\end{courseconcept}
+
+叉积非零只控制参数点附近的一小片，不能阻止远处的参数点映到同一个空间点。因而要用 $r$ 给曲面上的点编号，还需要它在所取区域内一一对应，且点的位置稍有改变时参数也连续变化。这样的参数化称为一幅\textbf{参数图}。§4.1 的斜螺旋面会给出正则参数化发生自交的例子。
+
+先由参数平面上的光滑曲线 $(u(t),v(t))$ 构造曲面曲线 $\gamma(t)=r(u(t),v(t))$，其中 $(u(0),v(0))=(u_0,v_0)$。链式法则给出
+\[
+  \dot\gamma(0)=\dot u(0)\,r_u(u_0,v_0)+\dot v(0)\,r_v(u_0,v_0).
+\]
+反过来，取参数平面中的短直线段 $(u_0+at,v_0+bt)$，便能实现任意速度 $a r_u+b r_v$。下面的换参证明还将说明，曲面上任意光滑曲线在参数图内都有光滑的坐标表示。因此，所有过 $p$ 的曲面曲线在该点的速度组成二维线性空间，称为\textbf{切空间}
+\[
+  T_p\Sigma=\spanop\{r_u(u_0,v_0),\,r_v(u_0,v_0)\}.
+\]
+叉积 $r_u\times r_v$ 同时垂直于 $r_u$ 与 $r_v$，且由正则性保证非零，因此天然充当曲面的\textbf{法向量}；而经过点 $p$ 的仿射切平面便是 $p+T_p\Sigma$。
+
+\begin{courseboard}
+\begin{proposition}[坐标卡之间的光滑转换]
+设 $r(u,v)$ 与 $\bar r(\xi,\eta)$ 是同一正则曲面 $\Sigma$ 上覆盖公共重叠区域 $W$ 的两幅正则参数图，则参数转换映射 $\psi=r^{-1}\circ\bar r$ 是相应平面开集之间的光滑微分同胚，且两幅图的法向量满足
+\[
+  \bar r_\xi\times\bar r_\eta=\frac{\partial(u,v)}{\partial(\xi,\eta)}\,r_u\times r_v.
+\]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}定义里只要求逆映射连续，怎样才能对换参求导？先找一张坐标平面，使投影到它上面的两个坐标就能光滑地解出原参数，再把另一套参数代入这个局部逆映射。
+
+叉积 $r_u\times r_v$ 的三个分量正是三个二阶 Jacobi 子式，
+\[
+  r_u\times r_v=\left(\frac{\partial(y,z)}{\partial(u,v)},\,\frac{\partial(z,x)}{\partial(u,v)},\,\frac{\partial(x,y)}{\partial(u,v)}\right).
+\]
+要用平面上的逆函数定理，得先从 $x,y,z$ 中选出两个能在局部确定 $u,v$ 的坐标。正则性保证了至少有一个分量在 $p=r(u_0,v_0)=\bar r(\xi_0,\eta_0)$ 处非零。不妨设第三个分量 $\partial(x,y)/\partial(u,v)\ne 0$，这说明曲面在 $p$ 附近向 $xy$-坐标平面的正交投影 $\pi(x,y,z)=(x,y)$ 与 $r$ 复合所得映射 $\pi\circ r:(u,v)\mapsto(x(u,v),y(u,v))$ Jacobi 非零。由逆函数定理，存在 $(u_0,v_0)$ 的开邻域 $U_0$，使 $\pi\circ r|_{U_0}$ 是到平面开集 $V_0$ 的光滑微分同胚，记其光滑局部逆为 $(\pi\circ r|_{U_0})^{-1}:V_0\to U_0$。关键在于同胚条件确保 $r^{-1}$ 在 $W$ 上连续，从而 $\psi=r^{-1}\circ\bar r$ 在 $(\xi_0,\eta_0)$ 处连续；因此可将 $(\xi_0,\eta_0)$ 的开邻域缩得充分小，使 $\psi(\xi,\eta)\in U_0$，于是
+\[
+  \psi(\xi,\eta)=(r^{-1}\circ\bar r)(\xi,\eta)=(\pi\circ r|_{U_0})^{-1}\bigl(\pi(\bar r(\xi,\eta))\bigr)
+\]
+是光滑映射。等号右端只用了平面映射的逆。若不先保证 $\psi(\xi,\eta)$ 落在 $U_0$，从投影坐标解回来的那对参数就未必是所求的那一对。交换两幅图的角色可知 $\psi^{-1}$ 也光滑。若把 $\bar r$ 换成曲面内一条光滑曲线 $\gamma$，同样有 $r^{-1}\circ\gamma=(\pi\circ r|_{U_0})^{-1}\circ\pi\circ\gamma$，这就补上了前面关于曲线坐标的论证。
+
+对 $\bar r=r\circ\psi$ 逐项求导，有 $\bar r_\xi=u_\xi r_u+v_\xi r_v$、$\bar r_\eta=u_\eta r_u+v_\eta r_v$。作叉积即得所述公式。两组切向量张成同一个平面，Jacobi 行列式的符号决定两幅图给出的法向是否一致。
+\end{proof}
+
+\subsection{如何认出正则曲面：五类标准模型}
+
+遇到具体曲面，先看已知的是图像、隐式方程，还是生成曲面的运动。函数图像和正则水平集可在局部互相转化。对另外三类曲面，顺着其生成方式选参更方便。
+
+\paragraph{1. 函数图像。}
+二元光滑函数的图像 $r(x,y)=(x,y,f(x,y))$ 具有切向量 $r_x=(1,0,f_x)$、$r_y=(0,1,f_y)$，其叉积 $r_x\times r_y=(-f_x,-f_y,1)$ 的第三分量恒为 $1\ne 0$，又因投影到 $xy$ 平面就是参数化的连续逆，故\emph{任何}光滑函数图像都是正则曲面。
+
+\paragraph{2. 正则水平集。}
+图像也是 $F(x,y,z)=z-f(x,y)$ 的零水平集。反过来，怎样从一个隐式方程中找到局部参数图？
+
+\begin{courseboard}
+\begin{proposition}[正则水平集判据]
+设 $U\subset\R^3$ 为开集，光滑函数 $F:U\to\R$ 在其非空零水平集 $\Sigma=F^{-1}(0)$ 上处处满足 $\nabla F\ne 0$，则 $\Sigma$ 是 $\R^3$ 中的正则曲面，且在每一点 $p\in\Sigma$ 处梯度向量 $\nabla F(p)$ 恰与切平面 $T_p\Sigma$ 垂直。
+\end{proposition}
+\end{courseboard}
+
+在 $p$ 处至少有一个偏导非零。若 $F_z(p)\ne 0$，隐函数定理就把附近的零水平集写成光滑图像 $z=f(x,y)$。再沿曲面上过 $p$ 的曲线对 $F(\gamma(t))=0$ 求导，得 $\langle\nabla F(p),\dot\gamma(0)\rangle=0$，所以 $T_p\Sigma=\ker dF_p$。
+
+局部能写成图像，和在整个平面上都能写成图像，是两个强弱不同的条件。§6.5 的 \textbf{Bernstein 定理}正体现了这种差别。若定义在整个 $\R^2$ 上的光滑函数图像平均曲率恒为零，它只能是平面 $z=ax+by+c$。
+
+\paragraph{3. 圆柱面与球面。}
+圆柱面 $x^2+y^2=a^2$（$a>0$）与球面 $x^2+y^2+z^2=R^2$（$R>0$）的定义函数的梯度分别是 $2(x,y,0)$ 和 $2(x,y,z)$，在各自曲面上都非零。球面最常用的局部参数化是\textbf{球面经纬坐标}：
+\[
+  r(\theta,\varphi)=(R\sin\varphi\cos\theta,\,R\sin\varphi\sin\theta,\,R\cos\varphi),
+\]
+其中 $\theta$ 为经度（局部取定一个开区间分支），$0<\varphi<\pi$ 是从正 $z$ 轴量起的余纬。计算得 $|r_\theta\times r_\varphi|=R^2\sin\varphi$，它在南北两极（$\varphi=0,\pi$）处退化为零；但在南北极附近，只需把球面改写为函数图像 $z=\pm\sqrt{R^2-x^2-y^2}$，便立刻获得光滑的正则参数图。
+
+圆柱面 $r(\theta,z)=(a\cos\theta,a\sin\theta,z)$ 的外单位法向为 $(\cos\theta,\sin\theta,0)$。看一只圆柱形纸杯，沿竖直母线剪开，用 $(\theta,z)\mapsto(a\theta,z)$ 把杯壁摊平。原来弯曲的水平截圆成了一条直线段。下一节的长度公式将说明这个展开保持弧长，这就把沿截圆走一小段化为在平面上沿直线走。跨过剪缝怎么办？沿任一路径连续选经度，终点的横坐标只可能相差 $2\pi a$ 的整数倍。把起点放在展开图的横坐标 $0$ 处，同一高度上相隔四分之一圈的终点就有几个画法。画在右边是 $\pi a/2$，画在左边是 $-3\pi a/2$，其余副本更远。平面上两点间以线段最短，选最近的副本就知道应往哪边走。若两点正好相隔半圈呢？左右各有一条长 $\pi a$ 的最短路。再往前走，哪怕仍然沿着展开图上的直线走，也可能让另一条路占了便宜。第八回还会碰到这种走法。
+
+\textbf{极点退化、单张全局图与球面切向量场：}球面坐标在极点的退化涉及三个层次：局部正则性、全局拓扑与光滑向量场。
+\begin{enumerate}
+  \item \textbf{经纬坐标在两极退化，球面还是正则曲面吗？} 是。正则性只要求每个点附近都有一幅提供两根独立切向量的参数图。取不同的经度分支，再补上两极附近的图像，便能覆盖球面。每幅图还给出光滑的单位法向量，换图时只需注意方向。
+  \item \textbf{能否给整个球面指定一套平面坐标？} 若只有一幅图，紧致的 $S^2$ 就同胚于 $\R^2$ 中的非空开集，这是不可能的。即使允许不同点共用坐标，只要求映射 $S^2\to\R^2$ 为局部同胚，也不行。因为它的像是开集，又因紧致而是闭集。平面连通，这个非空像只能是整个平面，与像的紧致性矛盾。这里讨论的映射方向是从球面到平面。
+  \item \textbf{能否在整个球面上连续选出一支处处非零的切向量场？} 每幅图中的 $r_u$ 都非零，但拓扑学中的\textbf{毛球定理}（这里引用）断言，$S^2$ 上任何连续切向量场至少有一个零点。可以把它想成给长满毛的球梳毛，想让所有毛都贴着球面，又处处有连续一致的朝向，就会遇到这个障碍。
+\end{enumerate}
+
+\paragraph{4. 旋转曲面。}
+将 $xz$-平面内一条离开 $z$ 轴的母曲线 $(x(u),0,z(u))$（$x(u)>0$）绕 $z$ 轴旋转一周，得参数化
+\[
+  r(u,v)=\bigl(x(u)\cos v,\,x(u)\sin v,\,z(u)\bigr),
+\]
+其中 $u$ 标识所处的纬圈，$v$ 标识沿纬圈转过的角度。计算叉积得
+\[
+  r_u\times r_v=x(u)\bigl(-z'(u)\cos v,\,-z'(u)\sin v,\,x'(u)\bigr),\qquad |r_u\times r_v|=|x(u)|\sqrt{x'(u)^2+z'(u)^2}.
+\]
+可见只要母曲线正则且不触碰旋转轴（$x(u)\ne 0$），这组参数就处处正则。母线取竖直线得圆柱，取半圆得球面；若母线碰到旋转轴，仅凭这组参数失秩不能断定曲面本身是否奇异（例如球面两极光滑，圆锥顶点则奇异），必须换图另查。
+
+\paragraph{5. 直纹面。}
+让一条直线沿着空间导曲线 $a(u)$ 移动，在每一时刻指向单位方向向量 $\ell(u)$，扫出的曲面称为\textbf{直纹面}：
+\[
+  r(u,v)=a(u)+v\ell(u),\qquad |\ell(u)|=1,
+\]
+其中固定 $u$ 得到的直线称为\textbf{直母线}。直接求导得 $r_u=a'+v\ell'$、$r_v=\ell$，从而
+\[
+  r_u\times r_v=a'\times\ell+v(\ell'\times\ell),
+\]
+叉积非零的地方就是参数化的正则区域。旋转面用 $u$ 记录母曲线上的位置，用 $v$ 记录转角。直纹面则用 $u$ 选一条母线，用 $v$ 记录沿母线走过的有向距离。两者都把复杂的运动拆成两个各自只含一个参数的部分，类似于偏微分方程的\textbf{分离变量法}中试取 $f(u)g(v)$。这种选参会简化长度、面积和曲率的计算。
+
+\section{第一基本形式：曲面上的内蕴度量}
+
+在平面直角坐标系里，速度的长度可以直接由两个分量的平方和开方算出；可换到曲面的一般参数网上，坐标曲线既未必等速、也未必垂直，速度向量的长度究竟该如何从坐标分量合成？这完全取决于两个坐标基向量的长度与夹角。
+
+例如，切平面内两单位向量 $U,V$ 的夹角为 $\theta$ 时，$|U+V|^2=2+2\cos\theta$。夹角从 $60^\circ$ 变到 $120^\circ$，合向量的长度便从 $\sqrt3$ 变为 $1$。
+
+要算速度向量的长度，得知道两根基向量各有多长、彼此成多大的角。这些信息都可以用内积表示。对曲面 $\Sigma\subset\R^3$，每个切平面 $T_p\Sigma$ 天然继承了 $\R^3$ 的欧氏内积。对任意切向量 $X=a r_u+b r_v\in T_p\Sigma$，其长度平方展开为
+\[
+  |X|^2=\langle X,X\rangle=Ea^2+2Fab+Gb^2,
+\]
+其中三个由一阶偏导决定的光滑函数
+\[
+  E=\langle r_u,r_u\rangle,\qquad F=\langle r_u,r_v\rangle,\qquad G=\langle r_v,r_v\rangle
+\]
+称为第一基本形式的系数（现代张量记号下亦记 $x^1=u,x^2=v$，$g_{ij}=\langle r_i,r_j\rangle$）。
+
+\begin{courseconcept}
+\begin{definition}[第一基本形式]
+将 $\R^3$ 的标准欧氏内积限制到切平面 $T_p\Sigma$ 上所得的正定对称双线性形式，称为曲面的\textbf{第一基本形式}（或诱导 Riemann 度量），经典记作
+\[
+  \I=\langle dr,dr\rangle=E\,du^2+2F\,du\,dv+G\,dv^2,\qquad g=\begin{pmatrix}E&F\\F&G\end{pmatrix}.
+\]
+\end{definition}
+\end{courseconcept}
+
+这里的 $du,dv$ 是与坐标基对偶的线性函数，满足 $du(r_u)=dv(r_v)=1$、$du(r_v)=dv(r_u)=0$，因此对 $X=a r_u+b r_v$ 有 $du(X)=a,dv(X)=b$。记号 $2\,du\,dv$ 表示对称张量 $du\otimes dv+dv\otimes du$。若再取 $Y=c r_u+d r_v$，就有
+\[
+  \I(X,Y)=Eac+F(ad+bc)+Gbd.
+\]
+令 $Y=X$ 便回到长度平方。正则性保证 $E>0$，且
+\[
+  \det g=EG-F^2=|r_u\times r_v|^2>0,
+\]
+因此系数矩阵 $g$ 在每一点都严格正定。
+
+\paragraph{更换坐标后，测量结果为什么不变？}
+同一根木棒可记作 $1$ 米或 $100$ 厘米，数字和单位必须一起换。曲面上的道理相同。若 $(u,v)=\psi(\xi,\eta)$，记 Jacobi 矩阵 $J=D\psi$。链式法则给出 $(\bar r_\xi,\bar r_\eta)=(r_u,r_v)J$，所以新坐标中的分量列 $\bar x,\bar y$ 在旧坐标中写成 $J\bar x,J\bar y$。例如 $X=\bar x^1\bar r_\xi+\bar x^2\bar r_\eta$ 在 $r_u$ 前的系数是 $u_\xi\bar x^1+u_\eta\bar x^2$，正是 $J\bar x$ 的第一项。这也说明为什么此处用的是从新坐标到旧坐标的导数。用两组分量计算同一对切向量的内积，便有
+\[
+  \bar x^{\mathsf T}\bar g\bar y=(J\bar x)^{\mathsf T}g(J\bar y)\quad(\forall\,\bar x,\bar y\in\R^2)
+  \iff \bar g=J^{\mathsf T}gJ.
+\]
+取矩阵的三个独立分量，得到
+\begin{align*}
+  \bar E&=Eu_\xi^2+2Fu_\xi v_\xi+Gv_\xi^2,\\
+  \bar F&=Eu_\xi u_\eta+F(u_\xi v_\eta+u_\eta v_\xi)+Gv_\xi v_\eta,\\
+  \bar G&=Eu_\eta^2+2Fu_\eta v_\eta+Gv_\eta^2.
+\end{align*}
+旧坐标记作 $x^1=u,x^2=v$，新坐标记作 $y^1=\xi,y^2=\eta$，三式合写为
+\[
+  \bar g_{ab}=\sum_{i,j=1}^2 g_{ij}\frac{\partial x^i}{\partial y^a}\frac{\partial x^j}{\partial y^b}.
+\]
+新系数是两个新坐标切向量的内积。两个向量分别用链式法则展开，因而每一项都有两个偏导因子。取 $a=b$ 得对角项，取 $a\ne b$ 得混合项。也可以直接把 $du=u_\xi d\xi+u_\eta d\eta$、$dv=v_\xi d\xi+v_\eta d\eta$ 形式代入 $E\,du^2+2F\,du\,dv+G\,dv^2$ 展开，结果完全一致。
+
+\paragraph{长度、夹角与面积的统一公式。}
+只要知道第一基本形式，就能在面内完成以下三项测量。
+\begin{enumerate}
+  \item \textbf{曲线长度：} 沿曲面曲线 $\gamma(t)=r(u(t),v(t))$（$t\in[a,b]$），弧长为
+  \[
+    L(\gamma)=\int_a^b\sqrt{E\dot u^2+2F\dot u\dot v+G\dot v^2}\,dt.
+  \]
+  \item \textbf{切向夹角：} 过同一点的两条曲线切向量 $X,Y\ne 0$ 之间的夹角 $\theta\in[0,\pi]$ 满足
+  \[
+    \cos\theta=\frac{\I(X,Y)}{\sqrt{\I(X,X)\,\I(Y,Y)}}.
+  \]
+  特别地，两条坐标曲线在该点正交，当且仅当 $F=0$。
+  \item \textbf{曲面面积：} 参数域上一块微小矩形 $[u,u+du]\times[v,v+dv]$ 在切平面上的一阶像是由 $r_u\,du$ 与 $r_v\,dv$ 张成的微小平行四边形，其面积为 $|r_u\times r_v|\,du\,dv=\sqrt{EG-F^2}\,du\,dv$。因此在单覆盖的参数片 $r(D)$ 上，面积元与总面积定义为
+  \[
+    dA=\sqrt{EG-F^2}\,du\,dv,\qquad \Area\bigl(r(D)\bigr)=\iint_D\sqrt{EG-F^2}\,du\,dv.
+  \]
+\end{enumerate}
+
+\textbf{计算：换参为何不改变曲面面积？}\enspace 记 $J=D\psi$。对度量变换律 $\bar g=J^{\mathsf T}gJ$ 两边取行列式并开方，得
+\[
+  \sqrt{\det\bar g}=|\det J|\,\sqrt{\det g}.
+\]
+另一方面，按微积分二重积分换元公式，参数域面积微元变换为 $du\,dv=|\det J|\,d\xi\,d\eta$。于是
+\[
+  \iint_{\bar D}\sqrt{\det\bar g}\,d\xi\,d\eta
+  =\iint_{\bar D}\sqrt{\det g}\,|\det J|\,d\xi\,d\eta
+  =\iint_D\sqrt{\det g}\,du\,dv.
+\]
+若换参反向，$\det J<0$，所以计算面积时必须保留绝对值。
+
+现在检验纸杯的展开。圆柱的两个坐标速度正交，长度分别为 $a$ 和 $1$，故 $\I=a^2d\theta^2+dz^2$。令 $x=a\theta$，便得到平面的 $dx^2+dz^2$。沿一条母线剪开后，弧长、夹角和面积三项公式都与纸铺平时相同。
+
+\textbf{旋转环面的经纬线和面积：}在圆柱上，所有纬圈等长。在旋转环面上，最内侧与最外侧的纬圈长度却不同。第一基本形式怎样记录这种差异？§5.5 还会用同一组坐标计算主曲率与 Gauss 曲率。
+
+\textbf{题目：} 设 $a>r>0$，将 $xz$-平面上圆心在 $(a,0,0)$、半径为 $r$ 的圆周绕 $z$ 轴旋转一周，得到环面 $T^2$：
+\[
+  X(u,v)=\bigl((a+r\cos u)\cos v,\,(a+r\cos u)\sin v,\,r\sin u\bigr),\qquad (u,v)\in\R^2.
+\]
+两个参数都以 $2\pi$ 为周期。计算一点附近的量时，取包含该点的局部分支。计算整个环面的面积时，每个方向各取一个周期。\\
+（1）求 $T^2$ 的第一基本形式 $\I$ 与面积元 $dA$，并计算环面的总表面积；\\
+（2）设环面上有一条曲线按 $u(t)=t,v(t)=t$（$t\in[0,2\pi]$）绕行一圈（沿小圆与大圆同步各转一周的斜闭路），求它在 $(u,v)=(0,0)$ 处与外赤道（$u=0$）的夹角，并写出其弧长积分表达与上下界估计。
+
+\emph{解答：} （1）直接求一阶偏导：
+\begin{align*}
+  X_u&=(-r\sin u\cos v,\,-r\sin u\sin v,\,r\cos u),\\
+  X_v&=\bigl(-(a+r\cos u)\sin v,\,(a+r\cos u)\cos v,\,0\bigr).
+\end{align*}
+逐一作内积，立得第一基本形式的三个系数：
+\[
+  E=\langle X_u,X_u\rangle=r^2,\qquad F=\langle X_u,X_v\rangle=0,\qquad G=\langle X_v,X_v\rangle=(a+r\cos u)^2.
+\]
+由于 $F\equiv 0$，环面的经线（$v$ 常数）与纬圈（$u$ 常数）处处正交。第一基本形式与面积元为
+\[
+  \I=r^2\,du^2+(a+r\cos u)^2\,dv^2,\qquad dA=\sqrt{EG-F^2}\,du\,dv=r(a+r\cos u)\,du\,dv.
+\]
+因为单覆盖参数域 $(0,2\pi)^2$ 仅差零测度的两条圆周即可盖满整个环面，总表面积为
+\[
+  \Area(T^2)=\int_0^{2\pi}\int_0^{2\pi}r(a+r\cos u)\,du\,dv=2\pi r\cdot 2\pi a=4\pi^2 ar.
+\]
+注意这一结果恰与古希腊 Pappus 表面积定理吻合：母圆周长 $2\pi r$ 乘以质心绕轴走过的圆周长 $2\pi a$。
+
+（2）沿斜曲线 $\gamma(t)=X(t,t)$，速度向量为 $\dot\gamma=X_u+X_v$，而外赤道（$u=0$）在 $(0,0)$ 处的切方向为 $X_v$。在该点处 $E=r^2,F=0,G=(a+r)^2$，故夹角 $\theta$ 满足
+\[
+  \cos\theta=\frac{\I(X_u+X_v,X_v)}{\sqrt{\I(X_u+X_v,X_u+X_v)\,\I(X_v,X_v)}}
+  =\frac{(a+r)^2}{\sqrt{r^2+(a+r)^2}\,(a+r)}=\frac{a+r}{\sqrt{r^2+(a+r)^2}},
+\]
+从而 $\tan\theta=r/(a+r)$（直观上，在 $(0,0)$ 处 $u$ 方向单位增量走过 $r$，$v$ 方向走过 $a+r$，可以直接看出斜率）。整圈弧长为
+\[
+  L(\gamma)=\int_0^{2\pi}\sqrt{r^2+(a+r\cos t)^2}\,dt.
+\]
+因为 $a-r\le a+r\cos t\le a+r$，代入根号再积分就有 $2\pi\sqrt{r^2+(a-r)^2}\le L(\gamma)\le 2\pi\sqrt{r^2+(a+r)^2}$。两端的估计分别用最内、最外纬圈处的伸缩率代替整圈上变化的伸缩率。
+
+\section{一阶线性偏微分方程与特征线法}
+
+刚才在环面上沿经纬线选了坐标。两族线处处正交，所以 $F=0$，计算长度时只需把两项平方相加。一般曲面上若出现交叉项 $2F\,du\,dv$，能否重新画一张坐标网，让这一项在整个小邻域里消失？
+
+\subsection{从一个点的正交基到邻域上的坐标网}
+
+每个切平面上都能用 Gram--Schmidt 过程把 $\{r_u,r_v\}$ 正交化。我们得到的两支单位向量场能直接用作新坐标的切基吗？
+
+\textbf{逐点正交化、局部范围与对称性的得失：}只在指定点消去 $F$，作一次可逆线性换参就够了。局部正交坐标要求在包含该点的一个开邻域内处处有 $F=0$。度量系数 $E,G$ 仍可随点变化，甚至下一回要求 $E=G$ 时，它们的共同值也未必是常数。
+
+逐点作 Gram--Schmidt 正交化，可以光滑地选出一对正交场 $A,C$。但若想让它们恰好是 $r_u,r_v$，就要满足混合偏导可交换这一相容条件（也称 Lie 括号为零）。可以把这个限制写成对坐标函数的要求。若切向量写成 $X=pA+qC$，读出 $p$ 和 $q$ 的两个线性函数就叫这组基的对偶形式。假如 $A=r_u$、$C=r_v$，沿 $X$ 走时，坐标 $u,v$ 的变化率分别是 $p,q$，所以这两个形式必须恰好是 $du,dv$。
+
+在平面极坐标里就能试出差别。沿射线的单位向量是 $\partial_r$，沿圆的单位向量是 $r^{-1}\partial_\theta$。让它们依次作用在角坐标 $\theta$ 上，先沿圆再沿射线，得到 $\partial_r(1/r)=-1/r^2$。倒过来先沿射线，第一步就得零。这两支向量场处处正交，偏偏不能同时充当坐标偏导。去掉 $1/r$，两次运算就能交换了。这里取 $r>0$，并在小片上连续选定角度。
+
+正交性只规定方向，并未规定速度。因而只要能找到正函数 $\lambda,\mu$，使 $\lambda A,\mu C$ 成为坐标切向量，就已经达到了目的。这两个可调的速度正是引入\textbf{积分因子}的原因。
+
+这样的坐标并不唯一。分别对 $u,v$ 作导数非零的单变量换参，坐标线的形状不变，正交性也保留。特殊坐标便于做具体计算，研究换参不变性时则往往从一般坐标出发更能看清对称性。
+
+\textbf{极坐标中的两支单位向量为什么不能直接当坐标基：}在平面上取极坐标 $(\rho,\theta)$，避开原点，并限定一个角度分支。两个单位方向为 $A=\partial_\rho$ 和 $C=\rho^{-1}\partial_\theta$。若它们恰是某组坐标的切基，第二个坐标函数 $v$ 就应满足 $dv(A)=0$、$dv(C)=1$，即 $v_\rho=0$、$v_\theta=\rho$。前式要求 $v$ 与 $\rho$ 无关，后式却要求其角向导数随 $\rho$ 变化，两式矛盾。把 $C$ 放大 $\rho$ 倍，便恢复了真正的坐标基。缺少的正是外圈比内圈走得快的那一份尺度。
+
+\subsection{沿特征线解一阶线性偏微分方程}
+
+把其中一个对偶形式写成 $\omega=f\,dx+h\,dy$。要把它改成某个坐标函数的微分 $dU=\lambda\omega$，就得让 $U_x=\lambda f$、$U_y=\lambda h$。交换求导次序，得到 $\partial_y(\lambda f)=\partial_x(\lambda h)$。为使 $\lambda>0$，写成 $\lambda=e^\mu$，展开上式并除去 $e^\mu$，便有
+
+\[
+      -h\mu_x+f\mu_y=h_x-f_y.
+\]
+左边正是 $\mu$ 沿 $(-h,f)$ 的方向导数。这个方向与所求的坐标线有什么关系？若 $(x',y')=(-h,f)$，就有
+\[
+ \frac{d}{ds}U(x(s),y(s))=\lambda(fx'+hy')=0 .
+\]
+所以我们已经知道沿哪些曲线 $U$ 不变，尚缺的是如何调整横向的刻度。决定刻度的 $\mu$ 恰好也能沿这些曲线求出。只要沿着这个向量场走，原来的偏微分方程就变成了沿一条曲线求导的问题。
+
+\Needspace{8\baselineskip}
+\begin{courseboard}
+\begin{lemma}[特征线法局部存在性引理]\label{lem:char-pde}
+设平面开集 $\Omega\subset\R^2$ 包含点 $p_0$，函数 $a,b,c\in C^1(\Omega)$ 且 $(a(p_0),b(p_0))\ne(0,0)$。则在 $p_0$ 的某个小开邻域 $U\subset\Omega$ 上，一阶线性偏微分方程
+\begin{equation}\label{eq:first-order-pde}
+  a(x,y)w_x+b(x,y)w_y=c(x,y)
+\end{equation}
+存在 $C^1$ 局部解 $w$。若系数光滑，则可取光滑解。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}方程 \eqref{eq:first-order-pde} 的左端是函数 $w$ 沿向量场 $V=(a,b)$ 的方向导数。在速度恰为 $V$ 的积分曲线（\textbf{特征线}）上，链式法则把它化为单变量导数。要使这些曲线恰好把一个邻域覆盖一次，就让它们从一条横截线出发，再用逆函数定理检验起点与行进时间能否作为坐标。
+
+不妨先平移坐标把 $p_0$ 移至原点 $(0,0)$，并在必要时交换 $x,y$ 坐标轴使 $b(0,0)\ne 0$。这保证向量场 $(a,b)$ 在原点附近严格\textbf{横截}于 $x$ 轴（横截线 $y=0$）。现在对 $x$ 轴上原点附近的每个起点 $(q,0)$，求解二维常微分方程初值问题
+\[
+  \frac{\partial x}{\partial s}=a(x,y),\qquad \frac{\partial y}{\partial s}=b(x,y),\qquad \bigl(x(q,0),y(q,0)\bigr)=(q,0).
+\]
+由 $C^1$ 向量场常微分方程解的存在唯一性与对初值的 $C^1$ 依赖性，存在 $\varepsilon>0$，使解映射 $\Phi(q,s)=(x(q,s),y(q,s))$ 在小矩形 $(-\varepsilon,\varepsilon)^2$ 上有唯一 $C^1$ 定义。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+ \draw[->] (-2.3,0)--(2.6,0) node[right] {$x$};
+ \draw[->] (0,-.4)--(0,2) node[above] {$y$};
+ \foreach \q in {-1.55,-.75,.05,.85}{
+   \draw[->,accentblue,semithick] (\q,0) .. controls (\q+.02,.65) and (\q+.4,1.15) .. (\q+.95,1.75);
+ }
+ \fill (-.75,0) circle (1.6pt) node[below=3pt] {$(q,0)$};
+ \node[anchor=west,accentblue] at (2.02,1.34) {特征线（$s$ 增大）};
+\end{tikzpicture}
+\end{center}
+
+检验 $\Phi$ 在原点 $(q,s)=(0,0)$ 处的 Jacobi 矩阵：由于 $\Phi(q,0)=(q,0)$ 给出 $\partial_q\Phi(0,0)=(1,0)^{\mathsf T}$，而常微分方程给出 $\partial_s\Phi(0,0)=(a(0,0),b(0,0))^{\mathsf T}$，故
+\[
+  D\Phi(0,0)=\begin{pmatrix}1 & a(0,0)\\ 0 & b(0,0)\end{pmatrix},\qquad \det D\Phi(0,0)=b(0,0)\ne 0.
+\]
+由逆函数定理，适当缩小 $(q,s)$ 所在的矩形后，$\Phi$ 是到其像上的 $C^1$ 微分同胚。因此邻域内每一点都由出发位置 $q$ 和行进时间 $s$ 唯一确定。横截性在这里保证了这两个参数对应两个独立的方向。
+
+在横截线 $y=0$ 上任取一个 $C^1$ 初值函数 $w_0(q)$，沿每条特征线直接积分定义
+\[
+  W(q,s)=w_0(q)+\int_0^s c\bigl(\Phi(q,t)\bigr)\,dt,\qquad w(x,y)=W\bigl(\Phi^{-1}(x,y)\bigr).
+\]
+沿一条特征线积分先给出 $W_s$。为了能对 $w$ 用链式法则，还需控制横向的导数。因为 $c\circ\Phi$ 为 $C^1$，可在有限积分区间上对 $q$ 求导，得到
+\[
+ W_q=w_0'(q)+\int_0^s Dc(\Phi(q,t))\,\Phi_q(q,t)\,dt .
+\]
+两偏导均连续，再与 $C^1$ 的 $\Phi^{-1}$ 复合就得到 $C^1$ 函数 $w$。下面验证 $w$ 确实满足 \eqref{eq:first-order-pde}：由复合定义知 $w(\Phi(q,s))=W(q,s)$，固定 $q$ 对 $s$ 求导，左边给出 $w_x x_s+w_y y_s=aw_x+bw_y$，右边恰为 $W_s(q,s)=c(\Phi(q,s))$。
+
+也可借逆映射 $\Phi^{-1}(x,y)=(q(x,y),s(x,y))$ 验证：因 $D\Phi\cdot(0,1)^{\mathsf T}=(a,b)^{\mathsf T}$，两边左乘逆矩阵 $D(\Phi^{-1})$ 立得
+\[
+  \begin{pmatrix}q_x & q_y\\ s_x & s_y\end{pmatrix}\binom{a}{b}=\binom{0}{1}.
+\]
+第一行 $aq_x+bq_y=0$ 表明沿特征线流动时起点标签 $q$ 保持不变；第二行 $as_x+bs_y=1$ 表明行进时间 $s$ 以单位速率增长。于是
+\[
+  aw_x+bw_y=W_q(aq_x+bq_y)+W_s(as_x+bs_y)=W_q\cdot 0+W_s\cdot 1=W_s=c.
+\]
+\end{proof}
+
+\textbf{横截线上的初值 $w_0(q)$ 起什么作用？}\enspace 构造解时为何凭空多出一个任意函数 $w_0(q)$？沿着每一条固定的特征线，方程只规定了 $w$ 随时间 $s$ 的变化率 $c$，积分之后自然还差一个依赖于“哪一条特征线”的积分常数 $w_0(q)$。在横截线上每指定一个初值函数 $w_0(q)$，就唯一确定了从横截线出发的整片解；如果只关心局部解的存在性，最省事的做法是直接取 $w_0(q)\equiv 0$。
+
+\section{积分因子与局部正交坐标网的存在性}
+
+把特征线法（§3.3）落到具体的一阶微分形式 $\omega=f\,dx+h\,dy$ 上，就能替它配上恰当的积分因子 $\lambda$，将其改写成全微分 $dU=\lambda\omega$，从而
+\[
+ dU(-h,f)=\lambda(-fh+hf)=0,\qquad
+ (U\circ c)'(q)=\lambda(c(q))\,\omega_{c(q)}(c'(q)).
+\]
+第一式表明特征线是 $U$ 的等值线。第二式给出沿横截线 $c$ 的变化率，积分后就知道每条等值线对应的坐标值，只差一个加法常数。
+
+刚才的圆周方向还给了一个现成的例子。沿圆走过的弧长用 $r\,d\theta$ 量。它在每条射线上都取零，可是把同一个小角度放到不同半径上，弧长就不同。若它已经是 $dU$，$U$ 沿射线不变，这两段弧的端值差又该相同。把 $r\,d\theta$ 乘以 $1/r$ 就好了，两段弧量出的都是同一个角度差。
+
+\begin{courseboard}
+\begin{proposition}[二维非零 1-形式的局部积分因子]\label{prop:int-factor}
+设平面开集上给定光滑微分 $1$-形式 $\omega=f\,dx+h\,dy$，且在点 $p_0$ 处 $(f(p_0),h(p_0))\ne(0,0)$。则在 $p_0$ 的某个充分小邻域内，存在光滑正函数 $\lambda>0$（称为\textbf{积分因子}）与光滑函数 $U$，使得
+\[
+  dU=\lambda\omega=\lambda f\,dx+\lambda h\,dy.
+\]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}把 $\omega$ 乘以正函数 $\lambda$，它所消去的方向并不改变。要使这些方向成为等值线的切方向，只需让 $\lambda\omega$ 成为闭形式。用 $\log\lambda$ 作未知函数，便可用 §3.3 的特征线法求解。
+
+若已有 $f_y=h_x$，取 $\lambda=1$ 即可。一般地，闭条件要求
+\[
+  \partial_y(\lambda f)=\partial_x(\lambda h)
+  \iff \lambda_y f+\lambda f_y=\lambda_x h+\lambda h_x.
+\]
+两边同除以 $\lambda>0$，把未知函数换作 $\mu=\log\lambda$，便得到
+\[
+  -h\,\mu_x+f\,\mu_y=h_x-f_y.
+\]
+可微阶数也要区分：即便只假设 $f,h\in C^2$，右端 $h_x-f_y$ 仍是 $C^1$，正好满足 §3.3 引理 \ref{lem:char-pde} 的要求（光滑情形自然得到光滑解）。因为特征向量场 $(-h,f)$ 在 $p_0$ 处非零，引理 \ref{lem:char-pde} 保证在 $p_0$ 的小邻域上存在解 $\mu$，取 $\lambda=e^\mu>0$ 即可。
+
+最后将邻域缩为一个包含 $p_0=(x_0,y_0)$ 的小开矩形，记 $P=\lambda f$、$Q=\lambda h$（已满足 $P_y=Q_x$），通过先横后竖的折线积分显式构造原函数：
+\[
+  U(x,y)=\int_{x_0}^x P(t,y_0)\,dt+\int_{y_0}^y Q(x,t)\,dt.
+\]
+直接求偏导验证：$U_y(x,y)=Q(x,y)$，而
+\[
+  U_x(x,y)=P(x,y_0)+\int_{y_0}^y Q_x(x,t)\,dt=P(x,y_0)+\int_{y_0}^y P_y(x,t)\,dt=P(x,y).
+\]
+故 $dU=P\,dx+Q\,dy=\lambda\omega$。这里只得到局部结论。由反函数定理构造的特征线坐标只保证在起点附近可逆。再从闭形式求原函数，用的是小矩形内可以沿两条坐标线走到任意一点，且交换次序不改变积分。在有孔的参数域中还须检查闭路积分。
+\end{proof}
+
+\subsection{从正交方向场到局部正交坐标}
+
+一条等值线族给出一个坐标函数。把两族正交方向分别看成等值线的切方向，就有希望同时构造两个坐标函数。还需检验它们的微分线性无关。
+
+\begin{courseboard}
+\begin{theorem}[局部正交坐标存在性定理]\label{thm:orth-coord}
+设 $\Sigma$ 为光滑正则曲面，则对每一点 $p\in\Sigma$，在 $p$ 的某个小邻域内存在局部正则参数 $(u,v)$，使得第一基本形式不含交叉项：
+\[
+  \I=E(u,v)\,du^2+G(u,v)\,dv^2\qquad (F\equiv 0).
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}将坐标切基逐点作 Gram--Schmidt 正交化，得到光滑正交场 $A,C$。写出它们的对偶 $1$-形式 $\omega_1,\omega_2$，分别乘以正积分因子，得到全微分 $du,dv$。两者线性无关，故 $(u,v)$ 是局部坐标，且 $r_u,r_v$ 分别沿 $A,C$，因而正交。
+
+在 $p$ 附近先任取一幅光滑正则参数图 $r(\xi,\eta)$。对其坐标切基 $\{r_\xi,r_\eta\}$ 逐点施行 Gram--Schmidt 正交化，得到两个处处光滑且非零的正交切向量场 $A,C$（满足 $\langle A,C\rangle\equiv 0$）。用旧基底展开为
+\[
+  A=a_1 r_\xi+a_2 r_\eta,\qquad C=b_1 r_\xi+b_2 r_\eta,
+\]
+因 $A,C$ 线性无关，系数矩阵行列式 $\delta=a_1b_2-a_2b_1$ 在 $p$ 附近处处非零。
+
+我们的目标是寻找新的局部坐标 $(u,v)$，使得新坐标切向量 $r_u,r_v$ 分别沿着 $A,C$ 的方向，但允许乘以待定的光滑正尺度因子 $\lambda,\mu>0$：
+\[
+  r_u=\lambda A,\qquad r_v=\mu C.
+\]
+按链式法则 $r_u=\xi_u r_\xi+\eta_u r_\eta$、$r_v=\xi_v r_\xi+\eta_v r_\eta$，上述方向条件等价于坐标变换 Jacobi 矩阵满足
+\[
+  \begin{pmatrix}\xi_u & \xi_v\\ \eta_u & \eta_v\end{pmatrix}
+  =\begin{pmatrix}\lambda a_1 & \mu b_1\\ \lambda a_2 & \mu b_2\end{pmatrix}.
+\]
+若直接求 $\xi(u,v),\eta(u,v)$，等式右边的 $a_i,b_i$ 也要在未知的 $(\xi,\eta)$ 处取值。反过来求 $u(\xi,\eta),v(\xi,\eta)$，这些系数就都是已知函数了。对这个 $2\times 2$ 矩阵求逆，立刻得到逆变换 $(u(\xi,\eta),v(\xi,\eta))$ 必须满足的全微分方程：
+\[
+  \begin{pmatrix}u_\xi & u_\eta\\ v_\xi & v_\eta\end{pmatrix}
+  =\frac{1}{\lambda\mu\delta}\begin{pmatrix}\mu b_2 & -\mu b_1\\ -\lambda a_2 & \lambda a_1\end{pmatrix}
+  \iff
+  \begin{cases}
+    du=\lambda^{-1}\omega_1,\qquad \omega_1=\dfrac{b_2\,d\xi-b_1\,d\eta}{\delta},\\[8pt]
+    dv=\mu^{-1}\omega_2,\qquad \omega_2=\dfrac{-a_2\,d\xi+a_1\,d\eta}{\delta}.
+  \end{cases}
+\]
+这里的 $\omega_1,\omega_2$ 恰是向量场组 $\{A,C\}$ 的对偶 $1$-形式（满足 $\omega_1(A)=1,\omega_1(C)=0$ 及 $\omega_2(A)=0,\omega_2(C)=1$），它们在 $p$ 附近处处非零且线性无关。我们要求的两个速度的倒数 $\lambda^{-1},\mu^{-1}$，正是使这两支对偶形式成为全微分的积分因子。
+
+对 $\omega_1$ 和 $\omega_2$ 分别调用命题 \ref{prop:int-factor}，在 $p$ 的某个公共小邻域内求得光滑正函数 $\lambda^{-1},\mu^{-1}>0$ 与光滑函数 $u(\xi,\eta),v(\xi,\eta)$，使 $du=\lambda^{-1}\omega_1$、$dv=\mu^{-1}\omega_2$。由于 $\omega_1,\omega_2$ 线性无关，变换 $(\xi,\eta)\mapsto(u,v)$ 的 Jacobi 行列式 $(\lambda\mu\delta)^{-1}\ne 0$，由逆函数定理知 $(u,v)$ 确是一套光滑局部坐标。还要把这个构造与原先要找的两支切向量对上。沿 $u$ 坐标线，$du(r_u)=1$、$dv(r_u)=0$，所以 $\omega_1(r_u)=\lambda$、$\omega_2(r_u)=0$。这两个数恰是 $r_u$ 在基 $A,C$ 下的分量，因而 $r_u=\lambda A$。沿 $v$ 坐标线得到的分量是 $0,\mu$，即 $r_v=\mu C$。故
+\[
+  F=\langle r_u,r_v\rangle=\lambda\mu\langle A,C\rangle\equiv 0.
+\]
+\end{proof}
+
+回看这个证明，只有最后检验 $F=0$ 才用到了正交性。因此，对任意一对光滑且逐点线性无关的切向量场 $e_1,e_2$，都能在小邻域内选取坐标，使 $r_u\parallel e_1,r_v\parallel e_2$。§5.3 将用它构造主方向坐标，§9.3 将从一族局部互不相交的测地线出发，用同一方法构造正交测地网。
+
+正交坐标的两个积分因子可独立选择。若还要求 $E=G$，它们就互相牵制了。下一回再看如何兼顾这两个要求。
+
+\ReadFurther{3-1}{1}{显式构造正交坐标}
+
+蚂蚁只测附近的路长和夹角，确实察觉不到纸被卷了起来。在半径为 $R$ 的圆柱上，用沿圆周走过的弧长 $u$ 和高度 $v$ 作坐标。两根坐标向量互相垂直，长度都为 $1$，所以 $\I=du^2+dv^2$，与平纸完全相同。若把 $u$ 换成圆心角 $\theta$，第一项会变成 $R^2d\theta^2$，量出来的长度却不变。
+
+\Needspace{7\baselineskip}
+单看一条路在空间里弯得多急，也未必知道纸面怎样弯。圆柱形纸杯的水平截线是圆，竖直母线却是直线。§5.1 再问该取哪条截线。眼下先把纸换成一小块球皮，看它也能不能摊平。
+
+\Needspace{11\baselineskip}
+
+\Needspace{9\baselineskip}\section*{本回拓展与选读}
+\noindent\hyperref[recap:3]{\textcolor{CourseRecall}{\small 暂时跳过选读，直接读本回复习}}\par
+
+\StudyFurther{3-1}{1}{3.4}{显式构造正交坐标}
+在参数平面 $\R^2$ 上给定如下度量，暂不假设它来自某张空间曲面，
+\[
+  \I = d\xi^2 + 2\xi\,d\xi\,d\eta + (1+\xi^2)\,d\eta^2.
+\]
+由 $E=1$ 和 $EG-F^2=1$ 知它正定，但在 $\xi\ne0$ 处 $F\ne0$。试用本回的方法找出全局正交坐标，并写出新度量。
+
+\medskip\noindent\textbf{解}\quad \textbf{第一步：正交化。} 取 $A=\partial_\xi$，从 $\partial_\eta$ 减去投影 $\frac FE A$，得 $C=\partial_\eta-\xi\partial_\xi$。这时 $\langle A,C\rangle=F-\xi E=0$。令 $\omega_1,\omega_2$ 在 $(A,C)$ 上的取值依次为 $(1,0),(0,1)$，得
+\[
+  \omega_1 = d\xi + \xi\,d\eta,
+  \qquad
+  \omega_2 = d\eta.
+\]
+配方也能检验结果，因为 $\I=(d\xi+\xi\,d\eta)^2+d\eta^2=\omega_1^2+\omega_2^2$。
+
+\textbf{第二步：找积分因子。} 取 $v=\eta$ 就有 $\omega_2=dv$。而 $\partial_\eta 1\ne\partial_\xi\xi$，故 $\omega_1$ 不闭。为使 $\rho\omega_1$ 闭，只需解
+\[
+  \partial_\eta\rho = \partial_\xi(\rho\xi) = \rho + \xi\rho_\xi.
+\]
+这里 $\xi$ 只显式出现在乘积 $\xi\rho_\xi$ 中。若让 $\rho$ 与 $\xi$ 无关，这一项就消失，余下两项也不再含 $\xi$。因此试取 $\rho=\rho(\eta)$，便有 $\rho'=\rho$。选正解 $\rho=e^\eta$，则
+\[
+  e^\eta\omega_1 = e^\eta\,d\xi + \xi e^\eta\,d\eta = d(e^\eta\xi).
+\]
+
+\textbf{第三步：换坐标。} $u=e^\eta\xi$、$v=\eta$ 的 Jacobi 行列式为 $e^\eta>0$，且逆映射 $\xi=e^{-v}u$、$\eta=v$ 在全平面光滑。由 $\omega_1=e^{-v}\,du$、$\omega_2=dv$ 得
+\[
+  \I = e^{-2v}\,du^2 + dv^2 .
+\]
+再令 $y=e^v>0$，就有 $\I=(du^2+dy^2)/y^2$。§10.3 会再次见到这个双曲上半平面模型。此处的换参已经完成。等到§7.2 证明正交曲率公式，再取 $q(v)=e^{-v}$ 就会得到 $K=-q_{vv}/q=-1$。伪球面的正则片能实现其中一部分度量，不能由此推断整个上半平面都能在 $\R^3$ 中光滑等距实现。
+
+\begin{chapterreview}
+\label{recap:3}
+\ReviewSection{正则曲面与切平面}
+在曲面上从同一点出发，所有可能的速度向量组成什么集合？
+
+光滑参数图 $r$ 是从平面开集到曲面相对开片的同胚，正则性要求 $r_u\times r_v\ne0$。由下述平面投影的局部逆，可将曲面上的光滑曲线光滑地写成 $r(u(t),v(t))$，对 $t$ 求导可知速度都在 $r_u,r_v$ 张成的平面内。反过来，参数平面上过相应点的直线可实现任意给定的速度分量，故 $T_p\Sigma=\spanop\{r_u,r_v\}$。
+
+叉积的三个分量是二阶 Jacobi 子式。例如，第三分量非零时，投影到 $xy$ 平面的 Jacobi 行列式就非零。选这样的坐标平面作投影，逆函数定理保证局部投影可逆，也保证同一片上的两张正则图可以光滑换参。若 $J$ 是由新参数到旧参数的导数矩阵，就有 $\bar r_\xi\times\bar r_\eta=\det J\,(r_u\times r_v)$，所以法向的正负由 $\det J$ 的符号决定。
+
+水平集 $F=0$ 在 $\nabla F\ne0$ 处正则，法向沿 $\nabla F$。以球面为例，两极附近可以用高度图避开经纬坐标的退化，却无法用单张参数图覆盖整个球面。否则紧致球面的像在平面中既开又紧，产生矛盾。另引毛球定理说明，球面甚至没有处处非零的连续切向量场。检验旋转面和直纹面的参数时，可直接计算面积因子。前者为 $|x|\sqrt{x'^2+z'^2}$，其中 $(x,z)$ 是母线，后者为 $|(a'+v\ell')\times\ell|$，其中 $a$ 是导曲线，$\ell$ 给出母线方向。
+
+\ReviewSection{第一基本形式及其参数无关性}
+
+\par\smallskip\noindent \textbf{第一基本形式与正则性：}第一基本形式 $\I=E\,du^2+2F\,du\,dv+G\,dv^2$ 的系数矩阵 $g=(g_{ij})$ 是坐标切向量的正定 Gram 矩阵（$\det g=EG-F^2=|r_u\times r_v|^2>0$）。
+
+换参 $(u,v)=\psi(\xi,\eta)$，$J=D\psi$，则 $\bar g=J^{\mathsf T}gJ$，即 $\bar g_{ab}=g_{ij}\frac{\partial x^i}{\partial y^a}\frac{\partial x^j}{\partial y^b}$。长度和夹角均由内积给出，故与参数无关。面积也不变，因为 $\sqrt{\det\bar g}=|\det J|\sqrt{\det g}$，正好给出换元因子。
+\[
+ L=\int\sqrt{E\dot u^2+2F\dot u\dot v+G\dot v^2}\,dt,\enspace
+ \cos\theta=\frac{\I(X,Y)}{\sqrt{\I(X,X)\I(Y,Y)}},\enspace
+ A=\iint\sqrt{EG-F^2}\,du\,dv .
+\]
+
+\Needspace{8\baselineskip}
+\ReviewSection{怎样构造局部正交坐标}
+
+\par\smallskip\noindent \textbf{正交坐标的构造目标：}逐点正交化能选出两族互相垂直的方向，却不能保证它们恰是坐标切向量。沿每个方向适当改变参数速度，使相应的对偶形式成为全微分，就能把两族方向同时实现为正交坐标网。
+
+\begin{enumerate}
+  \item \textbf{特征线法解 $aw_x+bw_y=c$（$a,b,c\in C^1$，$(a,b)\ne 0$）：} 沿速度 $(a,b)$ 行走时，左边就是 $w$ 对时间的导数。选横截线 $y=0$（先平移坐标使考察点为原点，必要时交换坐标使 $b(0,0)\ne 0$），沿常微分方程组 $(x_s,y_s)=(a,b)$、初值 $(q,0)$ 积分出局部微分同胚 $\Phi(q,s)$（原点处行列式为 $b(0,0)$）。逆坐标满足 $aq_x+bq_y=0$、$as_x+bs_y=1$，取 $C^1$ 初值 $w(q,0)=w_0(q)$，沿各条特征线积分得 $W(q,s)=w_0(q)+\int_0^s c(\Phi(q,t))\,dt$，拉回所得的 $w=W\circ\Phi^{-1}$ 确为局部解。
+  \item \textbf{构造局部积分因子：} 对非零光滑 $1$-形式 $\omega=f\,dx+h\,dy$，要求 $\lambda\omega$ 闭等价于 $-h(\log\lambda)_x+f(\log\lambda)_y=h_x-f_y$。由第一步局部解出 $\lambda>0$，在小矩形上折线积分即得光滑函数 $U$ 满足 $dU=\lambda\omega$。
+  \item \textbf{将正交场变为坐标基：} 对初始坐标切基作 Gram--Schmidt 正交化得非零正交场 $A,\allowbreak C$，要求坐标线正交，只需保持这两个方向，各自的长度可以调整。写出其对偶 $1$-形式 $\omega_1,\omega_2$。分别乘以积分因子 $\lambda^{-1},\mu^{-1}>0$ 得全微分 $du=\lambda^{-1}\omega_1,dv=\mu^{-1}\omega_2$，Jacobi 非零给出新局部坐标 $(u,v)$，且 $r_u=\lambda A\perp \mu C=r_v$，从而 $F\equiv 0$。
+\end{enumerate}
+
+\textbf{用极坐标检查这三步：}在避开原点并固定角度分支的平面小片上，两个单位方向为 $\partial_\rho,\rho^{-1}\partial_\theta$，对偶形式为 $d\rho,\rho\,d\theta$。第二个形式并不闭，因为 $d(\rho\,d\theta)=d\rho\wedge d\theta\ne0$。把它乘以 $1/\rho$ 才得到 $d\theta$，相应的第二根坐标向量也就从单位向量变成了长度为 $\rho$ 的 $\partial_\theta$。可见，恢复正交坐标时要保留的是方向，逐点归一化反而会破坏可积性。
+\end{chapterreview}
+
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+陈维桓 §§3.1--3.4（第 73、85、91、100 页起）依次讨论正则参数图、切平面、第一基本形式和正交参数网，附录 1（第 383 页起）给出所需的微分方程定理。do Carmo §§2-2 至 2-5（第 54、72、85、94 页起）可对照正则水平集、换参、切映射、长度和面积。
+\end{furtherreading}

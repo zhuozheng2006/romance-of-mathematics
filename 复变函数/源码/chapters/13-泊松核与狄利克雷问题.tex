@@ -1,0 +1,513 @@
+\chapter{展几何级数得泊松核\quad 依圆周边值求调和解}\label{ch:15}
+
+假如单位圆盘的边界温度固定为 $f(e^{it})=\cos^2 t$，而盘内没有任何热源，稳态温度分布应当满足调和方程 $\Delta u=0$。若图省事直接把 $u(x,y)=x^2$ 延拓进盘内，边界值固然严丝合缝，可 $\Delta u=2\ne 0$，它并不是真正的平衡态。
+
+其实圆心处的平衡温度早已由平均值性质定死为 $\frac1{2\pi}\int_0^{2\pi}\cos^2 t\,dt=1/2$，而在偏离圆心的任意内点，只需按 Poisson 核对边界温度重新加权平均即可。下面我们将证明：单位圆周上任何连续边值都存在唯一的盘内调和延拓，且恰好由 Poisson 积分精确给出。
+
+\section{从圆心的平均值到一般内点}\label{sec:dirichlet-start}
+
+为了把盘内稳态温度问题严格表述出来，我们先回顾 §3.3 的调和定义：在开集 $G\subseteq\C$（记 $z=x+iy$）上，实值函数 $u\in C^2(G,\R)$ 称为\textbf{调和函数}，是指它满足 Laplace 方程
+\[
+                    \Delta u=u_{xx}+u_{yy}=0 .
+\]
+在薄板模型中，若热扩散系数为常数 $k>0$，温度随时间的变化满足 $u_t=k\Delta u$。当 $u_t=0$ 时，得到的正是 Laplace 方程。开头那个候选函数有 $\Delta(x^2)=2$，所以被排除了。
+
+由对称性可以预料 $u(0)=1/2$。圆周上 $x^2+y^2=1$，而旋转直角使 $x^2$ 与 $y^2$ 互换，两者的圆周平均值相同。下面用调和函数的平均值公式验证。
+
+若 $u$ 在 $\D$ 内调和，在 $\overline\D$ 上连续，记圆周上的限制为 $f$。先取 $0<s<1$，由§7.5 的调和函数平均值公式，
+\[
+ u(0)=\frac1{2\pi}\int_{-\pi}^{\pi}u(se^{it})\,dt .
+\]
+不能一开始就取 $s=1$，因为并没有假设 $u$ 在单位圆周附近也调和。不过 $u$ 在闭盘上一致连续，且 $|se^{it}-e^{it}|=1-s$ 与 $t$ 无关。令 $s\uparrow1$，被积函数一致趋于 $f(e^{it})$，所以
+\[
+ u(0)=\frac1{2\pi}\int_{-\pi}^{\pi}f(e^{it})\,dt .
+\]
+开头的例子中 $f(e^{it})=\cos^2t=(1+\cos 2t)/2$，故若有解，圆心的温度只能是 $1/2$。
+
+\begin{courseconcept}
+\begin{definition}[狄利克雷问题与狄利克雷区域]
+给定区域 $G\subseteq\C$ 及 $f\in C(\partial G,\R)$，求 $u\in C(\overline G,\R)$，使
+\[
+ \begin{cases}
+   \Delta u=0 & \text{在 }G\text{ 内},\\
+   u=f        & \text{在 }\partial G\text{ 上}.
+ \end{cases}
+\]
+这里要求 $u$ 在 $G$ 内有连续的二阶偏导数。这个问题称为 Laplace 方程的\textbf{Dirichlet 问题}（Dirichlet problem）。若每个这样的 $f$ 都有解，就称 $G$ 为\textbf{Dirichlet 区域}（Dirichlet region）。
+\end{definition}
+\end{courseconcept}
+
+定义中先问能否找到解。若 $G$ 有界，唯一性已由§7.5 的调和函数极值原理保证。设 $u,v$ 取相同的边值，$w=u-v$ 在闭包上连续，因而有最大值和最小值。若最大值为正，它只能在内部取到。内点极大迫使调和函数 $w$ 为常数，这和它在边界上为零矛盾。再对 $-w$ 作同样的推理，便有 $w=0$。无界域上少了紧性，例如上半平面中的 $0$ 与 $y$ 在实轴上都为零。由此自然引出一个核心分类问题：哪些平面区域是 Dirichlet 区域？即使加上有界性，也并非每个区域都有解。
+
+\begin{example}[去心圆盘的狄利克雷问题]
+并非如此。取去心单位圆盘 $G=\D\setminus\{0\}$，其边界为 $\partial G=\partial\D\cup\{0\}$。在 $\partial G$ 上规定连续函数 $f(0)=1$、$f|_{\partial\D}=0$。假设存在 $u\in C(\overline\D,\R)$ 在 $G$ 内调和且满足 $u|_{\partial G}=f$，记 $M=\max_{\overline\D}|u|$。
+
+任取 $\varepsilon>0$，再取充分小的 $0<\delta<1$ 使 $\varepsilon\log(1/\delta)\ge M$。函数 $v(z)=\varepsilon\log(1/|z|)=-\varepsilon\log|z|$ 在圆环 $A_\delta=\{z:\delta<|z|<1\}$ 内调和（局部为 $-\varepsilon\log z$ 的实部）且连续到闭包。在圆环的两条边界上均有 $u\le v$：外圆上 $u=0=v$，内圆上 $u\le M\le v$。对有界区域 $A_\delta$ 上的调和函数 $u-v$ 应用最大值原理，得 $u(z)\le\varepsilon\log(1/|z|)$ 对一切 $\delta<|z|<1$ 成立。固定任意 $z\in G$，对每个 $\varepsilon>0$ 都可取更小的 $\delta<\min\{|z|,1\}$ 满足上述条件，从而 $u(z)\le\varepsilon\log(1/|z|)$；再令 $\varepsilon\downarrow 0$，即得 $u(z)\le 0$。由连续性令 $z\to 0$，推出 $u(0)\le 0$，与 $u(0)=1$ 矛盾。孤立边界点“太细”，无法在调和延拓中独立撑住一个边界值，这也说明判别哪些区域是 Dirichlet 区域并非平凡问题。
+\end{example}
+
+计算 $u(z)$ 时，以 $z$ 为中心的小圆上的边值未知。改用圆盘自同构把 $z$ 移到 $0$，就能在已知边值的单位圆周上取平均。换回原来的角度，弧长的伸缩率便给出各段弧的权重。
+
+\begin{proof}
+固定 $z\in\D$，令 $T_z(w)=(w-z)/(1-\bar z w)$，这是 §8.3 中把 $z$ 送到原点的圆盘自同构。由于分母在闭盘上处处非零，该分式在闭盘的一个邻域内全纯；它在单位圆周上一一对应，且下面算出的角度导数为正，说明定向也得以保持。若已有解 $u$，则 $u\circ T_z^{-1}$ 依然调和——因为 $u$ 在每个小圆盘上都是某个全纯函数的实部，复合后仍在局部保持这种表示——它在闭盘上也连续，故
+\[
+ u(z)=\frac1{2\pi}\int_{-\pi}^{\pi} f(T_z^{-1}(e^{is}))\,ds .
+\]
+
+令 $T_z(e^{it})=e^{is(t)}$，沿圆周把 $s(t)$ 连续选出。写 $\zeta=e^{it}$，用 $1-\bar z\zeta=\zeta\,\overline{\zeta-z}$ 可得
+\[
+ s'(t)=\frac{\zeta T_z'(\zeta)}{T_z(\zeta)}
+       =\frac{\zeta(1-|z|^2)}{(1-\bar z\zeta)(\zeta-z)}
+       =\frac{1-|z|^2}{|\zeta-z|^2}>0 .
+\]
+因为圆周恰好绕行一遍，$s$ 增加 $2\pi$。对周期函数，可在任一长为 $2\pi$ 的区间上积分。于是
+\[
+  u(z)=\frac1{2\pi}\int_{-\pi}^{\pi}
+           \frac{1-|z|^2}{|e^{it}-z|^2}\,f(e^{it})\,dt .
+\]
+固定 $z$，离它越近的圆周点，权重越大。若 $z=0$，分式恒为 $1$，恰好回到普通平均值。
+\end{proof}
+
+上面的推导是从已有的调和解倒推出它必须满足的积分表示；反过来，若手里只有边界函数 $f$，右端的积分固然照样能算出来，但它究竟在盘内是否调和、趋向圆周时又能否准确还原回 $f$？要回答这两件事，需先把积分里的权重核单独拎出来剖析。
+
+\section{泊松核的级数、实部与四条性质}\label{sec:poisson-kernel}
+
+权重与到边界点的距离平方成反比。例如对 $z=1/2$，边界点 $1$ 与 $-1$ 的权重之比为 $|z+1|^2/|z-1|^2=9$。把三点同时旋转，比例不变。
+
+写 $z=re^{i\theta}$，则 $|e^{it}-z|=|1-re^{i(\theta-t)}|$。权重只依赖于半径和角度差 $s=\theta-t$。要看出每种角频率占多少，可以把分母的两个因子分开。令 $w=re^{is}$，则
+\[
+  \frac{1-r^2}{|1-w|^2}
+  =\frac{1}{1-w}+\frac{1}{1-\bar w}-1 .
+\]
+两个分式都能展开成几何级数。第一项给出正频率，第二项给出负频率，常数 $1$ 被算了两遍，所以末尾减去一次。下面用 $\theta$ 表示角度差。
+
+\begin{courseconcept}
+\begin{definition}[泊松核]
+对 $0\le r<1$ 和 $\theta\in\R$，定义
+\[
+    P_r(\theta)=\sum_{n=-\infty}^{\infty}r^{|n|}e^{in\theta}.
+\]
+零次项约定为 $1$。固定半径 $r$ 后，上式给出角度的函数，称为\textbf{Poisson 核}（Poisson kernel）。这里把归一化因子 $1/(2\pi)$ 留在积分号外。
+\end{definition}
+\end{courseconcept}
+
+负指标的系数仍是 $r$ 的\emph{正}次幂。例如 $n=-2$ 的项是 $r^2e^{-2i\theta}$。在 $0\le r\le\rho<1$ 上，除常数项外各项的绝对值之和不超过 $2\sum_{n=1}^\infty\rho^n$。故级数绝对一致收敛，可以把 $n$ 和 $-n$ 配成一对，也可以逐项对角度积分。
+
+\begin{courseboard}
+\begin{proposition}[泊松核的三种写法]
+设 $z=re^{i\theta}\in\D$，则
+\[
+ P_r(\theta)=1+2\sum_{n=1}^\infty r^n\cos(n\theta)
+     =\Re\frac{1+z}{1-z}
+     =\frac{1-r^2}{1-2r\cos\theta+r^2}.
+\]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}先把分式展开成幂级数，取实部就会出现所需的余弦项。再把同一个分式的分母实数化，便能从模的平方看出核的正性。
+
+从中间的分式出发。因为 $|z|<1$，可用卷首的几何级数，
+\[
+ \frac{1+z}{1-z}=(1+z)(1+z+z^2+\cdots)
+      =1+2\sum_{n=1}^\infty z^n .
+\]
+取实部后得到 $1+2\sum_{n=1}^\infty r^n\cos(n\theta)$。再用
+$2\cos(n\theta)=e^{in\theta}+e^{-in\theta}$，可见这恰好是
+\[
+ 1+\sum_{n=1}^\infty r^n(e^{in\theta}+e^{-in\theta})=P_r(\theta).
+\]
+每一对指数项合起来已经含有因子 $2$，配对后不再另乘一次。另一方面，分子分母同乘 $1-\bar z$，分子变成 $1-|z|^2+z-\bar z$，末两项相加为纯虚数。取实部就得到最后一个分式。
+\end{proof}
+
+\begin{classroomqa}[只看级数，怎样知道它处处为正？]
+余弦项会变号，逐项判断并不方便。把它们加成分式，分母是 $|1-z|^2$，分子是 $1-|z|^2$，在开圆盘内都为正。反过来，若要算整个周期的积分，回到级数只需找出常数项。
+\end{classroomqa}
+
+用级数求平均，每个非常数余弦项的积分都为零。要判断正性，则直接看分式的分子和分母。
+
+\begin{courseboard}
+\begin{proposition}[泊松核的四条性质]
+对 $0\le r<1$，有以下结论。
+\begin{enumerate}
+  \item 平均值为 $1$，即 $\displaystyle\frac1{2\pi}\int_{-\pi}^{\pi}P_r(\theta)\,d\theta=1$。
+  \item 对每个 $\theta\in\R$，都有 $P_r(\theta)>0$。它是偶函数，周期为 $2\pi$。
+  \item 若 $0<r<1$ 且 $0<\delta<|\theta|\le\pi$，则 $P_r(\theta)<P_r(\delta)$。
+  \item 固定 $0<\delta<\pi$。当 $r\uparrow1$ 时，$P_r(\theta)$ 在
+  $[-\pi,-\delta]\cup[\delta,\pi]$ 上一致趋于 $0$。
+\end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}两种表示各有用处。求圆周平均时，级数中只有常数项留下来。要比较不同方向的核值，改看分母中的余弦就能同时读出单调性和远弧上的一致估计。
+
+固定 $r<1$ 后，由§13.2 的绝对一致收敛可逐项积分。因 $n\ne0$ 时 $\int_{-\pi}^\pi e^{in\theta}\,d\theta=0$，恰好只剩常数项。分式的分子、分母均为正，且分母只通过余弦依赖于角度，故核为正的偶函数。仍固定 $r$，让 $|\theta|$ 从 $0$ 增到 $\pi$。这时 $\cos\theta$ 严格减小。若 $r>0$，分母严格增大而分子不变，核便严格减小。若 $r=0$，则 $P_0$ 恒为 $1$。
+
+对第四条，由偶性和单调性，远离零角的两段上只需看端点 $\delta$，
+\[
+ \sup_{\delta\le|\theta|\le\pi}P_r(\theta)
+     = P_r(\delta)
+     =\frac{1-r^2}{(1-r)^2+2r(1-\cos\delta)}
+     \xrightarrow[r\uparrow1]{}0 .
+\]
+分母趋于 $2(1-\cos\delta)>0$，这里用到了 $\delta$ 已固定。
+\end{proof}
+
+\Needspace{6\baselineskip}
+
+\textbf{比较角度和让半径趋于一，次序怎样安排？}\enspace 第三条比较同一个半径下的两个角度，不能读成 $P_r(\theta)$ 对 $r$ 递减。只要取 $\theta=0$，核就随 $r$ 严格增大。第四条则先挖去 $(-\delta,\delta)$，再让半径增大。若只挖去原点，留下所有非零角，就没有一致收敛。事实上 $P_r(0)=(1+r)/(1-r)$，由连续性，即使删去 $0$，余下各点上的上确界也同样大。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,x=1.65cm,y=.56cm]
+ \fill[CourseResult!7] (-3.1416,0) rectangle (-.86,7.38);
+ \fill[CourseResult!7] (.86,0) rectangle (3.1416,7.38);
+ \draw[->] (-3.34,0)--(3.52,0) node[right] {$\theta$};
+ \draw[->] (0,-.07)--(0,7.78) node[right] {$P_r(\theta)$};
+ \foreach \a/\b in {-3.1416/{-\pi},-.86/{-\delta},0/0,.86/\delta,3.1416/\pi}
+  \draw (\a,.06)--(\a,-.09) node[below] {$\b$};
+ \foreach \y in {1,3,7} \draw (.04,\y)--(-.04,\y);
+ \node[left] at (-.28,7) {$7$};
+ \node[left] at (-.61,3.12) {$3$};
+ \node[above] at (-2.6,1.05) {$1$};
+ \draw[dashed,black!55] (-3.1416,1)--(3.1416,1);
+ \draw[thick,CourseDefinition,domain=-3.1416:3.1416,samples=181] plot(\x,{.75/(1.25-cos(deg(\x)))});
+ \draw[thick,CourseRecall,domain=-3.1416:3.1416,samples=201] plot(\x,{.4375/(1.5625-1.5*cos(deg(\x)))});
+ \draw[CourseRecall,<-] (.22,4.43)--(.79,5.6) node[right] {$r=3/4$};
+ \draw[CourseDefinition,<-] (.54,1.91)--(1.22,3.63) node[right] {$r=1/2$};
+ \node[above] at (2.56,1.05) {$r=0$};
+\end{tikzpicture}
+\end{center}
+
+图中两块浅色区域对应固定的远弧。$r$ 越接近 $1$，远弧上积分的贡献就越小。另一方面，全周期积分始终是 $2\pi$。所以对任意固定的 $0<\delta<\pi$，留在 $(-\delta,\delta)$ 内的积分必趋于 $2\pi$。这就是把一个平均值逐渐集中到一点的办法。
+
+这里说的“集中”是指权重集中到角度 $0$ 附近，也就是圆周点 $1$ 附近。像这样把连续函数作加权平均、并在极限中还原函数值的核，常称为\textbf{逼近单位元}（approximate identity）。这里的 Poisson 核是一个\textbf{好核}（good kernel）。
+
+下一节怎样用这几条性质？全周期平均为 $1$，所以常数经加权平均仍是它自己，比较两个值时就能把差写进积分。核非负，近弧上的权重之和至多是全部权重 $1$。远弧上，即使函数值相差很大，核也一致趋于零。这种把积分分成近、远两部分的办法还可用于 Fourier 分析中的 Fejér 核和热方程中的热核。
+
+\section{圆盘上的狄利克雷问题}\label{sec:poisson-formula}
+
+把 Poisson 核的中心从零角移到 $\theta$。划分远近两段时要用圆周距离。例如 $\theta=\pi-0.01$、$t=-\pi+0.01$ 满足 $|\theta-t|=2\pi-0.02$，但 $|\theta-t-2\pi|=0.02$，应归入近处。
+
+\begin{courseboard}
+\begin{theorem}[单位圆盘上的泊松积分公式]
+单位圆盘 $\D$ 是 Dirichlet 区域。对每个 $f\in C(\partial\D,\R)$，恰有一个 $u\in C(\overline\D,\R)$ 在 $\D$ 内调和，且在圆周上等于 $f$。在圆盘内有
+\[
+ u(re^{i\theta})=\frac1{2\pi}\int_{-\pi}^{\pi}
+        P_r(\theta-t)f(e^{it})\,dt,\qquad 0\le r<1,\quad\theta\in\R .
+\]
+在圆周上直接定义 $u(e^{i\theta})=f(e^{i\theta})$。
+\end{theorem}
+\end{courseboard}
+
+有了解的候选公式，先看它在盘内是否满足方程，再看它与预先指定的边值能否连续地接起来。即使这两项都验证了，还得说明别的解也只能由同一公式给出。
+
+\textbf{第一步，在盘内构造一个全纯函数：}
+直接算 $u_{xx}+u_{yy}$ 需要在积分号下求两次偏导数。怎样用一次复求导代替它们？上一节从全纯分式取实部得到了实值的核，现在可以把当时舍去的虚部补回来。这样做称为\textbf{复化}。由于 $f$ 取实值，令 $z=re^{i\theta}$，便有
+\[
+ u(z)=\Re H(z),\qquad
+ H(z)=\frac1{2\pi}\int_{-\pi}^{\pi}
+       \frac{e^{it}+z}{e^{it}-z}\,f(e^{it})\,dt .
+\]
+这里把 $(1+ze^{-it})/(1-ze^{-it})$ 的分子、分母同乘了 $e^{it}$。现在 $z$ 只出现在一个有理函数中，且 $|e^{it}-z|\ge 1-|z|>0$。被积函数对 $z$ 全纯，积分后仍全纯吗？这里要交换对 $t$ 的积分和对 $z$ 的求导。两种运算各自有意义，还得检验它们能否交换次序。
+
+\begin{courseboard}
+\begin{proposition}[复参数的 Leibniz 积分法则]
+设 $\gamma$ 是可求长曲线，轨迹为 $\Gamma$，$G\subseteq\C$ 为开集。若 $\varphi:\Gamma\times G\to\C$ 连续，且对第二个变量的复导数 $\partial_z\varphi$ 存在并在 $\Gamma\times G$ 上连续，则
+\[
+ g(z)=\int_\gamma\varphi(w,z)\,dw\quad\text{在 }G\text{ 上全纯，且}\quad
+ g'(z)=\int_\gamma\partial_z\varphi(w,z)\,dw .
+\]
+\end{proposition}
+\end{courseboard}
+
+\textbf{练习：}从差商出发证明这条法则。若把曲线积分换成有限闭区间上的普通积分，论证中的哪一步要改？
+
+\textbf{差商为何能一致取极限：}固定 $z_0\in G$，取 $\overline B(z_0,\eta)\subset G$。若 $0<|h|<\eta$，沿线段 $z_0+sh$ 用微积分基本定理，得
+\[
+ \frac{\varphi(w,z_0+h)-\varphi(w,z_0)}{h}-\partial_z\varphi(w,z_0)
+ =\int_0^1\!\bigl[\partial_z\varphi(w,z_0+sh)-\partial_z\varphi(w,z_0)\bigr]\,ds .
+\]
+在紧集 $\Gamma\times\overline B(z_0,\eta)$ 上，$\partial_z\varphi$ 一致连续，故右端对 $w$ 一致趋于零。再用 §5.3 的 $ML$ 估计，沿 $\gamma$ 积分后的误差至多为上式绝对值的上确界乘曲线长度，因而也趋于零。普通积分只需把曲线长度换成区间长度。
+
+回到 $H$，只要检查普通积分情形的条件。边值 $f(e^{it})$ 只随 $t$ 变化，不需要对它求导。对 $z$ 求导后，被积函数变成
+\[
+        \frac{2e^{it}}{(e^{it}-z)^2}\,f(e^{it}) .
+\]
+求导前后都在 $[-\pi,\pi]\times\D$ 上连续，所以 $H$ 全纯，$u=\Re H$ 调和。这就用一次复求导解决了关于二阶偏导数的问题。以上条件是交换求导与积分的一组充分条件。若要直接沿圆周积分，令 $w=e^{it}$，同时把 $dt$ 换成 $dw/(iw)$ 即可。
+
+\textbf{不用积分法则，改作幂级数展开：}也可以让 $H$ 在每个以原点为心、半径小于 $1$ 的闭盘上等于一条收敛幂级数。记 $M=\max_{\partial\D}|f|$，固定 $0<\rho<1$。在 $|z|\le\rho$ 上展开分式后，将第 $n$ 个非常数项乘以 $f$，其模不超过 $2M\rho^n$，与积分变量 $t$ 无关。故能交换求和与积分，得到
+\[
+ H(z)=c_0+2\sum_{n=1}^\infty c_n z^n,\qquad
+ c_n=\frac1{2\pi}\int_{-\pi}^{\pi} f(e^{it})e^{-int}\,dt .
+\]
+因为 $|c_n|\le M$，级数在整个开盘内收敛。于是 $H$ 全纯，$u$ 调和。特别地在圆心只有 $c_0$ 留下，与 $\theta$ 无关。
+
+剩下的困难在于接近边界。上面可先固定一个小闭盘，现在却要让求值点离开每一个小闭盘。若把 $r=1$ 直接代入分式，除了 $\theta\equiv t\pmod{2\pi}$ 处分母为零外，其余各处都得零。若据此把极限移入积分，就连常值函数 $f=1$ 也会算错。
+
+\textbf{第二步，固定一个边界点：}
+给定 $e^{i\alpha}$ 和 $\varepsilon>0$，要在它周围找到一段开弧 $A$ 和一个 $0<\rho<1$，使
+\[
+  \rho<r<1,\quad e^{i\theta}\in A
+  \quad\Longrightarrow\quad
+  |u(re^{i\theta})-f(e^{i\alpha})|<\varepsilon .
+\]
+薄圆环中的这一小块容许 $r$ 和 $\theta$ 同时变动。事实上，当 $z\to e^{i\alpha}$ 时，$|z|\to1$ 且 $z/|z|\to e^{i\alpha}$，所以盘内任意趋近的点最后都落在这块区域里。沿圆周趋近时已有 $f$ 的连续性。
+
+把自变量转过 $\alpha$，即把边值换成 $w\mapsto f(e^{i\alpha}w)$，在积分中作 $t\mapsto t+\alpha$ 的代换并利用周期性，问题就化为 $\alpha=0$ 的情形。此时要减去的是 $f(1)$。把它看作常值边界函数的 Poisson 积分，便得到
+\[
+  u(re^{i\theta})-f(1)
+  =\frac1{2\pi}\int_{-\pi}^{\pi}
+        P_r(\theta-t)\bigl[f(e^{it})-f(1)\bigr]\,dt .
+\]
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+ \def\rad{1.85}
+ \fill[CourseDefinition!24] (-22:\rad) arc (-22:22:\rad)--(22:1.28) arc (22:-22:1.28)--cycle;
+ \draw[black!50] (0,0) circle(\rad) (0,0) circle(1.28);
+ \draw[black!55,dashed] (0,0)--(22:\rad) (0,0)--(-22:\rad);
+ \draw[CourseResult,very thick] (44:\rad) arc(44:316:\rad);
+ \draw[CourseDefinition,very thick] (-22:\rad) arc(-22:22:\rad);
+ \draw[->] (0,0)--(12:1.58) node[pos=.38,above=3pt] {$r$};
+ \fill (12:1.58) circle(1.6pt) node[below=1pt] {$z$};
+ \fill (0,0) circle(1pt) node[below left] {$0$};
+ \draw[black!60] (0,0)--(-66:1.28) node[pos=.7,left] {$\rho$};
+ \node[right] at (0:\rad) {$1$};
+ \node[above right] at (22:\rad) {$e^{i\delta/2}$};
+ \node[below right] at (-22:\rad) {$e^{-i\delta/2}$};
+ \node[above right] at (44:\rad) {$e^{i\delta}$};
+ \node[below right] at (-44:\rad) {$e^{-i\delta}$};
+ \draw[very thick,CourseDefinition] (3.75,.7)--(4.45,.7) node[right] {求值点的方向在弧 $A$ 上};
+ \draw[very thick,CourseResult] (3.75,0)--(4.45,0) node[right] {远弧上的积分点 $e^{it}$};
+ \node[right] at (3.65,-.7) {两弧之间留出至少 $\delta/2$ 的角距};
+\end{tikzpicture}
+\end{center}
+
+图中浅色部分是求值点可以活动的范围。尖峰位于 $t=\theta$，会随求值点一起移动。当 $r$ 接近 $1$ 时，核的绝大部分质量都聚在尖峰附近，不能指望那里核本身很小，所幸此处可以让函数差小。远处函数差未必小，却能让核小。因此先留一个待定的 $0<\delta<\pi$，把上式右端在 $|t|<\delta$ 和 $\delta\le |t|\le\pi$ 上的积分（各含因子 $1/(2\pi)$）分别记作 $I_1,I_2$。由三角不等式，
+\[
+    |u(re^{i\theta})-f(1)|\le |I_1|+|I_2| .
+\]
+现在可以倒过来问，怎样使每项至多占用一半误差？
+
+\begin{enumerate}
+ \item \textbf{先定积分的近弧：}由 $f$ 在 $1$ 处连续，可取 $\delta$，使 $|t|<\delta$ 时 $|f(e^{it})-f(1)|<\varepsilon/2$。因核为正，$|I_1|$ 至多为
+ \[
+    \frac{\varepsilon}{2}\cdot\frac1{2\pi}
+    \int_{|t|<\delta}P_r(\theta-t)\,dt\le\frac{\varepsilon}{2}.
+ \]
+ 最后一步把积分扩大到一整个周期，恰好用上核的归一化。
+ \item \textbf{再限制求值点的方向：}取 $A=\{e^{i\theta}:|\theta|<\delta/2\}$。对远弧 $\delta\le |t|\le\pi$，从 $e^{it}$ 沿较短的弧走到 $1$ 也要走至少 $\delta$，而从 $e^{i\theta}$ 到 $1$ 不足 $\delta/2$。由三角不等式，$e^{it}$ 与 $e^{i\theta}$ 的角距至少为 $\delta/2$。因而 $P_r(\theta-t)\le P_r(\delta/2)$。这也处理了 $|\theta-t|>\pi$ 的情形。
+ \item \textbf{最后定内半径：}由圆周的紧性，$L=\max_{|w|=1}|f(w)-f(1)|$ 有限。若用 $M=\max_{\partial\D}|f|$，只能直接保证 $L\le2M$。若 $L=0$，误差恒为零。否则，在选好 $\delta$ 后，由远弧上的一致收敛，取 $0<\rho<1$，使 $\rho<r<1$ 时 $P_r(\delta/2)<\varepsilon/(2L)$。利用远弧的角长至多为 $2\pi$，得
+ \[
+    |I_2|\le\frac{L}{2\pi}\int_{\delta\le|t|\le\pi}P_r(\theta-t)\,dt
+       < \frac{L}{2\pi}\,\frac{\varepsilon}{2L}\,2\pi=\frac{\varepsilon}{2}.
+ \]
+\end{enumerate}
+两部分相加即得所求估计。这样选出的 $A$ 与 $\rho$ 对环形扇区内的每个求值点都有效。这里不能先选 $\rho$ 再任意缩小 $\delta$，因为缩小近弧会把原先靠近尖峰的点划进远弧。即使草稿上先写的是远弧积分，也要先用近弧上的连续性定下 $\delta$，再回头处理远弧。选参数的次序由它们的依赖关系决定。
+
+\textbf{求值方向为什么还要往里收？}\enspace 若仅要求 $|\theta|<\delta$，可取远弧端点 $t=\delta$，让 $\theta=\delta-(1-r)$。当 $r$ 充分接近 $1$ 时，这个方向符合要求。由 $2(1-\cos x)\le x^2$，
+\[
+ P_r(\theta-t)=\frac{1-r^2}{(1-r)^2+2r[1-\cos(1-r)]}
+ \ge \frac{1-r^2}{(1+r)(1-r)^2}=\frac1{1-r}.
+\]
+远弧上核的一致小量估计便失效了。把求值方向限制在半宽的弧上，正是为了留下固定的角距。
+
+\textbf{第三步，验证唯一性：}
+设另有一解 $v$。差 $w=u-v$ 在圆周上为零，在闭盘上连续，在开盘内调和。对 $w$ 和 $-w$ 分别用§13.1 引用的调和函数极值原理，得到 $w\le0$ 和 $-w\le0$，所以 $u=v$。两次比较也可以合写为
+\[
+     \max_{\overline\D}|w|=\max_{\partial\D}|w|=0 .
+\]
+事实上 $|w|=\max\{w,-w\}$，只需把两个最大值放在一起。这里用的是实值调和函数的极值原理。仅由调和性不能推出全纯性，因而不能对 $w$ 直接用全纯函数的最大模原理。
+
+\ReadFurther{13-1}{1}{Poisson 积分沿各方向一致趋向边值}
+
+\Needspace{10\baselineskip}
+\begin{example}[横坐标的平方怎样调和延拓？]
+回到开头的 $f(e^{it})=\cos^2t=\tfrac12(1+\cos 2t)$：常数项直接贡献 $1/2$，至于 $\cos 2t$ 的贡献，只需把 Poisson 核展开为指数级数并将第 $n$ 项乘上 $e^{2it}$。周期积分只保留 $2-n=0$ 的那一项，于是
+\[
+ \frac1{2\pi}\int_{-\pi}^{\pi}P_r(\theta-t)e^{2it}\,dt
+   =r^2e^{2i\theta}.
+\]
+取实部，得到
+\[
+ u(re^{i\theta})=\tfrac12(1+r^2\cos 2\theta)
+              =\tfrac12(1+x^2-y^2).
+\]
+这个答案可从两头核对。二阶偏导数相加为 $1-1=0$。在边界上，$x^2+y^2=1$，所以右端恰为 $x^2$。若问与最初的猜法相差多少，答案是
+$u-x^2=(1-x^2-y^2)/2$。这个修正项在边界上消失，恰好抵消了原函数的 Laplace 算子给出的常数 $2$。
+\end{example}
+
+\section{知道解以后，怎样衡量近似的好坏？}\label{sec:approximation-21}
+
+要把 Poisson 积分的误差控制在 $10^{-3}$ 以内，先要指明边值如何给出、在哪些点上要求这个精度。下面比较圆心、较小闭盘和全盘的误差，再讨论追踪单条轨道和描述多点分布的区别。
+
+\textbf{截断 Poisson 核，误差在哪里可控？}\enspace 记 $M=\max_{\partial\D}|f|$，只保留 $|n|\le N$ 的项得到截断核 $P_{r,N}$，并用 $u_N$ 记相应的积分。固定 $0<\rho<1$，在闭盘 $r\le\rho$ 上逐项估计，即有
+\[
+ |P_r(s)-P_{r,N}(s)|\le2\sum_{n>N}\rho^n
+   =\frac{2\rho^{N+1}}{1-\rho},\qquad
+ \sup_{|z|\le\rho}|u(z)-u_N(z)|
+   \le \frac{2M\rho^{N+1}}{1-\rho}.
+\]
+例如 $M=1$、$\rho=1/2$ 时，保留到 $N=11$，误差不超过 $2^{-10}<10^{-3}$。若允许求值点任意贴近边界，这个界就不再够用。它仅控制截断误差，若 $c_n$ 也要数值积分，计算系数的误差还要另外估计。这个 $11$ 也值得反过来检查一下。开头的 $\cos^2t$ 只用到常数项和二次谐波，取 $N=2$ 就已精确。只告诉我们 $M$，便把这条能省力的信息抹掉了。
+
+比较两种误差很有用。设把边值 $f$ 改为 $\tilde f$，相应的解是 $\tilde u$。因为核非负且平均值为 $1$，
+\[
+ \max_{\overline\D}|u-\tilde u|
+ \le\max_{\partial\D}|f-\tilde f|.
+\]
+所以边值的一致小误差在整个闭盘上都不会被放大。前一个界靠求和估计，后一个界靠正性。前者靠近边界会变差，不能据此断言原问题本身不稳定。
+
+\textbf{换一个收敛要求，改变了什么？}
+在开盘上，$z^n$ 在每个小闭盘上一致趋于 $0$，在整个开盘上的上确界却始终为 $1$。任一紧集都落在某个小闭盘中，所以用内闭一致收敛，可以控制域内每处的函数值和导数，又不必让同一个 $n$ 同时管住所有靠近边界的点。若目标正是确定边界的温度，就得另找估计，不能拿内闭一致收敛替代边界条件。
+
+\textbf{从一条轨道换到一种分布：}
+当 $r$ 接近 $1$ 时，$P_r(0)$ 越来越大，但权重的总和始终是 $1$。若想知道圆周上哪一段温度最影响计算结果，单看峰顶的高度就不够了，还要看每一段弧分到多少权重。这就把问题从核在一点的取值转向了权重在整个圆周上的分布。
+
+穷尽围棋每一种应手和估计给定对弈策略下的胜率，问的是两个问题。气象模型中，预报每一条轨道和给出某地降雨的概率也不同。若想知道哪些量可以预测，就得先选出对所问问题有意义、又有办法控制的量。物理、化学和生物学研究的对象处在不同层次，沿着每一粒子的轨道逐步推算，未必是研究整体规律的好办法。把分布本身看成数学对象后，还可以继续问两种分布怎样才算接近。
+
+\textbf{在圆周上体会弱星收敛：}用 $P_r(t)\,dt/(2\pi)$ 在圆周上分配单位质量，得到概率测度 $\mu_r$。把所有质量都放在圆周点 $1$ 所得的测度记作 $\delta_1$。Poisson 公式在 $\theta=0$ 处的边界极限恰好说，对每个连续实函数 $\varphi$，
+\[
+  \int_{\partial\D}\varphi\,d\mu_r
+  =\frac1{2\pi}\int_{-\pi}^{\pi}\varphi(e^{it})P_r(t)\,dt
+  \longrightarrow \varphi(1)=\int_{\partial\D}\varphi\,d\delta_1 .
+\]
+把有限测度看成作用在连续函数上的线性泛函，这就是弱星收敛。尽管 $\mu_r(\{1\})=0$ 对每个 $0\le r<1$ 都成立，极限测度却给 $\{1\}$ 质量 $1$。原因是单点集的示性函数不连续，不在上面指定的检验函数之列。
+
+\textbf{“典型”要看用哪种意义：}
+若一条结论无法对每个对象成立，还可问满足它的对象有多大范围。拓扑上可以问它是否在开稠密集上成立，或在 Baire 空间里是否至少包含可数个开稠密集的交。给定概率测度后，可以改问它是否以概率 $1$ 成立。在代数问题中还常问集合是否 Zariski 稠密，即在所考虑的代数集合中，它是否不被任何真代数闭子集包含。这几种保证不能混用。例如复平面中任一无限集都 Zariski 稠密，因为一元非零多项式只有有限个根。整数集就是这样的例子，却不在通常拓扑下稠密。
+
+\Needspace{17\baselineskip}
+
+\textbf{从一个具体问题中提炼出方程：}研究力学中的稳定性、研究给定球面上的势怎样决定内部的势，都是把自然问题写成数学问题的例子。Dirichlet（Johann Peter Gustav Lejeune Dirichlet，1805--1859）曾研究受 Laplace 关于太阳系稳定性的工作启发的力学问题，也研究过球面给定势的边值问题。把方程从具体模型里抽出来，便能问同一方程换个区域是否仍有解，或换一个方程又该怎样给边值。
+
+一只苹果的下落和行星的运动，尺度相差很远，却能促使人去寻找同一条引力规律。牛顿时代发展起来的微积分使人们既能描述某一时刻的位置，又能把运动时位置的变化规律写成微分方程。前面薄板的温度也可以这样看。若只关心稳态，时间项就消失了，空间各点的温度却仍然互相制约。
+
+求这个稳态时，把边界温度分成不同频率的振动，分别看每项进入圆盘后怎样衰减，是调和分析的做法。给实值的核添一个虚部，转而使用全纯函数的求导法则，是复分析的做法。芬兰学派对复分析与偏微分方程的联系也有深入研究。
+
+例如，本回第一节用圆盘自同构移动求值点时，调和性得以保留。若改用积分衡量函数的光滑程度，共形变换后又有哪些性质保留下来？芬兰于韦斯屈莱大学的 \href{https://mc.hunnu.edu.cn/info/1546/7175.htm}{Pekka Koskela} 研究过分数阶 Sobolev 空间的共形不变性。他的学生、中国科学院数学与系统科学研究院的\href{https://cam.tju.edu.cn/newsDetail.php?id=963}{张翼}也研究复分析、函数空间与无穷调和函数。
+
+小例子可以提示一般规律，适用范围还要另作论证。反过来，发展出一套理论后，有时能用很短的推理解决原本无从下手的问题。上回一旦知道正规族的紧闭包与求导的连续性，极值映射的存在只需几行就能证明。
+
+今天用 AI 协助解释化学振荡反应，也可能得到一长串方程，此时数学家和化学家首先得弄清彼此的语言：哪些变量代表可观测的浓度，推导用了哪些近似，方程的解又能否复现实验中的振荡？唯有从这些具体问题入手，才能检验公式是否真的说明了反应的机制。
+
+回到卷首的几何级数。把 $1/(1-z)$ 直接代入圆外一点，分式仍可能有意义，级数却已发散。这一回连圆周都不用越过，只让 $r$ 从内部趋于 $1$，就已经不能把极限任意移入求和或积分。使圆心温度 $1/2$ 和圆周温度 $\cos^2t$ 同时得到解释的，正是同一族权重在圆心处均匀、在边界附近逐渐集中的性质。
+
+\Needspace{9\baselineskip}\section*{本回拓展与选读}
+\noindent\hyperref[recap:13]{\textcolor{CourseRecall}{\small 暂时跳过选读，直接读本回复习}}\par
+
+\StudyFurther{13-1}{1}{13.3}{Poisson 积分沿各方向一致趋向边值}
+设 $f$ 是单位圆周上的连续实函数，$u$ 为它在单位盘的 Poisson 积分，核 $P_r$ 的平均为 $1$。记 $M=\max_{\partial\D}|f|$。先估计 $u(re^{i\theta})-f(e^{i\theta})$，使估计对整条圆周的 $\theta$ 同时成立。令 $s=\theta-t$，利用周期性把长为 $2\pi$ 的积分区间移回 $[-\pi,\pi]$。由§13.2 Poisson 核的归一化性质（平均值为 $1$），可以把待减的常数也写进积分，
+\[
+ u(re^{i\theta})-f(e^{i\theta})
+   =\frac1{2\pi}\int_{-\pi}^{\pi}P_r(s)
+      \bigl[f(e^{i(\theta-s)})-f(e^{i\theta})\bigr]\,ds .
+\]
+在零角附近，方括号里的差很小。在外面两段，核本身很小。正好分开估计。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,scale=.99]
+ \def\ta{44}
+ \draw[thick,CourseResult] (76:1.6) arc(76:372:1.6);
+ \draw[very thick,CourseDefinition] (12:1.6) arc (12:76:1.6);
+ \foreach \v in {12,76} \draw[dashed,black!50] (0,0)--(\v:1.6);
+ \draw[->,CourseRecall,thick] (0,0)--(\ta:1.6) node[above right] {$e^{i\theta}$};
+ \fill (\ta:1.02) circle(1.45pt) node[below right] {$z$};
+ \fill (12:1.6) circle(1pt) node[below right] {$e^{i(\theta-\delta)}$};
+ \fill (76:1.6) circle(1pt) node[above] {$e^{i(\theta+\delta)}$};
+ \node[CourseResult,left] at (-1.6,0) {远弧};
+ \draw[CourseDefinition,very thick] (4.1,.62)--(5.05,.62);
+ \draw[CourseResult,thick] (4.1,-.55)--(5.05,-.55);
+ \node[right] at (5.12,.62) {近弧上用 $f$ 的一致连续性};
+ \node[right] at (5.12,-.55) {远弧上用 $P_r$ 的一致小量估计};
+\end{tikzpicture}
+\end{center}
+
+给定 $\varepsilon>0$，先用 $f$ 在圆周上的一致连续性选 $0<\delta<\pi$，使得只要 $|s|<\delta$，就对一切 $\theta$ 有
+\[
+ |f(e^{i(\theta-s)})-f(e^{i\theta})|<\varepsilon/2 .
+\]
+这样的 $\delta$ 可以与 $\theta$ 无关，因为两点的弦长是 $|e^{-is}-1|\le |s|$。近弧上的核非负，归一化积分不超过 $1$。远弧上两函数值之差的模至多为 $2M$。合并便得
+\[
+ \sup_{\theta\in\R}|u(re^{i\theta})-f(e^{i\theta})|
+ \le \frac{\varepsilon}{2}
+      +2M\sup_{\delta\le |s|\le\pi}P_r(s).
+\]
+此时 $\delta$ 已经选好，第四条性质保证只要 $r$ 充分接近 $1$，右端就小于 $\varepsilon$。
+
+最后固定边界点 $\zeta$。当 $z=re^{i\theta}\to\zeta$ 时，角度可以跟着变。此时 $r\to1$，且
+\[
+ |e^{i\theta}-\zeta|\le 1-r+|z-\zeta|\longrightarrow0 .
+\]
+所以
+\[
+ |u(z)-f(\zeta)|
+ \le |u(re^{i\theta})-f(e^{i\theta})|
+       +|f(e^{i\theta})-f(\zeta)|\longrightarrow0 .
+\]
+第一项用刚证的\emph{一致}估计，第二项用 $f$ 的连续性。由此也得到闭盘上的连续性。
+
+\begin{chapterreview}
+\label{recap:13}
+\ReviewSection{1.\enspace 边值与唯一性}\AddReviewBookmark{1. 边值与唯一性}
+在区域 $G\subseteq\C$ 中求 $u\in C(\overline G,\R)$，要求 $u$ 在 $G$ 内有连续的二阶偏导数，且 $\Delta u=u_{xx}+u_{yy}=0$ 且 $u|_{\partial G}=f$。若对每个 $f\in C(\partial G,\R)$ 都有解，称 $G$ 为 Dirichlet 区域。$G$ 有界时解至多一个。两解之差在边界为零，若不恒零，则它或它的负函数在内部取正的最大值，与调和函数的极值原理矛盾。为说明这个原理，在极大点附近将调和函数写成全纯函数 $F$ 的实部。对 $e^F$ 用最大模原理知它在小盘上恒定。取到全域最大值的点集因而既开又闭，若非空即为全域。上半平面上 $y$ 与零函数的边值相同，说明有界性不能任意去掉。反之，有界区域也未必都是 Dirichlet 区域（例如去心单位圆盘 $\D\setminus\{0\}$ 上，边值在原点取 $1$、在外圆取 $0$ 时无解）。
+
+\ReviewSection{2.\enspace Poisson 核与四条性质}\AddReviewBookmark{2. Poisson 核与四条性质}
+对 $0\le r<1$、$s\in\R$，将正负指标配对，再展开几何级数，得
+\[
+ P_r(s)=\sum_{n\in\Z}r^{|n|}e^{ins}
+ =1+2\sum_{n=1}^\infty r^n\cos(ns)
+ =\Re\frac{1+re^{is}}{1-re^{is}}
+ =\frac{1-r^2}{1-2r\cos s+r^2}.
+\]
+零次项是 $1$。级数在 $r\le\rho<1$ 上绝对一致收敛，故周期积分除以 $2\pi$ 后只余常数项 $1$。分式给出正性、偶性和 $2\pi$ 周期性。固定 $0<r<1$，在 $0\le|s|\le\pi$ 内，$|s|$ 增大使分母严格增大。$P_0$ 则恒为 $1$。故对固定 $0<\delta<\pi$，
+\[
+ \sup_{\delta\le|s|\le\pi}P_r(s)
+ =P_r(\delta)=\frac{1-r^2}{(1-r)^2+2r(1-\cos\delta)}
+ \longrightarrow0\qquad(r\uparrow1).
+\]
+同时 $P_r(0)=(1+r)/(1-r)$，核的积分向零角集中。归一化、非负性与远弧一致趋零合称好核（逼近单位元）的三条性质：证明边界收敛时，分别用于把边值拉入积分、控制近弧积分与压制远弧误差。
+
+\textbf{从普通平均值导出权重：}若 $u$ 在闭盘上连续、在开盘内调和，先对半径 $s<1$ 的圆用圆心平均值公式，再由一致连续性令 $s\uparrow1$，得 $u(0)$ 等于边值的平均。固定 $z\in\D$，要把 $z$ 处的值变成圆心值，改对 $u\circ T_z^{-1}$ 作同样的事，其中 $T_z(w)=(w-z)/(1-\bar z w)$。调和性由局部全纯实部表示保持。令 $e^{is(t)}=T_z(e^{it})$，则
+\[
+ s'(t)=\frac{e^{it}T_z'(e^{it})}{T_z(e^{it})}
+ =\frac{1-|z|^2}{|e^{it}-z|^2}=P_r(\theta-t),\qquad z=re^{i\theta}.
+\]
+故若有解，它在 $z$ 处的值只能是按此权重对边值作的平均。
+
+\ReviewSection{3.\enspace 单位圆盘上的 Poisson 积分}\AddReviewBookmark{3. 单位圆盘上的 Poisson 积分}
+单位圆盘 $\D$ 是 Dirichlet 区域。给定 $f\in C(\partial\D,\R)$，唯一解在 $0\le r<1$ 时满足
+\[
+ u(re^{i\theta})=\frac1{2\pi}\int_{-\pi}^{\pi}P_r(\theta-t)f(e^{it})\,dt .
+\]
+
+\par\smallskip\noindent \textbf{Poisson 公式的证明。}\enspace \textbf{盘内。} 令 $z=re^{i\theta}$。把实核复化。因 $f$ 为实值，$u(z)$ 等于
+\[
+ \frac1{2\pi}\int_{-\pi}^{\pi}\frac{e^{it}+z}{e^{it}-z}\,f(e^{it})\,dt
+\]
+的实部。因 $|e^{it}-z|\ge1-|z|$，被积函数及其复导数 $2e^{it} f(e^{it})/(e^{it}-z)^2$ 联合连续。在参数小闭盘与积分区间的乘积上，导数一致连续。把差商写成沿短线段的导数平均，便知它对 $t$ 一致趋于导数。因此可在积分号下求导，积分全纯，其实部调和。
+
+\textbf{边界：}旋转化到边界点 $1$。用核的归一化把 $f(1)$ 移进积分。先选 $0<\delta<\pi$ 使 $|t|<\delta$ 时 $|f(e^{it})-f(1)|<\varepsilon/2$。近弧贡献至多 $\varepsilon/2$。再限制 $|\theta|<\delta/2$，则远弧上 $t$ 与 $\theta$ 的角距至少为 $\delta/2$，故远弧贡献至多 $L P_r(\delta/2)$。这里 $L=\max_{|w|=1}|f(w)-f(1)|\le 2\max|f|$。最后选 $\rho<1$ 使 $\rho<r<1$ 时这一项小于 $\varepsilon/2$，就控制了整个环形扇区。两解之差 $w$ 为实值调和函数，对 $w,-w$ 分别用极值原理得 $\max_{\overline\D}|w|=\max_{\partial\D}|w|=0$，即唯一。
+
+\textbf{幂级数与一致估计：}设 $M=\max_{\partial\D}|f|$，$c_n=(2\pi)^{-1}\int_{-\pi}^{\pi}f(e^{it})e^{-int}\,dt$。用核的实部写法，在小闭盘上逐项积分得
+$u(z)=\Re(c_0+2\sum_{n\ge1}c_nz^n)$。因 $|c_n|\le M$，括号内的幂级数在 $\D$ 上全纯，故 $u$ 调和。
+
+写 $s=\theta-t$ 并用周期性，将 $f(e^{i\theta})$ 作为常数放入积分相减。给定 $\varepsilon>0$，由一致连续性选 $0<\delta<\pi$，令 $|s|<\delta$ 时对一切 $\theta$ 有 $|f(e^{i(\theta-s)})-f(e^{i\theta})|<\varepsilon/2$。近弧用核的正性和归一化，远弧用差的上界 $2M$，得
+\[
+ \sup_\theta|u(re^{i\theta})-f(e^{i\theta})|
+ \le\varepsilon/2+2M P_r(\delta)<\varepsilon
+\]
+对充分接近 $1$ 的 $r$ 成立。若 $z=re^{i\theta}\to\zeta\in\partial\D$，则 $|e^{i\theta}-\zeta|\le1-r+|z-\zeta|\to0$。上面的一致估计再加上 $f$ 的连续性，就给出 $u(z)\to f(\zeta)$，无须固定角度。
+
+\ReviewSection{4.\enspace 例题与逼近}\AddReviewBookmark{4. 例题与逼近}
+若边值为 $\cos^2t=(1+\cos2t)/2$，因核为实数，可先算 $e^{2it}$ 的加权平均，再取实部。把核的第 $n$ 项乘以 $e^{2it}$ 后，含 $t$ 的因子是 $e^{i(2-n)t}$，整周期积分只留下 $n=2$ 的项。故调和解为 $(1+r^2\cos2\theta)/2=(1+x^2-y^2)/2$，圆心处为 $1/2$。
+
+给定 $0<\rho<1$，截断到 $|n|\le N$，在 $|z|\le\rho$ 上误差不超过 $2M\rho^{N+1}/(1-\rho)$。这是内闭一致估计。若改变边值，核的正性与归一化却能保证整个闭盘上解的一致误差不超过边值的一致误差。
+
+\ReviewSection{5.\enspace 误差由哪些条件控制}\AddReviewBookmark{5. 误差由哪些条件控制}
+要预算截断项数，先要说清在哪儿控制误差。譬如 $z^n$ 在圆盘的紧子集上一致趋零，全盘上的模的上确界却恒为 $1$。若改为比较分布，Poisson 公式给出 $P_r(t)\,dt/(2\pi)$ 在 $r\uparrow1$ 时弱星收敛到 $\delta_1$，即每个连续函数的积分都趋于它在 $1$ 的值。单点 $\{1\}$ 的质量却从零跳到 $1$，因为它的示性函数不连续。
+\end{chapterreview}
+
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+John B.\ Conway I，第 IV 章 \S2 习题 2（印刷第 73--74 页）讨论曲线积分对参数求导。第 X 章 \S2 定义 2.1、命题 2.3 和定理 2.4（印刷第 256--259 页），给出核的级数、四条性质与圆盘上的解。谭小江、伍胜健《复变函数简明教程》（2006），\S6.2 定理 1--3（印刷第 166--170 页）先用 Cauchy 公式推出已知调和函数的积分表示，再从给定的边值构造解。该书的核把 $1/(2\pi)$ 包含在内。
+\end{furtherreading}

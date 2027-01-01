@@ -1,0 +1,503 @@
+\chapter{溯流而上追寻初值\quad 前缓后疾酿成激波}
+
+站在河岸的一座桥上，我们想知道一小时后桥下的污染物浓度。假定河水匀速流动，污染物既不扩散也没有增减。只要找到一小时后经过桥下的那段水，就可以在它现在所在的地方测出答案。
+
+记浓度为 $u(t,x)$，初始浓度为 $g(x)$。河水以恒速 $c$ 流动时，随水走的船始终测得同一浓度，因而 $u(t,x)=g(x-ct)$。船的轨迹 $x=x_0+ct$ 就是这类方程的特征线。若传播速度由解本身决定，后面的特征线可能追上前面的特征线，解的斜率就可能在有限时间内变得无穷大。
+
+\section{未知量、阶数、解的层次与 Hadamard 适定性}
+
+在固定地点测浓度随时间的变化率，得到 $u_t$。在同一时刻沿河测浓度随位置的变化率，得到 $u_x$。若船以速度 $c$ 顺流而下，从 $x_0$ 出发，链式法则给出
+\[
+  \frac{d}{dt}u(t,x_0+ct)=(u_t+cu_x)(t,x_0+ct).
+\]
+船上测得的浓度不变，左边就是零。让起点 $x_0$ 取遍全河，便得到 $u_t+cu_x=0$。
+
+反过来，设 $u$ 是方程的 $C^1$ 解，$u(0,x)=g(x)$。经过 $(t,x)$ 的船从 $x_0=x-ct$ 出发，沿途浓度的导数为零，故
+
+\[u(t,x)=u(0,x-ct)=g(x-ct).\]
+
+若 $g\in C^1$，代回方程就有 $u_t+cu_x=-cg'(x-ct)+cg'(x-ct)=0$。卷首那滴染料从第 $3$ 千米出发，流速每小时 $2$ 千米。两小时后它的位置满足 $x-2\times2=3$，即顺流到达第 $7$ 千米。
+
+这样联系多元未知函数及其偏导数的方程称为\textbf{偏微分方程}（partial differential equation，PDE）。振动弦的位移也随时间和位置改变。即使温度不再随时间变化，房间里各处的温度仍可能不同。要用方程作预测，还须弄清哪些初始或边界数据能让解唯一确定，并且在测量有小误差时只发生小变化。
+
+为简洁书写高维导数，引入标准的多重指标记号。设 $\Omega\subset\R^n$ 为开集，对非负整数向量 $\alpha=(\alpha_1,\dots,\alpha_n)\in\N^n$，定义其阶数与对应的偏导算子为
+\[
+  |\alpha|=\alpha_1+\cdots+\alpha_n,\qquad
+  D^\alpha u=\partial_{x_1}^{\alpha_1}\cdots\partial_{x_n}^{\alpha_n}u.
+\]
+例如 $\alpha=(2,1)$ 对应 $D^\alpha u=\partial_{x_1}^2\partial_{x_2}u$，共求导三次。记 $Du=\nabla u$ 为梯度向量，$D^2 u$ 为 $n\times n$ 的 Hessian 矩阵，$D^k u$ 统记全体 $k$ 阶偏导数（视作有序分量共有 $n^k$ 个，在混合偏导可交换时其中存在对称重复）。一般的 $k$ 阶标量偏微分方程由映射
+\[
+  F:\R^{n^k}\times\R^{n^{k-1}}\times\cdots\times\R^n\times\R\times\Omega\longrightarrow\R
+\]
+给出，写作
+\[
+  F\bigl(D^k u,\,D^{k-1}u,\,\dots,\,Du,\,u,\,x\bigr)=0,
+\]
+这里要求固定其他变量后，改变某个 $k$ 阶导数的值能改变 $F$ 的值。否则去掉这一组变量，方程的阶数就要重新判定。这里写的是实值函数的情形。相应地改变 $F$ 的定义域和值域，未知量也可以取复值（如 Schrödinger 方程）或向量值 $u:\Omega\to\R^m$（对应含 $m$ 个未知分量的偏微分方程组，如电磁场与流体速度场）。另外，含时间变量 $t$ 的演化方程（如 $u_t-\Delta u=0$）在辨认总阶数时可把 $t$ 看作第 $n+1$ 个自变量 $x_{n+1}$，便自动落入上述一般定义之中。
+
+\begin{courseconcept}
+\begin{definition}[经典解、光滑解、解析解与弱解]
+给定开集 $\Omega\subset\R^n$ 上的 $k$ 阶偏微分方程 $F(D^k u,\dots,u,x)=0$：
+\begin{enumerate}
+  \item 若方程中出现的各阶导数在每一点都存在，且方程逐点成立，称 $u$ 为\textbf{经典解}（classical solution）。讨论具体问题时，通常进一步指定 $u\in C^k(\Omega)$ 等正则性条件。若解还属于 $C^\infty(\Omega)$，称为\textbf{光滑解}；若在每一点附近均可展为收敛幂级数，称\textbf{实解析解}。
+  \item 许多问题难以直接证明经典解存在。若初值本身带有折角或跳跃，要求解处处可微甚至会排除最自然的候选函数。对有适当积分形式的方程，可用光滑紧支函数 $\varphi$ 测试，通过分部积分降低未知量所需的导数阶数，满足相应积分恒等式的函数称为\textbf{弱解}（weak solution）。例如，$-\Delta u=f$ 的能量弱形式 $\int\nabla u\cdot\nabla\varphi=\int f\varphi$ 仍保留了 $u$ 的一阶弱导数。含非线性项时还需保证其中的乘积有意义。弱解的精确含义依赖于方程本身及所选定的函数空间与测试函数空间。
+\end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+再看刚才的船。若水面上的浓度图有个尖角，$g(x-ct)$ 还是把整幅图原样带走，尖角也在，偏导数却未必处处存在。到 §1.4，我们要检验这条平移公式在什么意义下仍能解方程。即便只谈连续可微的浓度，若忘了指定初值 $g$，每换一个 $g$ 就换了一个解。
+
+非线性方程以及一般区域上的边值问题往往难以求出显式解。此时仍可研究解是否存在、是否唯一、是否随数据连续变化。法国数学家 Hadamard 提出了衡量一个偏微分方程定解问题（初值问题、边值问题或初边值问题）适定性的三个条件：
+
+\begin{courseconcept}
+\begin{definition}[Hadamard 适定性]
+给定数据空间与解空间，称一个偏微分方程定解问题是\textbf{适定的}（well-posed），如果同时满足三条要求：
+\begin{enumerate}
+  \item \textbf{存在性：} 对允许数据空间中的任意给定数据，问题至少存在一个解；
+  \item \textbf{唯一性：} 解在指定解空间中至多只有一个；
+  \item \textbf{连续依赖性（稳定性）：} 数据的微小扰动只引起解的微小变化。若数据空间 $X$ 与解空间 $Y$ 均为度量空间，记解映射为 $S$，则对任意 $d_j\to d$ 于 $X$，要求 $S(d_j)\to S(d)$ 于 $Y$。
+\end{enumerate}
+只要上述三条中有一条失效，便称该问题\textbf{不适定}（ill-posed）。
+\end{definition}
+\end{courseconcept}
+
+存在且唯一的解为什么还可能不适合预测？测量总有误差。若越来越小的误差仍能引起固定大小的偏差，测得再精细也未必能保证预测可靠。§5.5 的反向热传导就有这样的现象。
+
+要谈误差，须先说明\emph{用什么范数或拓扑来衡量变化}。例如全直线上的匀速输运给出平移解 $u(t,x)=g(x-ct)$。若两组初值均有界，则
+\[
+ \sup_{x\in\R}|u_1(t,x)-u_2(t,x)|
+ =\sup_{y\in\R}|g_1(y)-g_2(y)|,\qquad y=x-ct.
+\]
+此处平移恰把实轴映满，因而任一时刻的一致误差都等于初始的一致误差。
+
+\section{线性与非线性结构及数学物理核心模型}
+
+把 $u_t+cu_x=0$ 中已知的流速 $c$ 换成未知量 $u$，就得到 $u_t+uu_x=0$。若 $u,v$ 都解后一个方程，则
+\[
+ (u+v)_t+(u+v)(u+v)_x=uv_x+vu_x .
+\]
+右端一般不为零，所以两个解不能任意叠加。
+
+两个常数都是解，相加还是解。只试常数，恰好把要找的区别藏掉了。换成 $u=x/(1+t)$，取 $t>0$，有 $u_t=-x/(1+t)^2$、$uu_x=x/(1+t)^2$。把这个解同自己相加，第一项加倍，第二项却乘了四，原先的抵消就没了。下一步要看，非线性落在了哪一阶导数上。
+
+方程的最高阶项称为\textbf{主部}。要判断非线性出现在哪里，先把主部和低阶项分开。记 $J_{k-1}u=(u,Du,\dots,D^{k-1}u)$，其中包括未知函数本身。
+
+\begin{courseconcept}
+\begin{definition}[线性、半线性、拟线性与完全非线性方程]
+对于 $k$ 阶偏微分方程：
+\begin{enumerate}
+  \item \textbf{线性（linear）：} 可写成 $Lu:=\sum_{|\alpha|\le k}a_\alpha(x)D^\alpha u=f(x)$，其中系数 $a_\alpha$ 与右端项 $f$ 均是只依赖自变量 $x$ 的已知函数。当 $f\equiv 0$ 时称为\textbf{齐次线性}，否则称为\textbf{非齐次线性}。
+  \item \textbf{半线性（semilinear）：} 最高阶项线性且系数仅依赖 $x$，低阶项可任意非线性，即 $\sum_{|\alpha|=k}a_\alpha(x)D^\alpha u+C(x,J_{k-1}u)=0$。
+  \item \textbf{拟线性（quasilinear）：} 最高阶导数仍线性出现，但其系数允许依赖未知量及低阶导数，即 $\sum_{|\alpha|=k}a_\alpha(x,J_{k-1}u)D^\alpha u+C(x,J_{k-1}u)=0$。
+  \item \textbf{完全非线性（fully nonlinear）：} 最高阶导数 $D^k u$ 本身以非线性方式进入方程（例如 $n\ge 2$ 时的 Monge--Ampère 方程 $\det D^2u=f(x)$）。在二维，行列式展开为 $u_{11}u_{22}-u_{12}^2$，二阶导数之间出现了乘积。几何上，借用微分几何中图面的曲率公式，$z=u(x_1,x_2)$ 的 Gauss 曲率满足 $K=\det D^2u/(1+|\nabla u|^2)^2$，给定曲率也就得到这一类型的方程。
+\end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+线性算子满足叠加原理 $L(\lambda u+\mu v)=\lambda Lu+\mu Lv$。固定右端 $f$，任意两解之差满足 $L(u_1-u_2)=0$。因此只要找到一个特解，全部解就等于这个特解加上齐次方程的解，正如线性代数中求解 $Ax=y$。如果线性的初值、边值条件也相同，两解之差还满足零数据条件。后面许多唯一性证明都先作这一步。
+
+按上述定义，线性是半线性的特例，半线性又是拟线性的特例。通常取能描述方程的最具体的一类。若能把低阶项作为扰动来估计，半线性方程便可借助线性主部的理论来处理。能否这样做还取决于维数、数据和非线性的结构。以同一个乘积 $uu_x$ 为例，先看方程的最高阶数，才知道它在主部还是低阶项中。
+\begin{itemize}
+  \item 无黏 Burgers 方程 $u_t+uu_x=0$ 是\textbf{一阶}方程，最高一阶导数 $u_x$ 前的系数恰是未知量 $u$ 本身（输运速度由波高自身决定），故为\textbf{拟线性}；
+  \item Korteweg--de Vries（KdV）方程 $u_t+u_{xxx}+uu_x=0$ 是\textbf{三阶}方程，虽然同样含有 $uu_x$，但最高三阶导数 $u_{xxx}$ 的系数是常数 $1$，非线性项 $uu_x$ 落在低阶，故为\textbf{半线性}。
+\end{itemize}
+
+\Needspace{7\baselineskip}
+\subsection{数学物理中的核心模型}
+
+速度涉及一阶导数，牛顿定律中的加速度涉及二阶导数，扩散通量的散度与极小面积的变分也常给出二阶方程。这解释了为什么下面的例子大多是一阶或二阶的，KdV 等色散方程则还会出现更高阶导数。阅读这些模型时，应把方程与定解问题区分开来。同一方程配上不同的区域、边界条件或函数空间，解的存在性、唯一性与正则性都可能不同。
+
+\paragraph{1. 四个基础线性标量模型。}
+记空间 Laplace 算子为 $\Delta u=\sum_{j=1}^n u_{x_j x_j}$：
+\begin{itemize}
+  \item \textbf{匀速输运方程} $u_t+b\cdot\nabla u=0$（一阶）：纯粹追踪物理量沿着常速度场 $b$ 的刚性搬运；
+  \item \textbf{Laplace 方程} $\Delta u=0$（二阶椭圆型）：不含时间变量，刻画静电势、稳态温度场与小坡度膜面的平衡近似；
+  \item \textbf{热传导方程} $u_t-\Delta u=0$（二阶抛物型）：时间一阶、空间二阶，把温度随时间的变化率与空间分布的凹凸弯曲连在一起；
+  \item \textbf{波动方程} $u_{tt}-\Delta u=0$（二阶双曲型）：时间与空间同为二阶，全空间初值问题中初始位移与初始速度可以独立指定。
+\end{itemize}
+前四卷依次研究输运、平衡、扩散和波动。即使两个方程中的时间导数同阶、空间导数也同阶，解的行为仍可相差很远。例如，时间一阶、空间二阶的方程还有量子力学中的\textbf{自由 Schrödinger 方程} $iu_t+\Delta u=0$。它的未知量取复值，方程有色散效应，时间演化却可逆。反转时间或取复共轭后，方程写作 $iu_t-\Delta u=0$。Burgers 方程与 KdV 方程则说明非线性会带来新的机制。
+
+\paragraph{2. 扩大状态空间与耦合方程组：从微观统计到流体力学。}
+有些物理系统仅仅追踪空间位置上的宏观密度还不够。例如稀薄气体中的大量分子，既有各自的位置 $x\in\R^n$，又有各自的速度 $v\in\R^n$，必须引入相空间中的联合分布密度 $F(t,x,v)$（物理三维时共含 $1+2n=7$ 个自变量）。经典的 \textbf{Boltzmann 方程}写作
+\[
+  F_t+v\cdot\nabla_x F=Q(F,F).
+\]
+左端刻画粒子以速度 $v$ 自由飞行，右端的双线性碰撞算子 $Q(F,F)$ 记录粒子两两碰撞导致的速度重分布。从大量刚球的 Newton 运动定律出发，在适当的稀薄气体极限下导出 Boltzmann 方程，是 Hilbert 第六问题所关心的不同物理描述之间如何过渡的一个例子。严格推导要说明粒子模型、碰撞律和取极限的方式。
+
+两个常见的向量方程组分别描述电磁场和不可压缩流体：
+\begin{itemize}
+  \item \textbf{真空无源 Maxwell 方程组}（三维电场 $E$ 与磁场 $B$，采用使两式中的光速 $c$ 对称出现的单位制）：
+  \[
+    c^{-1}\partial_t E=\nabla\times B,\qquad
+    c^{-1}\partial_t B=-\nabla\times E,\qquad
+    \nabla\cdot E=\nabla\cdot B=0;
+  \]
+  \item \textbf{不可压缩流体 Euler 方程与 Navier--Stokes 方程}（三维速度场 $v$ 与压强 $p$，取密度为 $1$，无外力）：无黏理想流体满足动量方程 $v_t+(v\cdot\nabla)v=-\nabla p$ 与不可压缩条件 $\nabla\cdot v=0$；计入黏性耗散（黏性系数 $\mu>0$）后，左端增加 $-\mu\Delta v$ 即得著名的不可压缩 Navier--Stokes 方程
+  \[
+    v_t-\mu\Delta v+(v\cdot\nabla)v=-\nabla p,\qquad \nabla\cdot v=0.
+  \]
+\end{itemize}
+这里 $((v\cdot\nabla)v)_i=\sum_j v_j\partial_j v_i$ 是速度随位置变化产生的对流项。若流体微团走过的路径满足 $X'(t)=v(t,X(t))$，则沿途速度的变化率为
+\[
+ \frac{d}{dt}v(t,X(t))=\bigl[v_t+(v\cdot\nabla)v\bigr](t,X(t)).
+\]
+约束 $\nabla\cdot v=0$ 表示流体微团的体积保持不变。单独考察非线性对流，就得到 Burgers 方程 $u_t+uu_x=0$ 这样的模型。只留下黏性扩散，则得到能抹平尖峰的热方程 $u_t-\mu\Delta u=0$。两者有助于理解解的陡化和光滑化，但流体方程还须同时处理压强和不可压缩条件。
+
+当 $\mu>0$ 时，动量方程中速度的最高阶项是线性扩散项，对流项降为低阶项。形式上令 $\mu=0$ 可写回 Euler 方程，证明解在 $\mu\downarrow0$ 时的收敛却需要对 $\mu$ 一致的估计。即使在三维全空间给定光滑、充分衰减且无散度的初速度，从短时间的光滑解出发，能否一直延拓下去，也取决于能否建立排除有限时间奇性的先验估计。比较不同结论时，注意核对区域、初值及外力的假设。
+
+\section{守恒律建模与常系数输运的特征线法}
+
+回到桥下的浓度问题：刚才直接假定随水流漂移时浓度不变，但若只知道污染物总量守恒，还能推出这一结论吗？关键要看那一小段水在流动过程中有没有被拉长。
+
+设想给一段水的两头各插上一面随水漂的小旗。两旗之间原有一千克染料，过了一会儿仍有一千克，旗间距离却变成两倍。每千米平均分到的染料就只剩一半。可见在追踪这段水时，光盯住染料总量还不够。
+
+\subsection{建模的两种视角：跟着物质走，或站在岸上数通量}
+
+把一条狭窄的水平河道理想化为一维实轴，记 $u(t,x)$ 为时刻 $t$、位置 $x$ 处污染物的线密度（单位长度河段内的污染物质量，下文简称浓度）。我们先忽略扩散以及污染物的化学产生与消耗，并假设水流以恒定速度 $c$ 向下游流动。
+
+\paragraph{视角一（Lagrange 视角：跟着一段水走）。}
+追踪时刻 $t$ 占据河段 $[a,b]$ 的那一小段河水。经过微小时间 $h$ 后，这段水整体向下游平移了距离 $ch$，占据新区间 $[a+ch,b+ch]$。既然途中没有污染物的增减，这段水里的污染物总量必须守恒：
+\[
+  \int_a^b u(t,y)\,dy=\int_{a+ch}^{b+ch}u(t+h,x)\,dx=\int_a^b u(t+h,y+ch)\,dy.
+\]
+移项并除以 $h$。若能将极限 $h\to0$ 移入积分号，就得到 $\int_a^b(u_t+cu_x)\,dy=0$。从物理模型导出方程时，要留意类似的极限交换。前面提到的 Boltzmann 方程还涉及粒子数趋于无穷，证明相应的极限要困难得多。在眼下的例子里，连续可微性已经足够。
+
+\textbf{把差商极限移入积分号的严格理由：}若 $u$ 在包住时空轨迹的邻域内属于 $C^1$，则由微积分基本定理，对任意 $y\in[a,b]$ 可将差商改写为
+\[
+  \frac{u(t+h,y+ch)-u(t,y)}{h}=\int_0^1 (u_t+cu_x)(t+sh,\,y+sch)\,ds.
+\]
+由于连续函数 $u_t+cu_x$ 在紧时空区域上\textbf{一致连续}，当 $h\to 0$ 时右端关于 $y\in[a,b]$ 一致收敛到 $(u_t+cu_x)(t,y)$，因此极限可严格移入积分，得 $\int_a^b(u_t+cu_x)(t,y)\,dy=0$。因为区间 $[a,b]$ 完全任意且被积函数连续，必有 $u_t+cu_x\equiv 0$ 逐点成立（否则在某点非零，必在一个小邻域上保号，取该小区间积分即得矛盾）。同理，在 $n$ 维空间中将任意区域 $\Omega$ 沿常速度向量 $b\in\R^n$ 平移至 $\Omega+hb$，守恒律即导出 $n$ 维常系数输运方程 $u_t+b\cdot\nabla u=0$。
+
+\paragraph{视角二（Euler 视角：站在岸上固定区间数通量）。}
+如果流速 $c=c(x)$ 随河流位置变化（河道有宽有窄），“跟着整段水走”的区间长度自己也会伸缩，此时改用\textbf{固定在岸上的控制区间} $[a,b]$ 既更通用又更直观。在位置 $x$ 处，单位时间向右流过该断面的污染物通量为 $c(x)u(t,x)$。若河道内还有单位长度、单位时间的排放/清除源强 $f(t,x)$，那么固定区间 $[a,b]$ 内污染总量的增加率，必等于“左端流入 $-$ 右端流出 $+$ 内部净产生”：
+\[
+  \frac{d}{dt}\int_a^b u(t,x)\,dx=c(a)u(t,a)-c(b)u(t,b)+\int_a^b f(t,x)\,dx.
+\]
+取小区间 $[x,x+h]$ 并记平均浓度 $\bar u_h(t,x)=h^{-1}\int_x^{x+h}u(t,y)\,dy$。无源时除以 $h>0$ 得
+\[
+  \partial_t\bar u_h(t,x)=\frac{(cu)(t,x)-(cu)(t,x+h)}{h}\xrightarrow{\,h\downarrow 0\,}-\partial_x(cu)(t,x).
+\]
+负号来自通量的方向。净流入量要用左端通量减右端通量。对光滑解，左边是 $u_t$ 的区间平均，趋于 $u_t(t,x)$。若有连续源项，右边还要加上 $f$ 的区间平均，其极限是 $f(t,x)$。这样就得到守恒形式的\textbf{变系数非齐次输运方程}。
+\begin{equation}\label{eq:cons-transport}
+  u_t+\partial_x\bigl(c(x)u\bigr)=f(t,x).
+\end{equation}
+当 $c$ 是常数时，方程化为 $u_t+cu_x=f$。若 $c=c(x)$ 可微，乘积法则给出 $u_t+c(x)u_x=f-c'(x)u$。在无源情形下，沿水流观察到的浓度变化率为 $-c'(x)u$。当 $c'>0$ 时，右端比左端流得快，河段被拉长，同样多的污染物分布在更长的一段水中，浓度随之下降。当 $c'<0$ 时，河段被压缩，污染物便会积聚。
+
+\subsection{特征线法：沿哪条直线可以读出解}
+
+现在允许沿途有新的污染物进入。怎样从桥的位置往回走，才能把途中每次增加的量都算进去？用向量 $b$ 表示常速度，同时处理 $n$ 维全空间的初值问题（Cauchy 问题）
+\begin{equation}\label{eq:const-transport-ivp}
+  u_t+b\cdot\nabla u=f(t,x)\quad (t>0,\;x\in\R^n),\qquad u(0,x)=g(x).
+\end{equation}
+对任意 $C^1$ 路径 $X(s)$，链式法则给出 $\frac{d}{ds}u(s,X(s))=u_t+X'(s)\cdot\nabla u$，右端在 $(s,X(s))$ 取值。与方程左端比较，令 $X'(s)=b$ 即可。这就找到了时空中方向为 $(1,b)$ 的直线，即\textbf{特征线}。沿这条直线，以时间为参数的方向导数恰好是 $u_t+b\cdot\nabla u$。
+
+先看无源情形 $f\equiv0$。从 $(t,x)$ 沿直线退回初始时刻，落点是 $(0,x-tb)$，称为\textbf{脚点}。沿这条直线的导数为零，所以 $u(t,x)=g(x-tb)$。现在可以把 §1.1 的染料换成任意维数的波峰，再查一次符号。若初始波峰在 $x=a$，那么时刻 $t$ 的波峰满足 $x-tb=a$，即 $x=a+tb$，确实是顺流而下。
+
+有源项 $f\ne 0$ 时，固定目标点 $(t,x)$，沿着穿过它的特征线 $s\mapsto(t+s,x+sb)$ 定义一元函数 $z(s)=u(t+s,x+sb)$。链式法则把偏微分方程化为常微分方程：
+\[
+  z'(s)=(u_t+b\cdot\nabla u)(t+s,\,x+sb)=f(t+s,\,x+sb).
+\]
+从脚点 $s=-t$ 积分至观测点 $s=0$，先得中间式 $u(t,x)=g(x-tb)+\int_{-t}^0 f(t+s,x+sb)\,ds$。若希望直接使用源项发生的时刻，作换元 $\tau=t+s$ 即得常系数输运方程的完整解公式：
+\begin{courseboard}[常速度输运方程的解]
+\begin{equation}\label{eq:transport-sol}
+  u(t,x)=g(x-tb)+\int_0^t f\bigl(\tau,\,x-(t-\tau)b\bigr)\,d\tau.
+\end{equation}
+\end{courseboard}
+
+\begin{center}
+\begin{tikzpicture}[scale=.85,>=Stealth]
+\draw[->] (-.5,0)--(7,0) node[right] {$x$};
+\draw[->] (0,-.3)--(0,3.8) node[above] {$t$};
+\draw[thick,accentblue,->] (1,0)--(4,2.7);
+\draw[dashed,gray] (4,0)--(4,2.7)--(0,2.7);
+\fill[accentblue] (1,0) circle(2pt) node[below,black] {$x-tb$};
+\fill[accentblue] (4,2.7) circle(2pt) node[above right,black] {$(t,x)$};
+\fill[qabar] (2.6,1.44) circle(2pt) node[below right=2pt,black,fill=white,inner sep=1.5pt] {$(\tau,\,x-(t-\tau)b)$};
+\end{tikzpicture}
+\end{center}
+
+积分路径是通过观测点的特征线。解在 $(t,x)$ 处的值，等于沿特征线向下回溯到脚点读取初值 $g(x-tb)$，再沿\emph{同一条斜特征线}向上累加途经的源项 $f(\tau,x-(t-\tau)b)$。若把被积函数写成 $f(\tau,x)$，就成了在固定地点 $x$ 原地累加，遗漏了随流运动的位移。图中横轴为空间、纵轴为时间，点旁的有序对按正文的 $(t,x)$ 次序书写。
+
+\begin{courseboard}
+\begin{proposition}[常系数输运初值问题的经典适定性]
+若 $g\in C^1(\R^n)$ 且 $f\in C^1([0,\infty)\times\R^n)$，则式 \eqref{eq:transport-sol} 给出初值问题 \eqref{eq:const-transport-ivp} 的唯一 $C^1$ 经典解。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}沿特征线积分已经确定了解的唯一候选式。验证它确实解方程后，再用同一公式估计两解之差及其空间导数。
+
+\textbf{存在性（直接代回验证）：} 对初值项，$\partial_t[g(x-tb)]=-b\cdot\nabla g(x-tb)$，满足齐次方程。对源项积分 $w(t,x)=\int_0^t f(\tau,x-(t-\tau)b)\,d\tau$，按含参变上限求导法则：
+\begin{align*}
+  w_t(t,x)&=f(t,x)-\int_0^t b\cdot\nabla_x f\bigl(\tau,x-(t-\tau)b\bigr)\,d\tau,\\
+  b\cdot\nabla_x w(t,x)&=\int_0^t b\cdot\nabla_x f\bigl(\tau,x-(t-\tau)b\bigr)\,d\tau.
+\end{align*}
+两式相加，积分项相消，恰好留下 $f(t,x)$；且 $t=0$ 时 $w(0,x)=0$，$u(0,x)=g(x)$。
+
+\textbf{唯一性：} 设 $u_1,u_2$ 为同一数据的两个 $C^1$ 解，则差函数 $w=u_1-u_2$ 满足齐次方程 $w_t+b\cdot\nabla w=0$ 及零初值 $w(0,x)=0$。沿任意特征线 $s\mapsto(s,y+sb)$ 有 $\frac{d}{ds}w(s,y+sb)=0$，故 $w(t,x)=w(0,x-tb)=0$。
+
+\textbf{连续依赖：} 在有限时间 $0\le t\le T$ 内，从紧集 $K$ 回溯的特征都落在 $K_T=\{x-sb:x\in K,\ 0\le s\le T\}$。若两组数据之差为 $\delta g,\delta f$，由解公式得
+\[
+  \sup_{[0,T]\times K}|\delta u|
+  \le \sup_{K_T}|\delta g|+T\sup_{[0,T]\times K_T}|\delta f|.
+\]
+这里 $K_T$ 是紧集，因为它是 $K\times[0,T]$ 的连续像。要比较导数，直接在解公式里对 $x_i$ 求导，所得表达式只需把 $g,f$ 换成 $\partial_i g,\partial_i f$。这样就能对每个空间导数使用同一估计，再由方程 $\partial_t\delta u=\delta f-b\cdot\nabla\delta u$ 控制时间导数，便得到局部 $C^1$ 拓扑下的连续依赖。
+\end{proof}
+
+\section{输运弱解与分布：初值尖角和跳跃的导数}
+
+一维齐次输运方程 $u_t+bu_x=0$ 若取尖角初值 $g(x)=|x|$，平移公式给出 $u(t,x)=|x-bt|$。尖角以速度 $b$ 移动，恰好符合模型。但在直线 $x=bt$ 上，空间导数不存在，方程无法逐点检验。
+
+仅在直线两侧验算，连跳点的速度也无法确定。例如取阶跃函数 $H=\ind_{[0,\infty)}$，则 $u(t,x)=H(x-dt)$ 在两侧均为常数，任意 $d$ 都能通过检验。要从方程推出 $d=b$，就得让测试范围跨过跳点。
+
+为避免对 $u$ 逐点求导，可用\textbf{分部积分把导数转移到光滑测试函数上}。任取测试函数 $\varphi\in C_c^\infty([0,\infty)\times\R^n)$（注意：$\varphi$ 在 $[0,\infty)\times\R^n$ 上无穷次光滑、具有紧支撑，且\textbf{允许在初始超平面 $t=0$ 上非零}）。先假设 $u$ 是经典解，把方程 $u_t+b\cdot\nabla u=f$ 两边乘以 $\varphi$ 并在半空间 $(0,\infty)\times\R^n$ 上积分，对时间和空间分别分部积分一次：
+\begin{align*}
+  \int_0^\infty\!\!\int_{\R^n} u_t\varphi\,dx\,dt
+  &= \left.\int_{\R^n} u(t,x)\varphi(t,x)\,dx\right|_{t=0}^{t=\infty}
+     - \int_0^\infty\!\!\int_{\R^n} u\varphi_t\,dx\,dt \\
+  &= -\int_{\R^n} g(x)\varphi(0,x)\,dx - \int_0^\infty\!\!\int_{\R^n} u\varphi_t\,dx\,dt, \\
+  \int_0^\infty\!\!\int_{\R^n} (b\cdot\nabla u)\varphi\,dx\,dt
+  &= -\int_0^\infty\!\!\int_{\R^n} u(b\cdot\nabla\varphi)\,dx\,dt.
+\end{align*}
+紧支撑自动消去了 $t\to\infty$ 与 $|x|\to\infty$ 的边界项，唯有下边界 $t=0$ 留下了 $-\int_{\mkern1.5mu\R^n}g(x)\varphi(0,x)\,dx$；将两式相加等于 $\iint f\varphi$ 并移项整理，负号翻正，便得到\textbf{弱形式积分恒等式}：
+
+\begin{courseconcept}
+\begin{definition}[输运初值问题的弱解]\label{def:transport-weak}
+设 $g\in L^1_{\mathrm{loc}}(\R^n)$，$f\in L^1_{\mathrm{loc}}([0,\infty)\times\R^n)$。称函数 $u\in L^1_{\mathrm{loc}}([0,\infty)\times\R^n)$ 为初值问题 \eqref{eq:const-transport-ivp} 的\textbf{弱解}，如果对一切测试函数 $\varphi\in C_c^\infty([0,\infty)\times\R^n)$ 均成立
+\begin{equation}\label{eq:transport-weak}
+  \int_0^\infty\!\!\int_{\R^n}\Bigl[u(\varphi_t+b\cdot\nabla\varphi)+f\varphi\Bigr]\,dx\,dt
+  +\int_{\R^n}g(x)\varphi(0,x)\,dx=0.
+\end{equation}
+\end{definition}
+\end{courseconcept}
+
+弱形式只要求 $u$ 在包括初始面在内的每个紧集上可积。以 $f=0$ 为例，对任意 $g\in L^1_{\mathrm{loc}}(\R^n)$，检验平移解 $u(t,x)=g(x-tb)$。令 $x=y+tb$，平移的 Jacobi 行列式为 $1$。于是 \eqref{eq:transport-weak} 的时空积分化为
+\[
+ \int_{\R^n}g(y)\left(\int_0^\infty\frac{d}{dt}\varphi(t,y+tb)\,dt\right)dy
+ =-\int_{\R^n}g(y)\varphi(0,y)\,dy.
+\]
+测试函数紧支，换序只涉及有界的时间区间和有界的脚点集。右端恰与初值项抵消。这样，尖角随水流平移便有了严格的数学解释。
+
+\ReadFurther{1-1}{1}{可积源项如何在弱解意义下沿特征累积？}
+
+\textbf{测试函数空间、弱解与分布解的区分。}\enspace \textbf{1. 测试函数空间的选取决定初值是否可见：}如果只取支集严格落在开半空间内部的函数 $\varphi\in C_c^\infty((0,\infty)\times\R^n)$（也记作 $C_0^\infty((0,\infty)\times\R^n)$），那么 $\varphi(0,x)\equiv 0$，分部积分根本看不见初始数据 $g$，只检验了内部方程。只有允许测试函数光滑延拓至 $t=0$ 并在那里非零，初值条件才能自动编码进积分恒等式。若有人改用非紧支但远处衰减的光滑测试函数，则须验证乘积可积与截断远端项趋零（单靠逐点趋零对一般 $L^1_{\mathrm{loc}}$ 数据并不够）。
+
+\textbf{2. 选择哪一类弱解？} 分布是测试函数空间上的连续线性泛函。每个局部可积函数都通过积分定义一个分布。若方程两边作用在所有测试函数上都相等，就得到分布意义的方程。能量弱解通常还须满足有限能量等条件。因此定义弱解时，要同时说明积分恒等式和函数空间，比如 $L^1_{\mathrm{loc}}$、$L^2$ 或某个 Sobolev 空间。
+
+一种常用思路是先用泛函分析或变分法得到弱解，再利用方程估计它的导数，研究它在何处、在多大程度上光滑。这就是\textbf{正则性理论}。例如，三维不可压缩 Navier--Stokes 方程可在适当初值条件下构造整体有限能量弱解。对满足局部能量不等式等条件的适当弱解，部分正则性理论还能限制可能的奇异点集的大小。
+
+\textbf{3. 阶跃函数的分布导数与 Dirac $\delta$ 分布：}用一维单位阶跃函数 $H(x)=\ind_{[0,\infty)}(x)$ 引出了分布导数：$H$ 在左右两侧的经典导数均为零，跳跃的全部变化都集中在原点。对任意 $\psi\in C_c^\infty(\R)$ 形式分部积分得
+\[
+  \langle H',\psi\rangle:=-\int_{\R}H(x)\psi'(x)\,dx=-\int_0^\infty\psi'(x)\,dx=\psi(0)=\langle\delta_0,\psi\rangle.
+\]
+取 $H(0)=1$。若只改原点处的值，配对积分不变，分布导数仍是 $\delta_0$。怎样看出窄峰趋于点质量？记下图的三角形脉冲为 $p_\varepsilon$。它非负，面积恒为 $1$，故 $\bigl|\int p_\varepsilon\psi-\psi(0)\bigr|\le\sup_{|x|\le\varepsilon}|\psi(x)-\psi(0)|\to0$。底宽 $2\varepsilon$ 趋于零保证只用到原点附近的值，高度 $1/\varepsilon$ 则用来保持总质量。
+\begin{center}
+\begin{tikzpicture}[scale=.74,>=Stealth]
+ \begin{scope}
+  \draw[->] (-2.0,0)--(2.2,0) node[right] {$x$};
+  \draw[->] (0,-.25)--(0,1.65) node[above] {$H(x)$};
+  \draw[very thick,accentblue] (-1.8,0)--(0,0);
+  \draw[very thick,accentblue] (0,1.0)--(1.9,1.0);
+  \draw[dashed,gray] (0,0)--(0,1.0);
+  \fill[white] (0,0) circle(2.2pt); \draw[accentblue,thick] (0,0) circle(2.2pt);
+  \fill[accentblue] (0,1.0) circle(2.2pt);
+  \node[left] at (0,1.0) {$1$};
+ \end{scope}
+ \node at (3.2,0.75) {$\xrightarrow{\;\;d/dx\;\;}$};
+ \begin{scope}[xshift=6.4cm]
+  \draw[->] (-2.0,0)--(2.2,0) node[right] {$x$};
+  \draw[->] (0,-.25)--(0,1.65) node[above] {$\delta_0$};
+  \draw[thin,qabar!80,fill=qabar!14] (-.75,0)--(0,{4/3})--(.75,0)--cycle;
+  \draw[very thick,qabar,->] (0,0)--(0,1.55);
+  \node[right,qabar] at (.79,.95) {\small 面积 $=1$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\section{特征线不变量、变速输运与 Burgers 梯度爆破}
+
+不妨再把 §1.3 漂在水面上的两面小旗拿来检验变速情形：假设河道在位置 $x$ 处的流速恰为 $x$，那么从 $a$ 出发的小旗在时刻 $t$ 便漂到了 $ae^t$，两面小旗的间距随之拉长了 $e^t$ 倍。如果两旗之间夹着的染料总量守恒，平均浓度就势必稀释为原来的 $e^{-t}$ 倍——可见面对变速输运，首先要分清随波逐流保持不变的究竟是单点读数，还是整段水体里的总量。两者会给出不同的方程。
+
+水流的速度随位置改变时，船的路线未必还是直线。怎样从方程读出该沿哪一条曲线走？本节用特征线法求解时，先假设 $u$ 连续可微，以便沿曲线使用链式法则。把两个自变量写成 $x,y$，考虑
+\[
+  a(x,y)u_x+b(x,y)u_y=0.
+\]
+沿曲线 $(X(s),Y(s))$ 求导，得到 $X'u_x+Y'u_y$。要让它恰好等于方程左边，只需让曲线的切向量等于系数向量。这样的曲线称为\textbf{特征曲线}，它满足
+\[
+  X'(s)=a(X,Y),\qquad Y'(s)=b(X,Y).
+\]
+沿每一条特征曲线，链式法则给出 $\frac{d}{ds}u(X(s),Y(s))=a u_x+b u_y=0$，即解 $u$ 沿每条特征线保持常值。在 $a\ne 0$ 处可直接以 $x$ 为参数解 $dy/dx=b/a$（$a=0,b\ne 0$ 时改以 $y$ 为参数；两者皆零时方向场在该点为零。这里假定系数局部 $C^1$，因而局部 Lipschitz，由常微分方程的局部存在唯一性定理可知过指定点的特征曲线局部唯一）。
+
+\textbf{怎样判断一个不变量能否区分所有特征线：}若 $a,b$ 为常数，$D=a^2+b^2>0$，特征线都是平行直线。要给每条线编一个号，可以把线上任意一点投影到垂直于 $(a,b)$ 的方向。取法向量 $(-b,a)$ 与 $(x,y)$ 作内积，便得到沿线不变的 $r=ay-bx$。仅有不变性还不够，例如 $r^2$ 会把两条不同的特征线合并。要判断 $r$ 能否唯一标记一条直线，写出正交分解
+\[
+ (x,y)=\frac{r}{D}(-b,a)+\frac{ax+by}{D}(a,b).
+\]
+这样，所有标号为 $r$ 的点恰好在经过 $P(r)=r(-b,a)/D$ 的同一条特征线上。因此全平面上的解必为 $u(x,y)=F(ay-bx)$，其中 $F(r)=u(P(r))$。反过来，任取 $F\in C^1(\R)$，由 $au_x+bu_y=(-ab+ba)F'(r)=0$ 可知它确实给出解。
+
+\begin{example}[$u_x+yu_y=0$ 中的两类“常数”]
+解特征方程 $dy/dx=y$。先在 $y\ne 0$ 上分离变量得 $\log|y|=x+C$，指数化得 $y=Ke^x$（$K=\pm e^C$）；补回先前作分母排除的 $y=0$（恰对应 $K=0$），得到铺满全平面的特征曲线族 $y=Ke^x$（$K\in\R$）。沿着\emph{同一条}特征曲线，标签 $K=ye^{-x}$ 是常数，解 $u$ 也是常数；但\emph{跨到另一条}特征曲线时，$K$ 在变，解 $u$ 也可以随 $K$ 变化。因此全平面上的 $C^1$ 解恰为 $u(x,y)=F(ye^{-x})$，其中 $F(K)=u(0,K)$ 属于 $C^1(\R)$。反过来，任取这样的 $F$，代入求导即得 $u_x+yu_y=0$。
+
+如果在竖直线 $x=0$ 上给定初值 $u(0,y)=g(y)$，$g\in C^1(\R)$，注意到每一条特征线 $y=Ke^x$ 恰好在 $(0,K)$ 处与 $x=0$ 相交一次，便确定了 $F(K)=g(K)$，唯一解为
+\[
+  u(x,y)=g(ye^{-x}).
+\]
+例如，给 $g(y)=\sin y$ 就得到 $u(x,y)=\sin(ye^{-x})$。直接计算 $\frac{d}{dx}(e^{-x}y)=e^{-x}(y'-y)=0$ 也能找出标签，这样从一开始就包括了零解。
+\end{example}
+
+上题在 $x=0$ 上给初值，每条特征线都能读到一个数。换成横轴 $y=0$ 会怎样？这条轴本身就是特征线。沿轴代入方程，数据 $u(x,0)=h(x)$ 必须满足 $h'=0$。给非常数便无解，给常数 $c$ 则所有 $c+F(ye^{-x})$（$F\in C^1,\ F(0)=0$）都可行。问题出在整条数据线只指定了 $F(0)$。
+
+\textbf{横截性怎样补救？} 设 $C^1$ 数据曲线为 $\gamma(s)=(p(s),q(s))$，其上给定 $u(\gamma(s))=h(s)$。将通解 $u(x,y)=F(ye^{-x})$ 代入得 $F(k(s))=h(s)$，其中 $k(s)=q(s)e^{-p(s)}$。求导得
+\[
+  k'(s)=e^{-p(s)}\bigl(q'(s)-q(s)p'(s)\bigr).
+\]
+$k'(s_0)\ne0$ 正表示切向量 $(p'(s_0),q'(s_0))$ 与特征方向 $(1,q(s_0))$ 线性无关。此时可由反函数定理以 $K$ 为局部坐标，唯一解为 $u(x,y)=h(k^{-1}(ye^{-x}))$。
+
+若只在一点相切，就要再看标签和数据。例如取 $\gamma(s)=(s,e^s s^3)$，此时 $k(s)=s^3$ 在零点导数为零，却仍逐一取遍附近的标签。给 $h(s)=s^3$ 得唯一光滑解 $u=ye^{-x}$；给 $h(s)=s$ 则强迫 $F(K)=\sqrt[3]{K}$，在 $K=0$ 没有 $C^1$ 解。横截性保证任意 $C^1$ 数据适用同一构造；某组特定数据在相切处仍可能相容。
+
+\textbf{一般的横截初值问题：}同一个判据适用于 $a_1u_x+a_2u_y=h$。设系数、源项和数据均为 $C^1$。从数据曲线 $\gamma(r)$ 出发，令 $\Phi(r,s)$ 表示沿向量场 $(a_1,a_2)$ 走了时间 $s$ 的位置。下面要用反函数定理，需先知道出发点稍变时整条轨道怎样变。由常微分方程解对初值的可微依赖定理，$C^1$ 向量场的局部流对初值和时间都是 $C^1$ 的，故 $\Phi$ 也是 $C^1$ 的。由于 $\Phi(r,0)=\gamma(r)$，在数据线上
+\[
+ \det D\Phi(r,0)=\det\bigl(\gamma'(r),(a_1,a_2)(\gamma(r))\bigr).
+\]
+若此行列式非零，反函数定理给出局部坐标 $(r,s)$。于是知道附近每一点从何处出发、走了多久，沿途把 $h(\Phi(r,s))$ 对 $s$ 积分并加上该脚点的数据即可。
+
+回到变系数守恒方程 $u_t+\partial_x(c(x)u)=0$（初值 $u(0,x)=g(x)$），即 $u_t+c(x)u_x+c'(x)u=0$。设 $c,g\in C^1(\R)$，先推导任何经典解都须满足的公式。特征线由一阶部分决定；零阶项控制解沿特征的振幅。具体地，先考察不含零阶项的辅助方程 $v_t+c(x)v_x=0$ 确定流线 $X'(t)=c(X(t)),\;X(0)=a$；再把真正的解 $u$ 限制到这条流线上，令 $z(t)=u(t,X(t))$，由原方程得到沿特征线的一阶线性 ODE：
+\[
+  z'(t)=-c'(X(t))z(t),\qquad z(0)=g(a)
+  \implies z(t)=g(a)\exp\!\left(-\int_0^t c'(X(s))\,ds\right).
+\]
+这里在流线存在并能回溯到初始面的时段使用公式。例如 $c(x)=x^2$ 时，从 $a>0$ 出发的流线 $X(t)=a/(1-at)$ 只在 $0\le t<1/a$ 有限。
+
+沿特征线求出了浓度，现在检验通量。流速的变化恰好能抵消浓度的变化，因为
+\[
+ \frac{d}{dt}\bigl[c(X(t))z(t)\bigr]=c(X(t))\bigl[c'(X(t))z(t)+z'(t)\bigr]=0.
+\]
+所以\textbf{通量 $cu$ 沿流线守恒}。若 $c(a)\ne0$，可由此反求浓度。若 $c(a)=0$，则 $X(t)=a$，通量恒为零，无法用它确定浓度，但指数公式仍给出 $u(t,a)=g(a)e^{-tc'(a)}$。即使写不出流线的初等表达式，仍能沿特征写出候选解。若表达式可微，再代回方程和初值核验。若 $c\in C^2$，则局部流对脚点可微，且 $\partial_aX(t,a)=\exp(\int_0^t c'(X(s,a))\,ds)>0$，指数公式确实给出局部经典解。具体说，对 $X_t=c(X)$ 关于 $a$ 求导，令 $J=X_a$，便有 $J_t=c'(X)J$、$J(0,a)=1$。流线上 $zJ$ 的导数为零，所以
+\[
+ \int_{X(t,a_1)}^{X(t,a_2)}u(t,x)\,dx
+ =\int_{a_1}^{a_2}z(t,a)J(t,a)\,da=\int_{a_1}^{a_2}g(a)\,da .
+\]
+这正好还原了随水移动的区间上的质量守恒。$J>0$ 保证可以局部反解脚点，$c\in C^2$ 则允许对振幅公式中的 $c'$ 再求一次导数。
+
+\begin{example}[变速守恒 $u_t+(xu)_x=0$]
+取流速 $c(x)=x$，初值 $u(0,x)=g(x)$。流线满足 $X'(t)=X(t),\;X(0)=a$，解得 $X(t)=ae^t$（反解脚点 $a=xe^{-t}$）。沿线浓度满足 $z'=-c'(X)z=-z$，故 $z(t)=e^{-t}g(a)$。代回 $a=xe^{-t}$ 得到
+\[
+  u(t,x)=e^{-t}g(xe^{-t}).
+\]
+在流速 $c(x)=x$ 下，一段初始河水在时刻 $t$ 被拉伸为原来的 $e^t$ 倍，因此浓度必须乘以振幅因子 $e^{-t}$ 才能维持污染物总量守恒。若误把守恒方程写成 $u_t+xu_x=0$，就会漏掉这个决定性的衰减因子 $e^{-t}$。
+\end{example}
+
+\textbf{同一流场中的示踪量、密度和源项：}把流速推广到 $b(t,x)$，同时允许零阶项，考虑
+\[
+ u_t+b\cdot\nabla u+a u=f,\qquad u(0,x)=g(x).
+\]
+设 $u,b$ 连续可微，$a,f$ 连续。由观察点反向求 $X'(s)=b(s,X(s))$、$X(t)=x$。令 $U(s)=u(s,X(s))$，由链式法则得 $U'+a(s,X(s))U=f(s,X(s))$。要把左端凑成乘积的导数，所乘因子的对数导数应等于 $a(s,X(s))$。若轨迹可追溯到 $s=0$，令 $A(s)=\int_0^s a(\tau,X(\tau))\,d\tau$，则
+\[
+ \frac{d}{ds}\bigl[e^{A(s)}u(s,X(s))\bigr]=e^{A(s)}f(s,X(s)).
+\]
+在 $[0,t]$ 上积分，得到
+\[
+ u(t,x)=e^{-A(t)}g(X(0))+\int_0^t e^{A(s)-A(t)}f(s,X(s))\,ds.
+\]
+示踪量满足 $a=0$ 的方程，守恒密度满足 $u_t+\divg(bu)=f$，对应 $a=\divg b$。后者从时刻 $s$ 进入的源只经历 $s$ 到 $t$ 这一段的伸缩。例如对 $u_t+(xu)_x=1$，有 $X(0)=xe^{-t}$、$A(s)=s$，故 $u(t,x)=e^{-t}g(xe^{-t})+1-e^{-t}$。取 $g\equiv1$，恰好得到常数解，表明源项可以抵消拉伸导致的稀释。
+
+\begin{example}[哪一段特征最先挤在一起]
+若波速等于解本身，沿特征线不变的浓度也决定了这条线的斜率。设 $u_t+uu_x=0$，初值 $g$ 及其一阶导数连续有界。从 $a$ 出发有
+\[
+ X(t,a)=a+tg(a),\qquad u(t,X(t,a))=g(a),\qquad
+ u_x(t,X(t,a))=\frac{g'(a)}{1+tg'(a)}.
+\]
+最后一步先对 $a$ 求导，再除以 $X_a$。若 $m=\inf g'<0$，则 $t<-1/m$ 的非负时间内 $X_a$ 一致为正。但当 $t$ 从左趋近 $-1/m$ 时，斜率的下确界 $m/(1+tm)$ 趋于负无穷，解的振幅却仍由 $g$ 控制。§15.1 将区分临界时刻与其后真正的特征相交。
+\end{example}
+
+一旦允许跳跃，就要用守恒式 $u_t+(u^2/2)_x=0$ 决定分界线的速度。把跃迁两侧的质量变化和通量相抵，得到 $s=(u_L+u_R)/2$。只靠这条关系能选出唯一的解吗？
+
+\ReadFurther{1-2}{2}{跳跃的速度与稀疏波}
+
+桥下的浓度究竟由什么决定？若水流匀速且没有源项，沿一条直线回到初始时刻，读出当时的浓度就够了，连原来的尖角也会一起移过来。若流速随地点改变，还要看这段水被拉长了多少。若速度本身取决于解，后面的特征线甚至可能追上前面的特征线。这时需要回到守恒律，检查跳跃两侧的通量能否平衡。
+
+物体达到热平衡后，方程里没有时间可供回溯。一点的温度该从哪里读出？
+
+\Needspace{9\baselineskip}\section*{本回拓展与选读}
+\noindent\hyperref[recap:1]{\textcolor{CourseRecall}{\small 暂时跳过选读，直接读本回复习}}\par
+
+\StudyFurther{1-1}{1}{1.4}{可积源项如何在弱解意义下沿特征累积？}
+若源项 $f$ 仅局部可积（$L^1_{\mathrm{loc}}$），在一条零测度的特征直线上随意修改 $f$ 并不改变其时空积分，那公式 \eqref{eq:transport-sol} 还能不能逐线积分？这里要区分“每条特征”和“几乎每条特征”。固定任意 $T>0$ 与闭球 $K\subset\R^n$，作平移 $x=y+tb$ 得
+\[
+  \int_K\int_0^T |f(t,y+tb)|\,dt\,dy\le \int_0^T\!\!\int_{K+[0,T]b}|f(t,x)|\,dx\,dt<\infty.
+\]
+由 Fubini 定理，先让 $K$、$T$ 沿整数半径球和正整数穷尽，即知对\textbf{几乎每个}脚点 $y\in\R^n$，一元函数 $t\mapsto f(t,y+tb)$ 对所有有限 $T>0$ 均在 $[0,T]$ 上可积，于是 $U(t,y)=g(y)+\int_0^t f(s,y+sb)\,ds$ 关于 $t$ 绝对连续且 $\partial_t U(t,y)=f(t,y+tb)$ a.e.。上式还给出 $\int_0^T\int_K|U|\,dy\,dt\le T\int_K|g|\,dy+T\int_K\int_0^T|f(s,y+sb)|\,ds\,dy$，故 $U$ 局部可积。再记 $\psi(t,y)=\varphi(t,y+tb)$。对上述脚点，将绝对连续函数 $U\psi$ 的导数积分，得到
+\[
+ \int_0^\infty \bigl[U(t,y)\partial_t\psi(t,y)+f(t,y+tb)\psi(t,y)\bigr]\,dt
+ =-g(y)\psi(0,y).
+\]
+这里 $\partial_t\psi=(\varphi_t+b\cdot\nabla\varphi)(t,y+tb)$。两边对 $y$ 积分，换回 $x=y+tb$，便验证了 $u(t,x)=U(t,x-tb)$ 确实是满足 \eqref{eq:transport-weak} 的局部可积弱解。
+
+\StudyFurther{1-2}{2}{1.5}{跳跃的速度与稀疏波}
+以 Burgers 方程为例，令左、右两侧的常值分别为 $u_L\ne u_R$，分界线从原点出发，以速度 $s$ 移动。利用阶跃函数 $H$，候选解可写成
+\[
+ u(t,x)=u_L+(u_R-u_L)H(x-st).
+\]
+在间断线 $x=st$ 以外，两侧解皆为常数，无论取何波速 $s$ 都能满足方程；真正锁定 $s$ 的是分界线上的守恒律。为此记 $\langle\delta(x-st),\varphi\rangle=\int_0^\infty\varphi(t,st)\,dt$，并先考察移动阶跃函数 $H(x-st)$——对它求时间分布导数时必须顾及积分下限随时间移动，令 $I(t)=\int_{st}^\infty\varphi(t,x)\,dx$，则
+\[
+ I'(t)=\int_{st}^\infty\varphi_t(t,x)\,dx-s\varphi(t,st).
+\]
+取支撑在 $t>0$ 的测试函数，$\int_0^\infty I'(t)\,dt=0$，所以阶跃的时间导数为 $-s\delta(x-st)$。它的空间导数仍是 $\delta(x-st)$。把通量 $u^2/2$ 也写成常数加阶跃，阶跃前的系数是两侧通量之差，得到
+\[
+ u_t+\partial_x(u^2/2)
+ =\left[-s(u_R-u_L)+\tfrac12(u_R^2-u_L^2)\right]\delta(x-st).
+\]
+因而跳跃速度必须为 $s=(u_L+u_R)/2$。这是 Rankine--Hugoniot 条件在本例中的形式。
+
+当 $u_L>u_R$ 时，$u_L>s>u_R$，两侧特征都朝跳跃线汇聚。若 $u_L<u_R$，上式仍给出一个弱解，但特征向两边散开，中间的空隙还可以用另一种方式填满。令
+\[
+ u(t,x)=
+ \begin{cases}
+ u_L,&x\le u_Lt,\\
+ x/t,&u_Lt<x<u_Rt,\\
+ u_R,&x\ge u_Rt .
+ \end{cases}
+\]
+中间一段满足 $u_t+uu_x=-x/t^2+x/t^2=0$，两条拼接线上函数及通量都连续，因而没有额外的分布项。当 $t\downarrow0$ 时，它与初始阶跃数据不同的区域长度趋于零，且两者一致有界，故在局部 $L^1$ 中取到相同初值。这就是稀疏波。两种解都满足守恒式，说明弱形式本身还不足以决定怎样延续解。在这个例子中，熵条件选取压缩时的激波和张开时的稀疏波。
+
+\begin{chapterreview}
+\label{recap:1}
+\ReviewSection{方程结构、解的层次与适定性}
+匀速输运方程 $u_t+cu_x=0$ 只含一阶导数。一般地，方程的阶是所含导数 $D^\alpha$ 的最高阶数 $|\alpha|$。经典解要求方程中的导数逐点存在且方程逐点成立，具体问题还常要求这些导数连续。光滑性或解析性需另行论证。若初值有跳跃，可尝试把导数移到测试函数上，用所得的积分恒等式定义弱解。
+
+\par\smallskip\noindent \textbf{适定性：}选定数据空间、解空间及其拓扑后，解须\textbf{存在、唯一，且连续依赖于数据}。
+
+若 $Lu_1=Lu_2=f$ 且 $L$ 线性，作差消去 $f$，得 $L(u_1-u_2)=0$。判断非线性的类型，先找含最高阶导数的项，它们组成主部。半线性方程的主部对最高阶导数线性，系数只依赖自变量，如 KdV 方程 $u_t+u_{xxx}+uu_x=0$；拟线性方程的主部系数还可依赖未知量及低阶导数，如 Burgers 方程。最高阶导数非线性出现时称为完全非线性。输运、Laplace、热和波动方程分别刻画搬运、平衡、扩散与振动。
+
+\ReviewSection{建模、常系数输运与弱解}
+跟着一段水走，它的长度也可能变化。固定河段上由流入、流出与源项得 $u_t+(cu)_x=f$，变速时须保留 $c'u$。常速度 $b\in\R^n$ 时，由 $(t,x)$ 沿直线回溯至初始面得
+
+\par\smallskip\noindent \textbf{沿特征线叠加源项：}\[
+  u(t,x)=g(x-tb)+\int_0^t f\bigl(\tau,x-(t-\tau)b\bigr)\,d\tau.
+\]
+
+齐次解平移初值，保持一致误差与光滑性。设 $u,f,g$ 局部可积（含初始面）。取 $\varphi\in C_c^\infty([0,\infty)\times\R^n)$，弱解须满足 $\int_0^\infty\!\!\int[u(\varphi_t+b\cdot\nabla\varphi)+f\varphi]\,dx\,dt+\int g\varphi(0,\cdot)\,dx=0$。只用内部测试会丢失初值。令 $x=y+tb$ 将测试函数的导数组合化为沿线全导数，可验证平移解。例如，阶跃函数虽在跳点不可导，却有 $-\int_0^\infty\varphi'(x)\,dx=\varphi(0)$，即 $H'=\delta_0$。
+
+\ReviewSection{变系数特征线与横截条件}
+设 $u$ 连续可微。一阶齐次方程 $au_x+bu_y=0$ 沿特征线 $(X',Y')=(a,b)$ 保持常值。例如 $u_x+yu_y=0$ 的特征线满足 $dY/dX=Y$，所以 $K=ye^{-x}$ 沿线不变，通解为 $F(ye^{-x})$，其中 $F$ 连续可微。每条特征 $y=Ke^x$ 都恰在 $(0,K)$ 穿过直线 $x=0$。若在这条直线上给连续可微的数据 $g$，便有 $F(K)=g(K)$，解为 $g(ye^{-x})$。若改在特征线 $y=0$ 上给数据，则非常数数据无解，常数数据不能保证唯一。在一般数据曲线 $(x(s),y(s))$ 上，设给定值为 $h(s)$，令 $k(s)=y(s)e^{-x(s)}$。横截时 $k'\ne0$，由反函数定理可局部取 $F=h\circ k^{-1}$。相切时须另查给定的 $h(s)$ 能否写成 $F(k(s))$，并使 $F$ 具有所需的光滑性。
+
+变速时，沿线守恒的量取决于方程的写法。例如 $u_t+(cu)_x=0$ 展开后多出 $c'(x)u$，故先解流线方程 $X'=c(X)$，再解沿线方程 $z'=-c'(X)z$，其中 $z(t)=u(t,X(t))$。当 $c(x)=x$ 时，流线间距增大为原来的 $e^t$ 倍，浓度相应缩小，得到 $u(t,x)=e^{-t}g(xe^{-t})$。更一般地，若沿线方程为 $z'+az=f$，令 $A(s)=\int_0^s a(\tau,X(\tau))\,d\tau$，则
+\[
+ z(t)=e^{-A(t)}z(0)+\int_0^t e^{A(s)-A(t)} f(s,X(s))\,ds .
+\]
+从 $s$ 时刻注入的源项，只经历从 $s$ 到 $t$ 这一段的变化。
+
+\par\smallskip\noindent \textbf{经典解何时失去光滑性：}Burgers 方程 $u_t+uu_x=0$ 的特征是 $X(t,a)=a+tg(a)$，沿线有 $u=g(a)$、$u_x=g'(a)/(1+tg'(a))$。若 $g\in C_b^1(\R)$ 且 $m=\inf g'<0$，在 $0\le t<-1/m$ 时 $X_a>0$，又因 $g$ 有界，$X$ 随 $a$ 从负无穷增至正无穷，故可逆。此时 $v/(1+tv)$ 在 $v\ge m$ 上递增，所以 $\inf_x u_x=m/(1+tm)$，当 $t\uparrow-1/m$ 就失去一致梯度界，超过该时刻后特征交叉。若下确界只在无穷远逼近，梯度的一致界仍会失效，却未必能指出一条斜率在该时刻发散的固定特征线。
+
+出现跳跃时用守恒形式 $u_t+\partial_x(u^2/2)=0$。若 $x=st$ 两侧为不同常值 $u_L,u_R$，将两片分别分部积分，分界线上的系数必须抵消，即
+\[
+ -s(u_R-u_L)+\frac{u_R^2-u_L^2}{2}=0 .
+\]
+因此跳跃速度是 $(u_L+u_R)/2$。当 $u_L<u_R$ 时，直接拼接和中间插入 $x/t$ 的稀疏波都是弱解，熵条件选取后者。
+\end{chapterreview}
+
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+本章方程分类、解的层次与适定性框架可对照周蜀林（2023）第 1 章 §§1.1--1.3，以及 Evans §1.1、§1.3。前一节按最高阶导数出现的方式给方程分类，后一节区分经典解与弱解，并说明适定性要求什么。
+
+本章常系数输运方程的齐次与非齐次特征线公式可对照 Evans §§2.1.1--2.1.2，重点核对非齐次源项沿过去时刻的特征线空间坐标写法。
+\end{furtherreading}

@@ -1,0 +1,31 @@
+% !TeX program = xelatex
+% 微分几何 · 讲义。本文件编排详版，复习册按相同节号独立编排。
+% 完整讲义：latexmk -xelatex 微分几何-修订版-排印.tex
+% 复习讲义：latexmk -xelatex 微分几何-修订版-排印-复习.tex
+\ifdefined\ReviewEdition
+  \PassOptionsToClass{11pt}{ctexrep}
+\else
+  \PassOptionsToClass{12pt}{ctexrep}
+\fi
+\documentclass[UTF8,a4paper,oneside,openany,fontset=fandol]{ctexrep}
+\input{preamble.tex}
+
+\input{数学演义/书前与分卷.sty}
+\begin{document}
+\input{frontmatter/卷首.tex}
+
+\input{chapters/01-空间曲线.tex}
+\input{chapters/02-闭曲线与等周不等式.tex}
+\input{chapters/03-第一基本形式与正交坐标.tex}
+\input{chapters/04-等距保角与可展曲面.tex}
+\input{chapters/05-第二基本形式与主曲率.tex}
+\input{chapters/06-旋转曲面与极小曲面.tex}
+\input{chapters/07-曲面相容方程.tex}
+\input{chapters/08-测地曲率与测地线.tex}
+\input{chapters/09-指数映射与沿线坐标.tex}
+\input{chapters/10-常曲率与双曲模型.tex}
+\input{chapters/11-平行移动与高斯博内定理.tex}
+\input{chapters/12-活动标架与结构方程.tex}
+\input{chapters/13-球面刚性与常中曲率.tex}
+\input{chapters/14-球面等距与抛物面测地线.tex}
+\end{document}

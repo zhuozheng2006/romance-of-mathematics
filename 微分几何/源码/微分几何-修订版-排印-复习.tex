@@ -1,0 +1,24 @@
+% !TeX program = xelatex
+\def\ReviewEdition{1}
+\ifdefined\ReviewEdition
+  \PassOptionsToClass{11pt}{ctexrep}
+\else
+  \PassOptionsToClass{12pt}{ctexrep}
+\fi
+\documentclass[UTF8,a4paper,oneside,openany,fontset=fandol]{ctexrep}
+\input{preamble.tex}
+
+\usepackage{course-review}
+\def\RefFileName{FEFF5FAE520651E04F55002D8BB24E49002E007000640066}
+\def\RefFileBytes{E5BEAEE58886E587A0E4BD952DE8AEB2E4B9892E706466}
+\input{复习/页码.tex}
+\input{复习/分节索引.tex}
+\input{数学演义/书前与分卷.sty}
+\begin{document}
+\CourseCover
+\CourseFrontChapter{绪论}
+\Fact{记号}{$\mathbb N=\{0,1,2,\ldots\}$，$\mathbb Z_+=\{1,2,\ldots\}$。$n$ 为所选单位法向，$b_{ij}=\langle r_{ij},n\rangle=-h_{ij}$，形算子为 $-dn$，主曲率取 $dn$ 的特征值。}
+本册与详版同卷、同回、同节，可按相同节号查阅详版对应内容。
+\input{复习/速查.tex}
+\input{复习/分回目录.tex}
+\end{document}

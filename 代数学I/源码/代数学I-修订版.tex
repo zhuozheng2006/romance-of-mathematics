@@ -1,0 +1,45 @@
+% !TeX program = xelatex
+% 代数学 I · 讲义。本文件编排详版，复习册按相同节号独立编排。
+% 完整讲义：latexmk -xelatex 代数学I-修订版.tex
+% 复习讲义：latexmk -xelatex 代数学I-修订版-复习.tex
+\input{preamble.tex}
+% 详版最长的一回有十节。目录在回目落页前检查可用行数，尽量让同回各节相随。
+\makeatletter
+\AddToHook{cmd/l@part/before}{\Needspace{12\baselineskip}}
+\AddToHook{cmd/l@chapter/before}{\if@nobreak\else\Needspace{11.5\baselineskip}\fi}
+\makeatother
+\input{数学演义/书前与分卷.sty}
+\begin{document}
+\input{frontmatter.tex}
+
+\CourseVolume{卷一}{群、群作用与表示}
+\input{chapters/01-群、陪集与同构.tex}
+\input{chapters/02-群作用与Sylow定理.tex}
+\input{chapters/03-群的分解与扩张.tex}
+\input{chapters/04-有限群的复表示.tex}
+
+\CourseVolume{卷二}{环、理想与模}
+\input{chapters/05-环、理想与素谱.tex}
+\input{chapters/06-整环与因式分解.tex}
+\input{chapters/07-模与矩阵标准形.tex}
+
+% 目录按卷、回与实际剩余行数自然分页。
+\CourseVolume{卷三}{域论}
+\input{chapters/08-域扩张.tex}
+\input{chapters/09-分裂域与正规扩张.tex}
+\input{chapters/10-可分扩张与有限域.tex}
+
+\CourseVolume{卷四}{Galois 理论}
+
+\input{chapters/11-Galois对应.tex}
+
+\input{chapters/12-合成域与自同构.tex}
+
+\input{chapters/13-根式可解性与一般方程.tex}
+\input{chapters/14-无限Galois理论.tex}
+\ifreviewonly\else
+\CaseTable
+\input{反例表.tex}
+\fi
+
+\end{document}

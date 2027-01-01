@@ -1,0 +1,63 @@
+\ifdefined\ReviewEdition
+  \PassOptionsToClass{11pt}{ctexrep}
+\else
+  \PassOptionsToClass{12pt}{ctexrep}
+\fi
+\documentclass[UTF8,a4paper,oneside,openany,fontset=fandol]{ctexrep}
+
+\def\CourseName{代数学 I}
+\usepackage{course-notes-style}
+% 无编号章的锚点由 hyperref 放在题头，避免跳到题头下方。
+\patchcmd{\CourseFrontChapter}{\phantomsection}{}{}{}
+% 附表没有下属编号节，目录到此处只为题名留行。
+\makeatletter
+\newcommand{\CaseTableInToc}{\let\l@chapter\CourseSavedChapterLine}
+\makeatother
+\newcommand{\CaseTable}{%
+  \clearpage\addtocontents{toc}{\protect\CaseTableInToc}%
+  \CourseFrontChapter{用十二组反例检验定理的条件}}
+
+% 小节下的主题标题，不编号、不进目录。
+\newcommand{\coursetopic}[1]{\subsection*{#1}}
+
+% 本课专用记号。数集记号集中在 记号约定.tex，正文内 \input。
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Hquat}{\mathbb{H}}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Inn}{Inn}
+\DeclareMathOperator{\Out}{Out}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\SO}{SO}
+\DeclareMathOperator{\SU}{SU}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Syl}{Syl}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\charac}{char}
+\DeclareMathOperator{\charsub}{char}
+\DeclareMathOperator{\Dic}{Dic}
+\DeclareMathOperator{\Aff}{Aff}
+\newcommand{\Orth}{\mathrm{O}}
+\newcommand{\Unit}{\mathrm{U}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\reg}{\mathrm{reg}}
+
+% 使数学符号在 PDF 中保留 Unicode 码位。
+\usepackage{unicode-math}
+\CourseMathFont
